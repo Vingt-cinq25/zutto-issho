@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <title>ずっといっしょ</title>
-<meta name="claude:search" content="15の犬種から犬を迎え、赤ちゃんから子犬、成犬へ育てるスマホ向けの育成ゲーム。成犬になるとパートナーと結婚して赤ちゃんが生まれ、世代をつないで育てていく。25日たった犬はパートナーと森の家へ引っ越す幸せなお別れを迎える。柴犬×コーギーなどのハーフやクオーターも生まれ、トイレのしつけやおすわり・お手・まての芸も教えられ、全25種類のいぬ図鑑を集められ、おさんぽでためたポイントでごちそうも選べ、世代のつながりを家系図で見られる。背景が流れる散歩の場面もある、色鉛筆風イラストのたまごっち風ゲーム。">
+<meta name="claude:search" content="15の犬種から犬を迎え、赤ちゃんから子犬、成犬へ育てるスマホ向けの育成ゲーム。成犬になるとパートナーと結婚して赤ちゃんが生まれ、世代をつないで育てていく。25日たった犬はパートナーと森の家へ引っ越す幸せなお別れを迎える。柴犬×コーギーなどのハーフやクオーターも生まれ、トイレのしつけやおすわり・お手・まての芸も教えられ、全25種類のいぬ図鑑を集められ、おさんぽや毎日のログインでためたポイントでごちそうやプレゼントも選べ、世代のつながりを家系図で見られる。背景が流れる散歩の場面もある、色鉛筆風イラストのたまごっち風ゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -243,6 +243,9 @@ header small{font-size:13px;opacity:.85}
 .acts button:disabled{opacity:.4;cursor:not-allowed}
 .acts button:not(:disabled):active{background:#fff4e8;border-color:var(--acc)}
 .acts button.fav{border-color:#f2a7b7}
+.giftb{display:block;width:calc(100% - 36px);margin:0 18px 12px;background:#fff0f2;border:2px solid #f2a7b7;color:#c4365a;font-weight:900}
+.deco{position:absolute;bottom:10px;z-index:0;pointer-events:none}
+.lbdots{font-size:22px;letter-spacing:4px;color:var(--acc);margin:4px 0 10px}
 .toi{margin:0 18px 12px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#fff7d6;border:2px solid #f2d36b}
 .toi span{flex:1;font-weight:700;font-size:14px}
 .toi button{background:var(--acc);color:#fff;font-weight:900;padding:6px 14px;box-shadow:0 3px 0 #b9561a}
@@ -264,6 +267,7 @@ header small{font-size:13px;opacity:.85}
   <div id="wait" class="note hide"></div>
   <div class="stats" id="stats"></div>
   <div class="bond"><span id="pName"></span><span>なかよし度 <b id="pBond">0</b></span></div>
+  <button class="giftb" id="bGift">プレゼントを贈る</button>
   <div class="toi hide" id="toi"><span id="toiT"></span><button id="toiB">トイレに連れていく</button></div>
   <div class="skills" id="skills"></div>
   <div class="acts" id="acts"></div>
@@ -527,7 +531,7 @@ function load(){
    dogs:[{k:1,b:o.b,name:o.name,age:o.day,st:o.st,bond:o.bond,log:o.log||[],firsts:o.firsts||{},acted:false}]}}}catch(e){}
  return null;
 }
-function show(id){for(const s of ['title','select','play','end','zukan','tree','move'])$(s).classList.toggle('hide',s!=id);window.scrollTo(0,0)}
+function show(id){for(const s of ['title','select','play','end','zukan','tree','move'])$(s).classList.toggle('hide',s!=id);window.scrollTo(0,0);if(id=='play')setTimeout(()=>{try{loginBonus()}catch(e){}},900)}
 function modal(t,p,srcs,btn,btn2,heart){return new Promise(r=>{
  $('oT').textContent=t;$('oP').textContent=p;$('oC').innerHTML='';$('oIn').classList.add('hide');
  $('oI').innerHTML=(srcs||[]).map(s=>`<img src="${s}" alt="">`).join(heart?'<span class="heartrow">♥</span>':'');
@@ -832,7 +836,7 @@ function scheduleAI(p,first){
 function buildStage(){
  pets.forEach(p=>{clearTimeout(p.aiT);clearTimeout(p.turnT);clearTimeout(p.walkEnd);clearTimeout(p.animT);clearTimeout(p.sayT);stopFrames(p.bi)});
 
- const st=$('stage');st.innerHTML=S.dogs.some(x=>stageOf(x.age)>0)?SHEET:'';pets.clear();
+ const st=$('stage');st.innerHTML=(S.dogs.some(x=>stageOf(x.age)>0)?SHEET:'')+decoHTML();pets.clear();
  S.dogs.forEach((d,i)=>{
   const s=stageOf(d.age), m=motionOf(d), el=document.createElement('div');el.className='pet';
   el.style.setProperty('--bd',m.breath.toFixed(2)+'s');
@@ -986,6 +990,55 @@ async function mealBonus(d,m){
   await modal(`${d.name}の大好物は${TASTE[m.t]}！`,`しっぽをぶんぶん振って、あっというまに完食しました。\nこれからは${TASTE[m.t]}のごはんで、もっとよろこんでくれます。`,[img(d.b,stageOf(d.age))],'よかったね')}
 }
 const addPts=n=>{S.pts=(S.pts||0)+n};
+// ---- 毎日のログインボーナスとプレゼント
+const svgURI=b=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">${b}</svg>`);
+const GIFTS=[
+ {id:'snack',n:'おやつセット',c:8,keep:false,f:20,m:10,b:1,svg:'<rect x="22" y="20" width="56" height="40" rx="8" fill="#f6c95a" stroke="#d9a23a" stroke-width="2"/><path d="M38 34 h24 M38 44 h24" stroke="#b9561a" stroke-width="4" stroke-linecap="round"/>'},
+ {id:'ball',n:'ボール',c:10,keep:true,m:15,b:3,pos:'left:3%;z-index:2;bottom:4px',w:30,svg:'<circle cx="50" cy="38" r="26" fill="#ef5d5d"/><path d="M27 28 Q50 46 73 28" stroke="#fff" stroke-width="5" fill="none"/>'},
+ {id:'rope',n:'ロープのおもちゃ',c:15,keep:true,m:18,b:4,pos:'left:13%;z-index:2;bottom:2px',w:50,svg:'<path d="M14 40 C30 20,46 60,62 36 S86 30,88 40" stroke="#5fb3d9" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M14 40 C30 20,46 60,62 36 S86 30,88 40" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none"/><circle cx="12" cy="40" r="9" fill="#ef6f8d"/><circle cx="90" cy="40" r="9" fill="#ef6f8d"/>'},
+ {id:'plush',n:'くまのぬいぐるみ',c:20,keep:true,m:22,b:5,pos:'left:30%;z-index:2;bottom:2px',w:36,svg:'<circle cx="34" cy="18" r="9" fill="#b98258"/><circle cx="66" cy="18" r="9" fill="#b98258"/><circle cx="50" cy="30" r="18" fill="#c99366"/><ellipse cx="50" cy="56" rx="22" ry="14" fill="#c99366"/><circle cx="44" cy="28" r="2.5" fill="#3b2a1e"/><circle cx="56" cy="28" r="2.5" fill="#3b2a1e"/><ellipse cx="50" cy="35" rx="6" ry="4" fill="#f3e2c4"/>'},
+ {id:'collar',n:'名前入りの首輪',c:30,keep:false,m:20,b:8,svg:'<ellipse cx="50" cy="36" rx="34" ry="20" fill="none" stroke="#e9772b" stroke-width="9"/><circle cx="50" cy="58" r="9" fill="#f6c95a" stroke="#d9a23a" stroke-width="2"/>'},
+ {id:'bed',n:'ふかふかベッド',c:40,keep:true,m:25,b:8,e:20,pos:'left:2%;bottom:14px',w:120,svg:'<ellipse cx="50" cy="48" rx="46" ry="18" fill="#8fc3e3"/><ellipse cx="50" cy="44" rx="36" ry="11" fill="#d6effa"/><path d="M8 46 Q50 70 92 46" stroke="#5f9fc7" stroke-width="3" fill="none"/>'}];
+const TOYS=['ball','rope','plush'];
+const favGift=d=>(d.favGift=d.favGift||pick(TOYS));
+function decoHTML(){return (S.items||[]).map(id=>{const g=GIFTS.find(x=>x.id==id);if(!g||!g.pos)return '';return `<img class="deco" alt="" src="${svgURI(g.svg)}" style="${g.pos};width:${g.w}px">`}).join('')}
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+let lbBusy=false;
+async function loginBonus(){
+ if(!S||lbBusy||$('play').classList.contains('hide'))return;
+ if(busy||!$('ov').classList.contains('hide')){setTimeout(loginBonus,1500);return}
+ const L=S.login||{};if(L.last==today())return;
+ lbBusy=true;busy=true;
+ const streak=L.last==yday()?(L.streak||0)+1:1, base=5+Math.min(streak-1,5), extra=streak%7==0?15:0, n=base+extra;
+ S.login={last:today(),streak,total:(L.total||0)+1};addPts(n);save();render();
+ const k=((streak-1)%7)+1;
+ await modal(streak>1?`${streak}日連続ログイン！`:'ログインボーナス',`今日も会いに来てくれてありがとう。\n${'●'.repeat(k)}${'○'.repeat(7-k)}（7日目はボーナス＋15）\n\nポイント ＋${n}（いま ${S.pts}ポイント）\nポイントで、プレゼントやごちそうが選べます。`,S.dogs.map(d=>img(d.b,stageOf(d.age))),'うけとる');
+ busy=false;lbBusy=false;
+}
+$('bGift').onclick=async()=>{
+ if(busy)return;busy=true;const d=S.dogs[S.cur];
+ for(;;){
+  const pts=S.pts||0, own=S.items||[];
+  const r=await choose(`${d.name}にプレゼント`,`どれを贈る？（いま ${pts}ポイント）\nポイントは毎日のログイン・おさんぽ・しつけでたまります。`,GIFTS.map(g=>({img:svgURI(g.svg),label:g.n,sub:(g.keep&&own.includes(g.id)?'お部屋にあるよ・':'')+(pts>=g.c?`${g.c}ポイント`:`あと${g.c-pts}ポイント`)})),'やめておく');
+  if(r<0)break;
+  const g=GIFTS[r];
+  if(pts<g.c){await modal('ポイントがたりない',`${g.n}には${g.c}ポイント必要です。\n毎日ログインしたり、おさんぽに行ったりしてためよう。`,null,'もどる');continue}
+  S.pts=pts-g.c;const st=d.st, p=pets.get(d.k);
+  if(g.f)st.food=clamp(st.food+g.f);st.mood=clamp(st.mood+g.m);if(g.e)st.energy=clamp(st.energy+g.e);d.bond+=g.b;
+  const fav=TOYS.includes(g.id)&&favGift(d)==g.id;
+  if(fav){st.mood=clamp(st.mood+10);d.bond+=3}
+  const isNew=g.keep&&!own.includes(g.id);if(isNew)S.items=[...own,g.id];
+  if(g.id=='collar'&&!d.firsts.collar){d.firsts.collar=1;d.log.push(`${S.day}日目　名前入りの首輪をもらった`)}
+  if(fav&&!d.firsts.favGift){d.firsts.favGift=1;d.log.push(`${S.day}日目　いちばんのお気に入りは${g.n}だとわかった`)}
+  save();render(isNew);
+  const q=pets.get(d.k);if(q){react(d,'wig',fav?`${g.n}！ いちばんのお気に入り！`:g.id=='collar'?'似合う？ （ほこらしげ）':`${g.n}だ！ ありがとう！`,1800);fx(q,'h',fav?5:3)}
+  await wait(1500);
+  await modal(fav?'いちばんのお気に入り！':'よろこんでくれた！',`${d.name}に${g.n}を贈りました。\nなかよし度 ＋${g.b+(fav?3:0)}`+(isNew?'\nお部屋に置いておくね。':'')+(g.id=='bed'?'\nみんな、よく眠れるようになります。':''),[img(d.b,stageOf(d.age)),svgURI(g.svg)],'よかった');
+  break;
+ }
+ busy=false;
+};
 async function trainFlow(d){
  const k=sk(d), opts=SKL.slice(1);
  const r=await choose(`${d.name}のしつけ`,'どれを練習する？',opts.map(([id,l])=>({img:img(d.b,stageOf(d.age)),label:l,sub:k[id]>=100?'おぼえた！':stars(k[id])})),'やめておく');
@@ -1062,6 +1115,7 @@ async function night(){
   const before=stageOf(d.age);d.age++;const st=d.st;
   st.food=clamp(st.food-28);st.mood=clamp(st.mood-15);st.clean=clamp(st.clean-10);st.energy=clamp(st.energy+40);
   if(stageOf(d.age)>0)d.pee=Math.min(95,(d.pee||0)+25);
+  if((S.items||[]).includes('bed'))st.energy=clamp(st.energy+10);
   const now=stageOf(d.age);
   if(now!=before){
    const t=['','子犬になった！','おとなになった！'][now];
