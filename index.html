@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <title>ずっといっしょ</title>
-<meta name="claude:search" content="15の犬種から犬を迎え、赤ちゃんから子犬、成犬へ育てるスマホ向けの育成ゲーム。成犬になるとパートナーと結婚して赤ちゃんが生まれ、世代をつないで育てていく。25日たった犬はパートナーと森の家へ引っ越す幸せなお別れを迎える。柴犬×コーギーなどのハーフやクオーターも生まれ、トイレのしつけやおすわり・お手・まて・チンチン・おまわりの芸も教えられ、毎日のわんこ占いもあり、全25種類のいぬ図鑑を集められ、おさんぽや毎日のログインでためたポイントでごちそうやプレゼントも選べ、世代のつながりを家系図で見られる。背景が流れる散歩の場面もある、色鉛筆風イラストのたまごっち風ゲーム。">
+<meta name="claude:search" content="15の犬種から犬を迎え、赤ちゃんから子犬、成犬へ育てるスマホ向けの育成ゲーム。成犬になるとパートナーと結婚して赤ちゃんが生まれ、世代をつないで育てていく。25日たった犬はパートナーと森の家へ引っ越す幸せなお別れを迎える。柴犬×コーギーなどのハーフやクオーターも生まれ、トイレのしつけやおすわり・お手・まて・チンチン・おまわり・伏せ・ハウス・ねんねの芸も教えられ、毎日のわんこ占いもあり、全25種類のいぬ図鑑を集められ、おさんぽや毎日のログインでためたポイントでごちそうやプレゼントも選べ、世代のつながりを家系図で見られる。背景が流れる散歩の場面もある、色鉛筆風イラストのたまごっち風ゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -206,6 +206,13 @@ header small{font-size:13px;opacity:.85}
 .anim.jump{animation:jump .7s cubic-bezier(.28,.65,.32,1) 2!important}
 .anim.shk{animation:shk .11s linear 10!important}
 .anim.no{animation:no .54s ease-in-out!important}
+.anim.down{animation:down 1.6s ease-in-out!important}
+.anim.nenne{animation:nenne 2.4s ease-in-out!important}
+@keyframes down{20%,80%{transform:translateY(8px) scale(1.06,.82)}}
+@keyframes nenne{20%,80%{transform:translateY(12px) rotate(-12deg) scale(1.03,.84);filter:brightness(.94)}}
+.pet .spr{transition:transform .45s ease}
+.pet.inside .spr{transform:translateY(-6px) scale(.5);transform-origin:50% 100%}
+.dhouse{position:absolute;bottom:8px;z-index:2;pointer-events:none;animation:pop .3s ease}
 .anim.beg{animation:beg 1.4s ease-in-out!important}
 .anim.spin{animation:spin 1.1s ease-in-out!important}
 @keyframes beg{20%{transform:translateY(-8px) scale(.96,1.08) rotate(-4deg)}35%,75%{transform:translateY(-14px) scale(.94,1.12) rotate(-7deg)}55%{transform:translateY(-18px) scale(.94,1.12) rotate(-5deg)}}
@@ -950,7 +957,21 @@ function fx(p,kind,n){
   f.style.animationDelay=(i*(kind=='z'?.5:.12))+'s';f.style.setProperty('--dx',(Math.random()*80-40)+'px');
   st.appendChild(f);setTimeout(()=>f.remove(),3200)}
 }
+// ハウス：お部屋に犬小屋を出して、歩いて入り、また出てくる
+const HOUSE='<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg"><path d="M8 50 L60 6 L112 50Z" fill="#d9785a" stroke="#b45a3e" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="46" width="84" height="60" rx="4" fill="#f6e2c0" stroke="#c9a678" stroke-width="3"/><path d="M42 106 V78 a18 18 0 0 1 36 0 V106Z" fill="#5a4030"/><rect x="48" y="52" width="24" height="10" rx="3" fill="#fff" stroke="#c9a678" stroke-width="2"/></svg>';
+async function houseGo(d,p){
+ if(p.houseBusy)return;p.houseBusy=true;
+ const st=$('stage'), W=Math.max(1,st.clientWidth), hw=Math.min(190,Math.max(120,p.el.offsetWidth*.62));
+ const h=document.createElement('div');h.className='dhouse';h.style.left='4px';h.style.width=hw+'px';h.innerHTML=HOUSE;st.appendChild(h);
+ const back=parseFloat(p.el.style.left)||50, tx=(4+hw/2)/W*100;
+ await walkTo(p,tx,{minMs:700});
+ p.el.classList.add('inside');await wait(1700);
+ p.el.classList.remove('inside');await wait(450);say(p,'ひょこっ');await wait(500);await walkTo(p,back,{minMs:700});
+ h.remove();p.houseBusy=false;
+}
 function react(d,c,t,ms){const p=pets.get(d.k);if(!p)return;
+ if(c=='house'){houseGo(d,p);if(t)say(p,t);return}
+ if(c=='nenne')setTimeout(()=>fx(p,'z',3),400);
  endStroll(p);
  if(p.bi._fi||p.bi._end)stopFrames(p.bi);
  const seat=frames(p.key,'t');
@@ -1003,8 +1024,8 @@ const LINES={
  nap:[['すやすや…','ぴすー'],['ぐうぐう','むにゃむにゃ'],['すぴー','ゆめでかけっこ'],['ぐっすり…','いいゆめ見てる']]};
 const ANIM={food:'eat',pet:'wig',play:'jump',bath:'shk',nap:'nap'};
 
-const SKL=[['toilet','トイレ'],['sit','おすわり'],['paw','お手'],['wait','まて'],['beg','チンチン'],['spin','おまわり']];
-const HARD=['beg','spin'];
+const SKL=[['toilet','トイレ'],['sit','おすわり'],['paw','お手'],['wait','まて'],['beg','チンチン'],['spin','おまわり'],['down','伏せ'],['house','ハウス'],['nenne','ねんね']];
+const HARD=['beg','spin','house','nenne'];
 const stars=v=>{const n=Math.floor((v||0)/20);return '★'.repeat(n)+'☆'.repeat(5-n)};
 const sk=d=>{d.sk=d.sk||{};for(const [id] of SKL)d.sk[id]=d.sk[id]||0;return d.sk};
 const SHEET='<svg class="sheet" viewBox="0 0 84 30" aria-hidden="true"><rect x="2" y="4" width="80" height="24" rx="4" fill="#cfe8f7" stroke="#8fc3e3" stroke-width="2" stroke-dasharray="5 3"/><text x="42" y="21" text-anchor="middle" font-size="11" fill="#4f8bb0" font-weight="700">トイレ</text></svg>';
