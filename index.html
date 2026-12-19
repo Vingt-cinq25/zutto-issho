@@ -959,14 +959,17 @@ function fx(p,kind,n){
 }
 // ハウス：お部屋に犬小屋を出して、歩いて入り、また出てくる
 const HOUSE='<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg"><path d="M8 50 L60 6 L112 50Z" fill="#d9785a" stroke="#b45a3e" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="46" width="84" height="60" rx="4" fill="#f6e2c0" stroke="#c9a678" stroke-width="3"/><path d="M42 106 V78 a18 18 0 0 1 36 0 V106Z" fill="#5a4030"/><rect x="48" y="52" width="24" height="10" rx="3" fill="#fff" stroke="#c9a678" stroke-width="2"/></svg>';
+// ふかふかベッドを持っている家は、豪華な犬小屋になる（ベッドが中に見える）
+const HOUSE_DX='<svg viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg"><rect x="104" y="10" width="14" height="26" fill="#b45a3e"/><rect x="101" y="6" width="20" height="7" rx="2" fill="#8a4430"/><path d="M6 60 L75 8 L144 60Z" fill="#c4365a" stroke="#962642" stroke-width="3" stroke-linejoin="round"/><path d="M22 50 L75 18 L128 50" stroke="#f6c95a" stroke-width="4" fill="none"/><path d="M75 0 l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f6c95a" stroke="#d9a23a" stroke-width="1.5"/><rect x="16" y="56" width="118" height="70" rx="5" fill="#fff6e6" stroke="#d9a23a" stroke-width="3"/><rect x="16" y="56" width="118" height="8" fill="#f6c95a"/><rect x="26" y="74" width="22" height="20" rx="3" fill="#9fd2f0" stroke="#d9a23a" stroke-width="2"/><path d="M37 74 V94 M26 84 H48" stroke="#d9a23a" stroke-width="2"/><rect x="102" y="74" width="22" height="20" rx="3" fill="#9fd2f0" stroke="#d9a23a" stroke-width="2"/><path d="M113 74 V94 M102 84 H124" stroke="#d9a23a" stroke-width="2"/><path d="M55 126 V96 a20 20 0 0 1 40 0 V126Z" fill="#5a4030"/><ellipse cx="75" cy="120" rx="18" ry="6" fill="#8fc3e3"/><ellipse cx="75" cy="118" rx="12" ry="3" fill="#d6effa"/><rect x="24" y="96" width="26" height="8" rx="3" fill="#7cbf5a"/><circle cx="29" cy="94" r="3.5" fill="#f7a8c0"/><circle cx="37" cy="93" r="3.5" fill="#fff3a0"/><circle cx="45" cy="94" r="3.5" fill="#f7a8c0"/><rect x="100" y="96" width="26" height="8" rx="3" fill="#7cbf5a"/><circle cx="105" cy="94" r="3.5" fill="#fff3a0"/><circle cx="113" cy="93" r="3.5" fill="#f7a8c0"/><circle cx="121" cy="94" r="3.5" fill="#fff3a0"/><rect x="52" y="66" width="46" height="14" rx="4" fill="#fff" stroke="#d9a23a" stroke-width="2"/><text class="np" x="75" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#8a4430"></text></svg>';
 async function houseGo(d,p){
+ const dx=(S.items||[]).includes('bed');
  if(p.houseBusy)return;p.houseBusy=true;
- const st=$('stage'), W=Math.max(1,st.clientWidth), hw=Math.min(190,Math.max(120,p.el.offsetWidth*.62));
- const h=document.createElement('div');h.className='dhouse';h.style.left='4px';h.style.width=hw+'px';h.innerHTML=HOUSE;st.appendChild(h);
+ const st=$('stage'), W=Math.max(1,st.clientWidth), hw=dx?Math.min(230,Math.max(150,p.el.offsetWidth*.78)):Math.min(190,Math.max(120,p.el.offsetWidth*.62));
+ const h=document.createElement('div');h.className='dhouse';h.style.left='4px';h.style.width=hw+'px';h.innerHTML=dx?HOUSE_DX:HOUSE;if(dx){const np=h.querySelector('.np');if(np)np.textContent=d.name.slice(0,6)}st.appendChild(h);
  const back=parseFloat(p.el.style.left)||50, tx=(4+hw/2)/W*100;
  await walkTo(p,tx,{minMs:700});
  p.el.classList.add('inside');await wait(1700);
- p.el.classList.remove('inside');await wait(450);say(p,'ひょこっ');await wait(500);await walkTo(p,back,{minMs:700});
+ p.el.classList.remove('inside');await wait(450);say(p,dx?'ベッド、ふかふかだった！':'ひょこっ');await wait(500);await walkTo(p,back,{minMs:700});
  h.remove();p.houseBusy=false;
 }
 function react(d,c,t,ms){const p=pets.get(d.k);if(!p)return;
