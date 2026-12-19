@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <title>ずっといっしょ</title>
-<meta name="claude:search" content="15の犬種から犬を迎え、赤ちゃんから子犬、成犬へ育てるスマホ向けの育成ゲーム。成犬になるとパートナーと結婚して赤ちゃんが生まれ、世代をつないで育てていく。25日たった犬はパートナーと森の家へ引っ越す幸せなお別れを迎える。柴犬×コーギーなどのハーフやクオーターも生まれ、トイレのしつけやおすわり・お手・まての芸も教えられ、全25種類のいぬ図鑑を集められ、おさんぽや毎日のログインでためたポイントでごちそうやプレゼントも選べ、世代のつながりを家系図で見られる。背景が流れる散歩の場面もある、色鉛筆風イラストのたまごっち風ゲーム。">
+<meta name="claude:search" content="15の犬種から犬を迎え、赤ちゃんから子犬、成犬へ育てるスマホ向けの育成ゲーム。成犬になるとパートナーと結婚して赤ちゃんが生まれ、世代をつないで育てていく。25日たった犬はパートナーと森の家へ引っ越す幸せなお別れを迎える。柴犬×コーギーなどのハーフやクオーターも生まれ、トイレのしつけやおすわり・お手・まて・チンチン・おまわりの芸も教えられ、毎日のわんこ占いもあり、全25種類のいぬ図鑑を集められ、おさんぽや毎日のログインでためたポイントでごちそうやプレゼントも選べ、世代のつながりを家系図で見られる。背景が流れる散歩の場面もある、色鉛筆風イラストのたまごっち風ゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +113,38 @@ header small{font-size:13px;opacity:.85}
   <button class="ghost" id="zkBack">もどる</button>
 </section>
 
+<!-- おかえり -->
+<style>
+#welcome{padding:0 0 18px;text-align:center}
+#welcome h2{margin:18px 18px 0;font-size:30px;line-height:1.1}
+.wstage{position:relative;height:250px;margin:6px 0 0;overflow:hidden}
+.wstage::after{content:"";position:absolute;left:8%;right:8%;bottom:16px;height:20px;border-radius:50%;background:rgba(160,120,80,.13)}
+.wdog{position:absolute;bottom:22px;transform:translateX(-50%);z-index:1}
+.wdog img{display:block;transform-origin:50% 100%;animation:wjump .9s ease-in-out infinite}
+.wdog.baby img{animation:breathe 2.4s ease-in-out infinite}
+.wdog .bubble{left:50%;transform:translateX(-50%)}
+@keyframes wjump{0%,100%{transform:translateY(0) scale(1.04,.95)}35%{transform:translateY(-34px) scale(.97,1.04) rotate(-3deg)}55%{transform:translateY(-38px) scale(.97,1.04) rotate(2deg)}}
+.fort{margin:6px 18px 14px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 16px;text-align:left}
+.fort h3{margin:0 0 2px;font-size:15px;color:var(--soft);font-weight:700}
+.fort .rank{font-size:34px;font-weight:900;color:var(--acc);line-height:1.15}
+.fort p{margin:4px 0;font-size:15px}
+.fort .luck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px;margin-top:6px}
+.fort .luck b{color:var(--soft);font-weight:700}
+#welcome .big{width:calc(100% - 36px);margin:0 18px}
+</style>
+<section id="welcome" class="card hide">
+  <h2 id="wlT">おかえり！</h2>
+  <div class="wstage" id="wlStage"></div>
+  <div class="fort">
+    <h3>今日のわんこ占い</h3>
+    <div class="rank" id="ftRank"></div>
+    <p id="ftMsg"></p>
+    <div class="luck"><b>ラッキーなお世話</b><span id="ftAct"></span><b>ラッキーアイテム</b><span id="ftItem"></span></div>
+  </div>
+  <button class="big" id="wlGo">あそぶ</button>
+  <button class="ghost" id="wlTitle">タイトル画面へ</button>
+</section>
+
 <!-- 犬種えらび -->
 <style>
 #select{padding:18px}
@@ -174,6 +206,10 @@ header small{font-size:13px;opacity:.85}
 .anim.jump{animation:jump .7s cubic-bezier(.28,.65,.32,1) 2!important}
 .anim.shk{animation:shk .11s linear 10!important}
 .anim.no{animation:no .54s ease-in-out!important}
+.anim.beg{animation:beg 1.4s ease-in-out!important}
+.anim.spin{animation:spin 1.1s ease-in-out!important}
+@keyframes beg{20%{transform:translateY(-8px) scale(.96,1.08) rotate(-4deg)}35%,75%{transform:translateY(-14px) scale(.94,1.12) rotate(-7deg)}55%{transform:translateY(-18px) scale(.94,1.12) rotate(-5deg)}}
+@keyframes spin{0%{transform:none}20%{transform:translateY(-6px) scaleX(.4)}40%{transform:translateY(-10px) scaleX(-1)}60%{transform:translateY(-6px) scaleX(-.4)}80%{transform:translateY(-3px) scaleX(1)}90%{transform:translateY(2px) scale(1.04,.95)}}
 .anim.sniff{animation:sniff .48s ease-in-out 3!important}
 .anim.nap{animation:nap 3.8s ease-in-out infinite!important;filter:brightness(.93)}
 .anim.look{animation:look 1.55s ease-in-out!important}
@@ -531,7 +567,7 @@ function load(){
    dogs:[{k:1,b:o.b,name:o.name,age:o.day,st:o.st,bond:o.bond,log:o.log||[],firsts:o.firsts||{},acted:false}]}}}catch(e){}
  return null;
 }
-function show(id){for(const s of ['title','select','play','end','zukan','tree','move'])$(s).classList.toggle('hide',s!=id);window.scrollTo(0,0);if(id=='play')setTimeout(()=>{try{loginBonus()}catch(e){}},900)}
+function show(id){for(const s of ['title','select','play','end','zukan','tree','move','welcome'])$(s).classList.toggle('hide',s!=id);window.scrollTo(0,0);if(id=='play')setTimeout(()=>{try{loginBonus()}catch(e){}},900)}
 function modal(t,p,srcs,btn,btn2,heart){return new Promise(r=>{
  $('oT').textContent=t;$('oP').textContent=p;$('oC').innerHTML='';$('oIn').classList.add('hide');
  $('oI').innerHTML=(srcs||[]).map(s=>`<img src="${s}" alt="">`).join(heart?'<span class="heartrow">♥</span>':'');
@@ -566,7 +602,48 @@ $('bBak').onclick=async()=>{
  await modal('記録をもどしました',`${pick.dogs.map(d=>d.name).join('と')}の${pick.day}日目から続けられます。`,[img(pick.dogs[0].b,stageOf(pick.dogs[0].age))],'続きから遊ぶ');
  refreshTitle();refreshBak();$('bCont').click();
 };
+// ---- 起動時の「おかえり」の場面と、今日のわんこ占い
+const FRANK=[['大吉',15,['最高の一日になりそう！ いっぱいあそぼう。','しっぽがちぎれそうなくらい、うれしいことがあるかも。']],['中吉',30,['いいことがありそう。いつもより少しだけ長く一緒にいよう。','なでてもらうと、運気がもっと上がるよ。']],['小吉',30,['ちいさな幸せが見つかる日。おさんぽ道に注目。','のんびりがいちばん。ゆっくり過ごそう。']],['吉',20,['おだやかな一日。いつものお世話を大切に。','いつもどおりがいちばんの幸せ。']],['末吉',5,['あとからいいことがやってくるよ。あせらずいこう。']]];
+const FACT={food:'ごはん',pet:'なでる',play:'あそぶ',bath:'おふろ',nap:'ひるね',walk:'おさんぽ',train:'しつけ'};
+function seedRand(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%10000)/10000}}
+function fortune(st){
+ const t=today();if(st.fortune&&st.fortune.date==t)return st.fortune;
+ const r=seedRand(t+'|'+(st.dogs[0]?st.dogs[0].name:''));
+ let x=r()*100,rk=FRANK[FRANK.length-1];for(const f of FRANK){if((x-=f[1])<0){rk=f;break}}
+ const grown=st.dogs.some(d=>stageOf(d.age)>0), acts=grown?Object.keys(FACT):['food','pet','bath','nap'];
+ st.fortune={date:t,rank:rk[0],msg:rk[2][Math.floor(r()*rk[2].length)],act:acts[Math.floor(r()*acts.length)],item:GIFTS[Math.floor(r()*GIFTS.length)].n,used:false};
+ return st.fortune;
+}
+const luckPts=f=>f.rank=='大吉'?5:3;
+async function luckyCheck(a){
+ const f=S&&S.fortune;if(!f||f.used||f.date!=today()||f.act!=a)return;
+ f.used=true;const n=luckPts(f);addPts(n);save();render();
+ await modal('ラッキー！',`今日のラッキーなお世話「${FACT[a]}」をしました。\nポイント ＋${n}（いま ${S.pts}ポイント）`,null,'やったね');
+}
+let welcomed=false;
+function showWelcome(st){
+ welcomed=true;const f=fortune(st);
+ try{localStorage.setItem('zutto2',JSON.stringify(st))}catch(e){}
+ $('wlT').textContent=st.dogs.length>1?'おかえり！ みんな待ってたよ':`おかえり！ ${st.dogs[0].name}が待ってたよ`;
+ const box=$('wlStage');box.innerHTML='';
+ st.dogs.forEach((d,i)=>{
+  const s=stageOf(d.age), n=st.dogs.length, w=document.createElement('div');w.className='wdog'+(s==0?' baby':'');w.style.left=((i+.5)/n*100)+'%';
+  const im=document.createElement('img');im.src=img(d.b,s);im.alt=d.name;im.style.maxHeight=(n>2?120:n>1?150:190)*(s==0?.75:1)+'px';im.style.maxWidth=Math.round(84/n)+'vw';
+  im.style.animationDelay=(i*.25)+'s';
+  const bb=document.createElement('div');bb.className='bubble';bb.textContent=s==0?'すやすや…':pick(['おかえり！','あいたかった！','わんわん！','まってたよ！']);
+  w.append(bb,im);box.appendChild(w);
+  if(s>0){warmFrames(d.b+s);let tries=0;const iv=setInterval(()=>{const t=frames(d.b+s,'t');if(t){clearInterval(iv);im._base=img(d.b,s);playFrames(im,t,240)}else if(++tries>20)clearInterval(iv)},150)}
+ });
+ const hearts=setInterval(()=>{if($('welcome').classList.contains('hide')){clearInterval(hearts);return}
+  const h=document.createElement('span');h.className='fx h';h.textContent='♥';h.style.left=(15+Math.random()*70)+'%';h.style.top=(50+Math.random()*40)+'%';box.appendChild(h);setTimeout(()=>h.remove(),1400)},450);
+ $('ftRank').textContent=f.rank;$('ftMsg').textContent=f.msg;$('ftAct').textContent=`${FACT[f.act]}（はじめてするとポイント＋${luckPts(f)}）`;$('ftItem').textContent=f.item;
+ show('welcome');
+}
+$('wlGo').onclick=()=>{box_stop();$('bCont').click()};
+$('wlTitle').onclick=()=>{box_stop();show('title')};
+function box_stop(){$('wlStage').querySelectorAll('img').forEach(im=>{try{stopFrames(im)}catch(e){}})}
 function refreshTitle(){const has=load();refreshBak();
+ if(has&&has.dogs&&has.dogs.length&&!welcomed&&!S&&!$('title').classList.contains('hide')){welcomed=true;setTimeout(()=>{if(!S&&!$('title').classList.contains('hide'))showWelcome(has)},0)}
  if(has&&has.dogs.length){$('bCont').classList.remove('hide');$('bCont').className='big';$('bNew').className='ghost';$('bCont').after($('bNew'))}}
 refreshTitle();
 if(!EMBED)$('hashNote').classList.add('hide');
@@ -926,9 +1003,10 @@ const LINES={
  nap:[['すやすや…','ぴすー'],['ぐうぐう','むにゃむにゃ'],['すぴー','ゆめでかけっこ'],['ぐっすり…','いいゆめ見てる']]};
 const ANIM={food:'eat',pet:'wig',play:'jump',bath:'shk',nap:'nap'};
 
-const SKL=[['toilet','トイレ'],['sit','おすわり'],['paw','お手'],['wait','まて']];
+const SKL=[['toilet','トイレ'],['sit','おすわり'],['paw','お手'],['wait','まて'],['beg','チンチン'],['spin','おまわり']];
+const HARD=['beg','spin'];
 const stars=v=>{const n=Math.floor((v||0)/20);return '★'.repeat(n)+'☆'.repeat(5-n)};
-const sk=d=>(d.sk=d.sk||{toilet:0,sit:0,paw:0,wait:0});
+const sk=d=>{d.sk=d.sk||{};for(const [id] of SKL)d.sk[id]=d.sk[id]||0;return d.sk};
 const SHEET='<svg class="sheet" viewBox="0 0 84 30" aria-hidden="true"><rect x="2" y="4" width="80" height="24" rx="4" fill="#cfe8f7" stroke="#8fc3e3" stroke-width="2" stroke-dasharray="5 3"/><text x="42" y="21" text-anchor="middle" font-size="11" fill="#4f8bb0" font-weight="700">トイレ</text></svg>';
 function mess(d,kind){const p=pets.get(d.k);if(!p)return null;const m=document.createElement('span');m.className='mess';
  m.innerHTML=kind=='poo'?'<svg width="34" height="28" viewBox="0 0 34 28"><path d="M5 26 Q2 18 10 17 Q7 10 15 9 Q14 2 20 3 Q24 8 22 10 Q30 11 26 17 Q33 19 29 26Z" fill="#9a6a3e" stroke="#7a4f2a" stroke-width="1.5"/></svg>':'<svg width="54" height="16" viewBox="0 0 54 16"><ellipse cx="27" cy="8" rx="25" ry="7" fill="#f3df7a" opacity=".85"/></svg>';
@@ -1055,7 +1133,7 @@ async function trainFlow(d){
  const r=await choose(`${d.name}のしつけ`,'どれを練習する？',opts.map(([id,l])=>({img:img(d.b,stageOf(d.age)),label:l,sub:k[id]>=100?'おぼえた！':stars(k[id])})),'やめておく');
  if(r<0)return false;
  await focusStage();
- const [id,l]=opts[r], p=pets.get(d.k), ch=.3+k[id]/170+(d.st.mood>60?.1:0);
+ const [id,l]=opts[r], p=pets.get(d.k), ch=(HARD.includes(id)?.18:.3)+k[id]/170+(d.st.mood>60?.1:0);
  d.st.energy=clamp(d.st.energy-5);
  if(p)say(p,`${l}！`);await wait(900);
  if(Math.random()<ch){addPts(1);k[id]=clamp(k[id]+20);d.st.mood=clamp(d.st.mood+5);d.bond+=1;if(p){react(d,id,'',1600);say(p,'できた！ ほめて！');fx(p,'h',2)}
@@ -1071,6 +1149,7 @@ $('acts').onclick=async e=>{
  else if(a=='walk'){await walkFlow(d)}else{await focusStage();care(d,a);if(meal)await mealBonus(d,meal)}
  if(stageOf(d.age)>0&&a!='walk')d.pee=(d.pee||0)+(a=='food'?30:12);
  save();render();await wait(700);await toiletCheck(d);
+ await luckyCheck(a);
  await afterAct();busy=false;
 };
 function care(d,a){
