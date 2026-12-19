@@ -933,7 +933,17 @@ const SHEET='<svg class="sheet" viewBox="0 0 84 30" aria-hidden="true"><rect x="
 function mess(d,kind){const p=pets.get(d.k);if(!p)return null;const m=document.createElement('span');m.className='mess';
  m.innerHTML=kind=='poo'?'<svg width="34" height="28" viewBox="0 0 34 28"><path d="M5 26 Q2 18 10 17 Q7 10 15 9 Q14 2 20 3 Q24 8 22 10 Q30 11 26 17 Q33 19 29 26Z" fill="#9a6a3e" stroke="#7a4f2a" stroke-width="1.5"/></svg>':'<svg width="54" height="16" viewBox="0 0 54 16"><ellipse cx="27" cy="8" rx="25" ry="7" fill="#f3df7a" opacity=".85"/></svg>';
  m.style.left=`calc(${p.el.style.left} - 20px)`;$('stage').appendChild(m);return m}
+// ワンコが画面の外にいるときは、見える位置まで動かしてから反応させる
+async function focusStage(){
+ const st=$('stage');if(!st||$('play').classList.contains('hide'))return;
+ const r=st.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+ if(r.top>=0&&r.bottom<=vh)return;
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ st.scrollIntoView({behavior:reduce?'auto':'smooth',block:r.height>vh?'start':'center'});
+ await wait(reduce?50:520);
+}
 async function toiletGo(d,auto){
+ await focusStage();
  const p=pets.get(d.k), k=sk(d), kind=d.need||'pee', word=kind=='poo'?'うんち':'おしっこ';
  const ok=auto||Math.random()<.5+k.toilet/200;
  if(p){const tx=Math.max(50,(1-(p.el.offsetWidth/2+6)/Math.max(1,$('stage').clientWidth))*100);await walkTo(p,tx,{trot:true,minMs:650});setAnim(p,'sniff',1400);await wait(1400)}
@@ -1024,6 +1034,7 @@ $('bGift').onclick=async()=>{
   if(r<0)break;
   const g=GIFTS[r];
   if(pts<g.c){await modal('ポイントがたりない',`${g.n}には${g.c}ポイント必要です。\n毎日ログインしたり、おさんぽに行ったりしてためよう。`,null,'もどる');continue}
+  await focusStage();
   S.pts=pts-g.c;const st=d.st, p=pets.get(d.k);
   if(g.f)st.food=clamp(st.food+g.f);st.mood=clamp(st.mood+g.m);if(g.e)st.energy=clamp(st.energy+g.e);d.bond+=g.b;
   const fav=TOYS.includes(g.id)&&favGift(d)==g.id;
@@ -1043,6 +1054,7 @@ async function trainFlow(d){
  const k=sk(d), opts=SKL.slice(1);
  const r=await choose(`${d.name}のしつけ`,'どれを練習する？',opts.map(([id,l])=>({img:img(d.b,stageOf(d.age)),label:l,sub:k[id]>=100?'おぼえた！':stars(k[id])})),'やめておく');
  if(r<0)return false;
+ await focusStage();
  const [id,l]=opts[r], p=pets.get(d.k), ch=.3+k[id]/170+(d.st.mood>60?.1:0);
  d.st.energy=clamp(d.st.energy-5);
  if(p)say(p,`${l}！`);await wait(900);
@@ -1056,7 +1068,7 @@ $('acts').onclick=async e=>{
  const a=t.dataset.a, d=S.dogs[S.cur];
  let meal=null;if(a=='food'&&stageOf(d.age)>0&&d.st.food<=90){meal=await mealFlow(d);if(!meal){busy=false;return}}
  if(a=='train'){if(!(await trainFlow(d))){busy=false;return}d.acted=true;save();render()}
- else if(a=='walk'){await walkFlow(d)}else{care(d,a);if(meal)await mealBonus(d,meal)}
+ else if(a=='walk'){await walkFlow(d)}else{await focusStage();care(d,a);if(meal)await mealBonus(d,meal)}
  if(stageOf(d.age)>0&&a!='walk')d.pee=(d.pee||0)+(a=='food'?30:12);
  save();render();await wait(700);await toiletCheck(d);
  await afterAct();busy=false;
