@@ -2,10 +2,11 @@
 const POSES = {
  stand: {},
  sit: {
-  fleg_front_up:[9,18,14], fleg_front_low:[-9,-3,-6],
-  fleg_back_up:[6,14,14], fleg_back_low:[-6,-3,-5],
-  hleg_front_up:[-36,31,82], hleg_front_low:[-40,0,8],
-  hleg_back_up:[-36,-60,82], hleg_back_low:[-40,0,8],
+  head:[-3,-22,12],
+  fleg_front_up:[-6,32,26], fleg_front_low:[4,0,0],
+  fleg_back_up:[-4,28,22], fleg_back_low:[4,0,0],
+  hleg_front_up:[-20,45,85], hleg_front_low:[-72,0,-10],
+  hleg_back_up:[-20,-45,85], hleg_back_low:[-72,0,-10],
   tail_base:[-140,109,130], tail_tip:[-15,0,0],
  },
  down: {
@@ -17,8 +18,8 @@ const POSES = {
   tail_base:[-35,29,176], tail_tip:[-25,0,0],
  },
 };
-POSES.paw = Object.assign({}, POSES.sit, {fleg_front_up:[-70,18,14], fleg_front_low:[-25,-3,-6], head:[-4,0,2]});
-POSES.beg = Object.assign({}, POSES.sit, {body:[-12,0,0], head:[8,1,-5], hleg_front_up:[-24,31,82], hleg_back_up:[-24,-60,82], fleg_front_up:[-40,0,-20], fleg_front_low:[80,0,0], fleg_back_up:[-35,0,-20], fleg_back_low:[85,7,-12]});
+POSES.paw = Object.assign({}, POSES.sit, {fleg_front_up:[-70,32,26], fleg_front_low:[-25,-3,-6], head:[-6,-22,14]});
+POSES.beg = Object.assign({}, POSES.sit, {body:[-12,0,0], head:[5,-20,8], hleg_front_up:[-8,45,85], hleg_back_up:[-8,-45,85], fleg_front_up:[-40,0,-20], fleg_front_low:[80,0,0], fleg_back_up:[-35,0,-20], fleg_back_low:[85,7,-12]});
 POSES.sleep = Object.assign({}, POSES.down, {head:[14,-8,142], ear_front:[10,0,-1], ear_back:[10,0,0]});
 POSES.eat1 = {body:[4,0,0], head:[22,29,83], fleg_front_up:[-4,0,0], fleg_back_up:[-4,0,0], tail_base:[6,-3,1]};
 POSES.eat2 = {body:[4,0,0], head:[27,33,90], fleg_front_up:[-4,0,0], fleg_back_up:[-4,0,0], tail_base:[6,-3,1]};

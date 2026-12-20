@@ -12,7 +12,7 @@ const {createCanvas,loadImage,SK,loadRig,fs}=require('./util.js');
   const dog=new SK.Dog(R);dog.set(mode,0);
   const one=createCanvas(650,620),oc=one.getContext('2d');dog.draw(oc,99999-((99999)%5200)+3000,R.CX,R.GROUND,1,{noGround:true,noShadow:true});
   const x=(i%cols)*400,y=Math.floor(i/cols)*330;
-  c.save();c.translate(x,y);c.beginPath();c.rect(0,0,400,330);c.clip();c.translate(0,-300);
+  c.save();c.translate(x,y);c.beginPath();c.rect(0,0,400,330);c.clip();const WN=(process.env.WIN||'0,300').split(',').map(Number);c.translate(-WN[0],-WN[1]);
   if(process.env.SOLO){c.drawImage(one,0,0)}else{c.drawImage(im,0,0);c.globalAlpha=.6;c.drawImage(one,0,0);c.globalAlpha=1;}c.restore();
   c.fillStyle='#03c';c.font='13px sans-serif';c.fillText(vals[i],x+4,y+14);
  }
