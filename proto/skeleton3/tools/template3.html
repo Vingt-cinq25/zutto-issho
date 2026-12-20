@@ -151,8 +151,8 @@ const ACTS=[['idle','たつ'],['walk','歩く'],['trot','小走り'],['wag','し
   try{
   const t0=performance.now();
   let [c,r]=fit(cvO);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvO.width,cvO.height);old.draw(c,now,cvO.width/2,cvO.height-10*r,.56*cvO.width/200);
-  [c,r]=fit(cvN);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvN.width,cvN.height);main.draw(c,now,cvN.width/2,cvN.height-10*r,.31*cvN.width/200,{bones:bonesBox.checked});
-  [c,r]=fit(cvB);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvB.width,cvB.height);big.draw(c,now,cvB.width/2,cvB.height-12*r,.54*cvB.width/400,{bones:bonesBox.checked});
+  [c,r]=fit(cvN);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvN.width,cvN.height);main.draw(c,now,cvN.width/2,cvN.height-10*r,.29*cvN.width/200,{bones:bonesBox.checked});
+  [c,r]=fit(cvB);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvB.width,cvB.height);big.draw(c,now,cvB.width/2,cvB.height-12*r,.5*cvB.width/400,{bones:bonesBox.checked});
   [c,r]=fit(cvW);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvW.width,cvW.height);
   const ww=cvW.width/r;
   for(const d of walkers){

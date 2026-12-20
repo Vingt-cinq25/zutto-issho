@@ -28,11 +28,11 @@ const BASE = {idle:'stand',walk:'stand',trot:'stand',wag:'stand',ears:'stand',bl
 
 // 動きの値（骨ごとに [回転(度、時計回り+), x, y]、その姿勢のキャンバス座標）
 const A = {
- paw:  {fleg_front_up:[-45,0,0], fleg_front_low:[-20,0,0], head:[-4,0,0]},
- beg:  {body:[-6,0,0], head:[4,0,0], fleg_front_up:[-30,0,-15], fleg_front_low:[55,0,0], fleg_back_up:[-28,0,-12], fleg_back_low:[58,0,0]},
+ paw:  {fleg_front_up:[-25,0,0], fleg_front_low:[-40,0,0], head:[-4,0,0]},
+ beg:  {body:[-10,0,0], head:[6,0,0], fleg_front_up:[-10,0,-25], fleg_front_low:[85,0,0], fleg_back_up:[-8,0,-22], fleg_back_low:[88,0,0]},
  sleep:{head:[9,-6,14], ear_front:[8,0,0], ear_back:[8,0,0], tail_base:[0,0,0]},
- eat1: {body:[4,0,0], head:[8,10,70], fleg_front_up:[-4,0,0], fleg_back_up:[-4,0,0]},
- eat2: {body:[4,0,0], head:[11,12,80], fleg_front_up:[-4,0,0], fleg_back_up:[-4,0,0]},
+ eat1: {body:[8,0,0], head:[8,4,28], fleg_front_up:[-8,0,0], fleg_back_up:[-8,0,0]},
+ eat2: {body:[8,0,0], head:[11,4,34], fleg_front_up:[-8,0,0], fleg_back_up:[-8,0,0]},
 };
 
 class Dog {
@@ -53,7 +53,7 @@ class Dog {
   const rm = this.reduce(), amp = rm ? .35 : 1, spd = rm ? .5 : 1, el = now - this.t0;
   const breathe = {body:[0,0,Math.sin(now/650*spd)*1.2*amp], head:[Math.sin(now/650*spd+1)*1.0*amp,0,0]};
   const et = (now % 5200) < 260 && !rm ? Math.sin((now % 5200)/260*Math.PI) : 0;
-  const ears = {ear_front:[-5*et,0,0], ear_back:[4*et,0,0]};
+  const ears = {ear_front:[-3.5*et,0,0], ear_back:[3*et,0,0]};
   const tailIdle = {tail_base:[Math.sin(now/900*spd)*2*amp,0,0], tail_tip:[Math.sin(now/900*spd-.6)*3*amp,0,0]};
   let p; this.mouthOpen = true;
   switch (this.mode){
@@ -67,7 +67,7 @@ class Dog {
     p = lerp(this.from, p, Math.min(1, el/250)); break;
    }
    case 'wag': {const w=Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6));p=add(lerp(this.from,{},Math.min(1,el/250)),{tail_base:[w*(rm?3:7),0,0],tail_tip:[Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6)-.9)*(rm?5:12),0,0],head:[Math.sin(el/500)*1.5*amp,0,0]});break}
-   case 'ears': {const e=Math.sin(el/1000*Math.PI*2*1.4);p={ear_front:[-12*e*amp,0,0],ear_back:[10*e*amp,0,0],head:[2.5*e*amp,0,0]};break}
+   case 'ears': {const e=Math.sin(el/1000*Math.PI*2*1.4);p={ear_front:[-7*e*amp,0,0],ear_back:[6*e*amp,0,0],head:[2*e*amp,0,0]};break}
    case 'blinktest': p = breathe; break;
    case 'mouthtest': p = breathe; this.mouthOpen = Math.floor(el/450)%2 === 0; break;
    case 'eat': {const k=(Math.sin(el/1000*Math.PI*2*(rm?.8:2.2))+1)/2;p=el<450?lerp(this.from,A.eat1,ease(el/450)):lerp(A.eat1,A.eat2,k*(rm?.4:1));this.mouthOpen=el<450||k>.5;break}

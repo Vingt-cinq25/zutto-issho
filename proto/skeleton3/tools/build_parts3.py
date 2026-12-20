@@ -35,6 +35,10 @@ for name, P in rig['poses'].items():
     # eye_close / mouth_close は eye_open / mouth_open と同じ変換
     J = dict(rig['joints_px']) if name == 'stand' else dict(P['joints_px'])
     if name == 'stand': J.update(P.get('joints_px', {}))
+    # グラディス調整: 耳の回転の中心を耳の付け根の下の方へ（上の方だと回したとき付け根が頭から離れる）
+    hs0 = T.get('head', [1])[0]
+    for e in ('ear_front_root', 'ear_back_root'):
+        J[e] = [J[e][0], J[e][1] + round(28 * hs0)]
     body = {'stand': 'body', 'sit': 'body_sit', 'down': 'body_down'}[name]
     if name == 'stand':
         F = [[n, foot[n]] for n in ('fleg_front_low', 'fleg_back_low', 'hleg_front_low', 'hleg_back_low')]
