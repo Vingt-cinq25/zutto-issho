@@ -2,7 +2,7 @@
 const {createCanvas,SK,loadRig,fs}=require('./util.js');
 (async()=>{
  const POSES=require('/home/user/work/poses.js');
- const R=await loadRig('/home/user/work/b',POSES);
+ const R=await loadRig(process.env.RIG||'/home/user/work/b',POSES);
  const spec=JSON.parse(process.argv[2]); // [[mode,ms,label,[x0,y0,w,h]],...]
  const S=260,cols=4,rows=Math.ceil(spec.length/cols);
  const cv=createCanvas(S*cols,(S+18)*rows),c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);

@@ -1,5 +1,6 @@
 import json,base64,sys
-B='/home/user/work/b'
+import os
+B=os.environ.get('RIG','/home/user/work/b')
 rig=json.load(open(B+'/rig_data.json'))
 old=json.load(open('/home/user/work/old_assets.json'))
 src={k:'data:image/webp;base64,'+base64.b64encode(open(f'{B}/parts/{k}.webp','rb').read()).decode() for k in rig['parts']}

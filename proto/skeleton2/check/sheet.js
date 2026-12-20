@@ -3,7 +3,7 @@ const {createCanvas,SK,loadRig,fs}=require('./util.js');
 (async()=>{
  delete require.cache[require.resolve('/home/user/work/poses.js')];
  const POSES=require('/home/user/work/poses.js');
- const R=await loadRig('/home/user/work/b',POSES);
+ const R=await loadRig(process.env.RIG||'/home/user/work/b',POSES);
  const spec=JSON.parse(process.argv[2]); // [[mode, ms, label, opts],...]
  const cols=+process.argv[3]||4, sc=+(process.argv[4]||.42), cw=Math.round(700*sc), ch=Math.round(640*sc)+18;
  const rows=Math.ceil(spec.length/cols);

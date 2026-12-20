@@ -1,7 +1,7 @@
 const {createCanvas,SK,loadRig,fs}=require('./util.js');
 (async()=>{
  const POSES=require('/home/user/work/poses.js');
- const R=await loadRig('/home/user/work/b',POSES);
+ const R=await loadRig(process.env.RIG||'/home/user/work/b',POSES);
  fs.mkdirSync('/tmp/fr',{recursive:true});
  const sc=.38,W=270,H=250;let n=0;
  const dog=new SK.Dog(R);dog.blinkAt=1e12;

@@ -3,8 +3,8 @@ const {createCanvas,loadImage,SK,loadRig,fs}=require('./util.js');
 (async()=>{
  delete require.cache[require.resolve('/home/user/work/poses.js')];
  const POSES=require('/home/user/work/poses.js');
- const R=await loadRig('/home/user/work/b',POSES);
- const D='/mnt/project-files/zutto-michael/20261220_shiba2/reference/20261220_マイケル→グラディス_shiba2_';
+ const R=await loadRig(process.env.RIG||'/home/user/work/b',POSES);
+ const D=(process.env.REFD||'/mnt/project-files/zutto-michael/20261220_shiba2/')+'reference/20261220_マイケル→グラディス_shiba2_';
  const rows=process.argv.slice(2).length?process.argv.slice(2):['stand:full','sit:full_sit','down:full_down'];
  const cv=createCanvas(650*3,620*rows.length),c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
  for(let i=0;i<rows.length;i++){

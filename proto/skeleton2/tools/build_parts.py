@@ -3,7 +3,8 @@ import json,io,base64,sys,os
 import numpy as np, cv2
 CLEAN='--raw' not in sys.argv; cleaned={}
 from PIL import Image
-D='/mnt/project-files/zutto-michael/20261220_shiba2/'
+import os
+D=os.environ.get('SRC','/mnt/project-files/zutto-michael/20261220_shiba2/')
 OUT=sys.argv[1]; os.makedirs(OUT+'/parts',exist_ok=True)
 rig=json.load(open(D+'parts/20261220_マイケル→グラディス_shiba2_rig.json'))
 parts={}; foot={}
@@ -26,7 +27,7 @@ for k,v in rig['part_files'].items():
     parts[k]={'ox':x0,'oy':y0,'w':x1-x0,'h':y1-y0,'webp':len(b.getvalue())}
     a=np.asarray(im)[...,3]
     ys,xs=np.where(a>128); my=ys.max(); foot[k]=[float(xs[ys>=my-3].mean()),float(my)]
-J=dict(rig['joints_px']); J['body_c']=[300,400]
+J=dict(rig['joints_px']); J.setdefault('body_c',[300,400])
 # グラディスが調整した関節（部品どうしの重なりの中に入れる）
 ADJ={'neck':[430,300],'fleg_back_elbow':[445,428],'tail_root':[116,336],'ear_front_root':[407,148]}
 J0=dict(J); J.update(ADJ)
