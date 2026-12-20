@@ -24,9 +24,22 @@ def neck_fill():
         sh = np.zeros_like(lo); sh[dy:, :W + dx] = lo[:-dy, -dx:]
         a1 = sh[..., 3:4] / 255; acc[..., :3] = sh[..., :3] * a1 + acc[..., :3] * (1 - a1); acc[..., 3:4] = 255 * (a1 + acc[..., 3:4] / 255 * (1 - a1))
     return Image.fromarray(np.clip(acc, 0, 255).astype(np.uint8), 'RGBA')
+
+# グラディス追加（マイケルの絵の直しが来るまでのつなぎ）: 立ちの胴の背中に描かれた、しっぽの付け根の白い毛先を消す
+def body_fix(im):
+    a = np.asarray(im).copy(); al = a[..., 3].astype(np.float32)
+    yb = 300.5
+    for x in range(236, 374):
+        w = 1.0 if x >= 250 else (x - 236) / 14  # 端はなだらかに
+        for y in range(270, 304):
+            k = np.clip((y - (yb - 2)) / 3, 0, 1)  # 背中の線の上だけ消す（2〜3pxでぼかす）
+            al[y, x] = al[y, x] * (1 - w + w * k)
+    a[..., 3] = np.clip(al, 0, 255).astype(np.uint8)
+    return Image.fromarray(a, 'RGBA')
 SRCS = dict(rig['part_files']); SRCS['neck_fill'] = None
 for k, v in SRCS.items():
     im = neck_fill() if v is None else Image.open(D + 'parts/' + v).convert('RGBA'); assert im.size == (W, H), (k, im.size)
+    if k == 'body': im = body_fix(im)
     x0, y0, x1, y1 = im.getchannel('A').getbbox()
     x0 = max(0, x0 - 1); y0 = max(0, y0 - 1); x1 = min(W, x1 + 1); y1 = min(H, y1 + 1)
     c = im.crop((x0, y0, x1, y1)); c.save(f'{OUT}/parts/{k}.png')
