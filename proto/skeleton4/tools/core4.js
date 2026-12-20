@@ -57,7 +57,8 @@ class Dog {
   const et = (now % 5200) < 260 && !rm ? Math.sin((now % 5200)/260*Math.PI) : 0;
   // 耳は内側（先が頭の中央へ）にだけ動かす。外側へ回すと付け根の内側の角が頭から浮いて見えるため
   const ears = {ear_front:[3.5*et,0,0], ear_back:[-3*et,0,0]};
-  const tailIdle = {tail_base:[Math.sin(now/900*spd)*2*amp,0,0], tail_tip:[Math.sin(now/900*spd-.6)*3*amp,0,0]};
+  // しっぽの付け根は背中側（時計回り）にだけ振る。逆へ振ると胴の上に描かれた付け根の白い毛先がのぞくため
+  const tailIdle = {tail_base:[(Math.sin(now/900*spd)+1)*2*amp,0,0], tail_tip:[Math.sin(now/900*spd-.6)*3*amp,0,0]};
   let p; this.mouthOpen = true;
   switch (this.mode){
    case 'walk': case 'trot': {
@@ -66,10 +67,10 @@ class Dog {
     p = {fleg_front_up:[-Af*s,0,0], fleg_front_low:[c>0?B*c:0,0,0], hleg_back_up:[-Ah*s,0,0], hleg_back_low:[c>0?B*c:0,0,0],
          fleg_back_up:[Af*s,0,0], fleg_back_low:[c<0?-B*c:0,0,0], hleg_front_up:[Ah*s,0,0], hleg_front_low:[c<0?-B*c:0,0,0],
          body:[0,0,-Math.abs(s)*(trot?5:2.5)*amp], head:[Math.sin(2*t)*1.2*amp,0,0],
-         tail_base:[s*(trot?5:3)*amp,0,0], tail_tip:[Math.sin(t-.7)*(trot?8:5)*amp,0,0]};
+         tail_base:[(s+1)*(trot?5:3)*amp,0,0], tail_tip:[Math.sin(t-.7)*(trot?8:5)*amp,0,0]};
     p = lerp(this.from, p, Math.min(1, el/250)); break;
    }
-   case 'wag': {const w=Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6));p=add(lerp(this.from,{},Math.min(1,el/250)),{tail_base:[w*(rm?3:7),0,0],tail_tip:[Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6)-.9)*(rm?5:12),0,0],head:[Math.sin(el/500)*1.5*amp,0,0]});break}
+   case 'wag': {const w=Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6));p=add(lerp(this.from,{},Math.min(1,el/250)),{tail_base:[(w+1)*(rm?3:7),0,0],tail_tip:[Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6)-.9)*(rm?5:12),0,0],head:[Math.sin(el/500)*1.5*amp,0,0]});break}
    case 'ears': {const e=Math.sin(el/1000*Math.PI*2*1.4),k=(1-Math.cos(el/1000*Math.PI*2*1.4))/2;p={ear_front:[7*k*amp,0,0],ear_back:[-6*k*amp,0,0],head:[2*e*amp,0,0]};break}
    case 'blinktest': p = breathe; break;
    case 'mouthtest': p = breathe; this.mouthOpen = Math.floor(el/450)%2 === 0; break;
