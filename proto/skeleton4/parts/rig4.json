@@ -223,6 +223,13 @@
    "w": 65,
    "h": 73,
    "webp": 2280
+  },
+  "neck_fill": {
+   "ox": 442,
+   "oy": 252,
+   "w": 263,
+   "h": 159,
+   "webp": 5742
   }
  },
  "POSES": {
@@ -234,6 +241,7 @@
     "hleg_back_up",
     "fleg_back_low",
     "fleg_back_up",
+    "neck_fill",
     "body",
     "hleg_front_low",
     "hleg_front_up",
@@ -343,6 +351,7 @@
     "tail_base",
     "fleg_back_low_sit",
     "fleg_back_up_sit",
+    "neck_fill",
     "body_sit",
     "fleg_front_low_sit",
     "fleg_front_up_sit",
@@ -500,6 +509,7 @@
     "tail_base",
     "fleg_back_low_down",
     "fleg_back_up_down",
+    "neck_fill",
     "body_down",
     "fleg_front_low_down",
     "fleg_front_up_down",
@@ -655,6 +665,7 @@
    "order": [
     "tail_tip",
     "tail_base",
+    "neck_fill",
     "body_sit",
     "fleg_back_low_beg",
     "fleg_back_up_beg",

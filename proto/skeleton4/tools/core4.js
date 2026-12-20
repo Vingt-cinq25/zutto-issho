@@ -14,7 +14,7 @@ const BONES = {
 const ORDER = Object.keys(BONES);
 const boneOf = p => {
  if (/^body/.test(p)) return 'body';
- if (/^(eye|mouth)_/.test(p)) return 'head';
+ if (/^(eye|mouth)_|^neck_fill$/.test(p)) return 'head';
  return p.replace(/_(sit|down|beg)$/, '');
 };
 const mul = (a, b) => [a[0]*b[0]+a[2]*b[1], a[1]*b[0]+a[3]*b[1], a[0]*b[2]+a[2]*b[3], a[1]*b[2]+a[3]*b[3], a[0]*b[4]+a[2]*b[5]+a[4], a[1]*b[4]+a[3]*b[5]+a[5]];
@@ -31,7 +31,7 @@ const A = {
  paw:  {fleg_front_up:[-20,0,0], fleg_front_low:[-46,0,0], head:[-4,0,0]},
  // v4 はチンチン専用の前足があるので、小さく動かすだけ
  beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_low:[8,0,0], fleg_back_low:[-7,0,0]},
- sleep:{head:[9,-6,14], ear_front:[8,0,0], ear_back:[8,0,0], tail_base:[0,0,0]},
+ sleep:{head:[9,-6,14], ear_front:[8,0,0], ear_back:[-4,0,0], tail_base:[0,0,0]},
  // 胴を大きく傾けると後ろ足が浮くので、胴はほんの少しだけ傾けて下げ、首（頭）で下を向く
  eat1: {body:[1,0,6], head:[20,2,18]},
  eat2: {body:[1,0,6], head:[24,2,24]},
@@ -55,7 +55,8 @@ class Dog {
   const rm = this.reduce(), amp = rm ? .35 : 1, spd = rm ? .5 : 1, el = now - this.t0;
   const breathe = {body:[0,0,Math.sin(now/650*spd)*1.2*amp], head:[Math.sin(now/650*spd+1)*1.0*amp,0,0]};
   const et = (now % 5200) < 260 && !rm ? Math.sin((now % 5200)/260*Math.PI) : 0;
-  const ears = {ear_front:[-3.5*et,0,0], ear_back:[3*et,0,0]};
+  // 耳は内側（先が頭の中央へ）にだけ動かす。外側へ回すと付け根の内側の角が頭から浮いて見えるため
+  const ears = {ear_front:[3.5*et,0,0], ear_back:[-3*et,0,0]};
   const tailIdle = {tail_base:[Math.sin(now/900*spd)*2*amp,0,0], tail_tip:[Math.sin(now/900*spd-.6)*3*amp,0,0]};
   let p; this.mouthOpen = true;
   switch (this.mode){
@@ -69,7 +70,7 @@ class Dog {
     p = lerp(this.from, p, Math.min(1, el/250)); break;
    }
    case 'wag': {const w=Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6));p=add(lerp(this.from,{},Math.min(1,el/250)),{tail_base:[w*(rm?3:7),0,0],tail_tip:[Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6)-.9)*(rm?5:12),0,0],head:[Math.sin(el/500)*1.5*amp,0,0]});break}
-   case 'ears': {const e=Math.sin(el/1000*Math.PI*2*1.4);p={ear_front:[-7*e*amp,0,0],ear_back:[6*e*amp,0,0],head:[2*e*amp,0,0]};break}
+   case 'ears': {const e=Math.sin(el/1000*Math.PI*2*1.4),k=(1-Math.cos(el/1000*Math.PI*2*1.4))/2;p={ear_front:[7*k*amp,0,0],ear_back:[-6*k*amp,0,0],head:[2*e*amp,0,0]};break}
    case 'blinktest': p = breathe; break;
    case 'mouthtest': p = breathe; this.mouthOpen = Math.floor(el/450)%2 === 0; break;
    case 'eat': {const k=(Math.sin(el/1000*Math.PI*2*(rm?.8:2.2))+1)/2;p=el<450?lerp(this.from,A.eat1,ease(el/450)):lerp(A.eat1,A.eat2,k*(rm?.4:1));this.mouthOpen=el<450||k>.5;break}
@@ -103,7 +104,7 @@ class Dog {
    if (n === 'EYES') n = blink ? 'eye_close' : 'eye_open';
    else if (n === 'MOUTH') n = this.mouthOpen ? 'mouth_open' : 'mouth_close';
    const pt = R.P[n]; if (!pt) continue;
-   const tn = n === 'eye_close' ? 'eye_open' : n === 'mouth_close' ? 'mouth_open' : n;
+   const tn = n === 'eye_close' ? 'eye_open' : n === 'mouth_close' ? 'mouth_open' : n === 'neck_fill' ? 'head' : n;
    const m = mul(M[boneOf(n)], PS.T[n] || PS.T[tn] || I);
    ctx.save(); ctx.transform(m[0],m[1],m[2],m[3],m[4],m[5]); if (pt.w) ctx.drawImage(pt.img, pt.ox, pt.oy, pt.w, pt.h); else ctx.drawImage(pt.img, pt.ox, pt.oy); ctx.restore();
   }

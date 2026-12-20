@@ -9,8 +9,24 @@ OUT = sys.argv[1]; os.makedirs(OUT + '/parts', exist_ok=True)
 rig = json.load(open(D + 'parts/20261220_マイケル→グラディス_shiba2_rig.json'))
 W, H = rig['canvas']['width'], rig['canvas']['height']
 parts, foot = {}, {}
-for k, v in rig['part_files'].items():
-    im = Image.open(D + 'parts/' + v).convert('RGBA'); assert im.size == (W, H), (k, im.size)
+
+# グラディス追加: 首のつなぎ目の下地（頭の下半分を少しずつ下へずらして重ねたもの）。胴の後ろに描いて、喉と首の後ろのくびれを埋める
+def neck_fill():
+    from PIL import ImageFilter
+    im = Image.open(D + 'parts/' + rig['part_files']['head']).convert('RGBA')
+    # 外側の輪郭線をずらして写さないよう、縁を少し削る
+    al = im.getchannel('A').filter(ImageFilter.MinFilter(int(os.environ.get('NF_ER', '9'))))
+    im.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel('A')), np.asarray(al))))
+    lo = np.asarray(im).astype(np.float32).copy(); lo[:int(os.environ.get('NF_TOP', '250'))] = 0
+    acc = np.zeros_like(lo)
+    for dy in [int(v) for v in os.environ.get('NF_DY', '3,6,9,12,15,18,21,24,27,30,33,36').split(',')]:
+        dx = -round(dy * float(os.environ.get('NF_SL', '0.45')))  # 下へいくほど少し後ろ（胸の線に沿う）
+        sh = np.zeros_like(lo); sh[dy:, :W + dx] = lo[:-dy, -dx:]
+        a1 = sh[..., 3:4] / 255; acc[..., :3] = sh[..., :3] * a1 + acc[..., :3] * (1 - a1); acc[..., 3:4] = 255 * (a1 + acc[..., 3:4] / 255 * (1 - a1))
+    return Image.fromarray(np.clip(acc, 0, 255).astype(np.uint8), 'RGBA')
+SRCS = dict(rig['part_files']); SRCS['neck_fill'] = None
+for k, v in SRCS.items():
+    im = neck_fill() if v is None else Image.open(D + 'parts/' + v).convert('RGBA'); assert im.size == (W, H), (k, im.size)
     x0, y0, x1, y1 = im.getchannel('A').getbbox()
     x0 = max(0, x0 - 1); y0 = max(0, y0 - 1); x1 = min(W, x1 + 1); y1 = min(H, y1 + 1)
     c = im.crop((x0, y0, x1, y1)); c.save(f'{OUT}/parts/{k}.png')
@@ -25,6 +41,7 @@ POSES = {}
 BODY = {'stand': 'body', 'sit': 'body_sit', 'down': 'body_down', 'beg': 'body_sit'}
 for name, P in rig['poses'].items():
     order = [{'eye_open': 'EYES', 'mouth_open': 'MOUTH'}.get(n, n) for n in P['back_to_front']]
+    order.insert(order.index(BODY[name]), 'neck_fill')
     T = {}
     for part, t in P.get('part_transforms', {}).items():
         sc = t.get('scale', 1); tx, ty = t.get('translate', [0, 0]); T[part] = [sc, 0, 0, sc, tx, ty]
