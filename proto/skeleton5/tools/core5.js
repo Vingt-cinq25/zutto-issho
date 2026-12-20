@@ -1,0 +1,129 @@
+"use strict";
+// ずっといっしょ 骨格アニメ試作 v5（マイケルの成犬 v5 部品・姿勢別 rig、頭の縮尺は全姿勢1.0）
+// 姿勢ごとに部品・関節・部品の変換（拡大縮小＋移動）が違う。座標は 850×660 キャンバス。
+const SK3 = (() => {
+const BONES = {
+ body: [null, 'body_c'], head: ['body', 'neck'],
+ ear_front: ['head', 'ear_front_root'], ear_back: ['head', 'ear_back_root'],
+ fleg_front_up: ['body', 'fleg_front_shoulder'], fleg_front_low: ['fleg_front_up', 'fleg_front_elbow'],
+ fleg_back_up: ['body', 'fleg_back_shoulder'], fleg_back_low: ['fleg_back_up', 'fleg_back_elbow'],
+ hleg_front_up: ['body', 'hleg_front_hip'], hleg_front_low: ['hleg_front_up', 'hleg_front_knee'],
+ hleg_back_up: ['body', 'hleg_back_hip'], hleg_back_low: ['hleg_back_up', 'hleg_back_knee'],
+ tail_base: ['body', 'tail_root'], tail_tip: ['tail_base', 'tail_mid'],
+};
+const ORDER = Object.keys(BONES);
+const boneOf = p => {
+ if (/^body/.test(p)) return 'body';
+ if (/^(eye|mouth)_|^neck_fill$/.test(p)) return 'head';
+ return p.replace(/_(sit|down|beg)$/, '');
+};
+const mul = (a, b) => [a[0]*b[0]+a[2]*b[1], a[1]*b[0]+a[3]*b[1], a[0]*b[2]+a[2]*b[3], a[1]*b[2]+a[3]*b[3], a[0]*b[4]+a[2]*b[5]+a[4], a[1]*b[4]+a[3]*b[5]+a[5]];
+const ap = (m, x, y) => [m[0]*x+m[2]*y+m[4], m[1]*x+m[3]*y+m[5]];
+function local(px, py, deg, tx, ty){const r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return [c,s,-s,c,px-c*px+s*py+tx,py-s*px-c*py+ty]}
+const Z = [0,0,0], I = [1,0,0,1,0,0];
+function add(a, b){const o={};for(const k of ORDER){const p=a[k]||Z,q=b[k]||Z;o[k]=[p[0]+q[0],p[1]+q[1],p[2]+q[2]]}return o}
+function lerp(a, b, t){const o={};for(const k of ORDER){const p=a[k]||Z,q=b[k]||Z;o[k]=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t]}return o}
+const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+const BASE = {idle:'stand',walk:'stand',trot:'stand',wag:'stand',ears:'stand',blinktest:'stand',mouthtest:'stand',eat:'stand',turn:'stand',sit:'sit',paw:'sit',beg:'beg',down:'down',sleep:'down'};
+
+// 動きの値（骨ごとに [回転(度、時計回り+), x, y]、その姿勢のキャンバス座標）
+const A = {
+ paw:  {fleg_front_up:[-20,0,0], fleg_front_low:[-46,0,0], head:[-4,0,0]},
+ // v4 はチンチン専用の前足があるので、小さく動かすだけ
+ // v5 はチンチン専用の前足が差し出した形で描かれている。さらに肩ごと12px前へ、手首を15度前へ
+ beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_up:[0,12,0], fleg_front_low:[-15,0,0], fleg_back_up:[0,12,0], fleg_back_low:[-15,0,0]},
+ sleep:{head:[9,-6,14], ear_front:[8,0,0], ear_back:[-4,0,0], tail_base:[0,0,0]},
+ // 胴を大きく傾けると後ろ足が浮くので、胴はほんの少しだけ傾けて下げ、首（頭）で下を向く
+ eat1: {body:[1,0,6], head:[20,2,18]},
+ eat2: {body:[1,0,6], head:[24,2,24]},
+};
+
+class Dog {
+ constructor(R, opt = {}){
+  this.R = R; this.reduce = opt.reduce || (() => false); this.mk = opt.makeCanvas;
+  this.mode = 'idle'; this.t0 = 0; this.from = {}; this.cur = {};
+  this.pose = 'stand'; this.prevPose = 'stand'; this.prevSnap = {}; this.tr = 1;
+  this.face = 1; this.faceT = 1; this.blinkAt = 1500 + Math.random()*2500; this.mouthOpen = true;
+ }
+ set(mode, now){
+  const np = BASE[mode] || 'stand';
+  if (np !== this.pose){this.prevPose = this.pose; this.prevSnap = this.cur || {}; this.tStart = now; this.from = {}} else this.from = this.cur || {};
+  this.pose = np; this.mode = mode; this.t0 = now;
+  if (mode === 'turn'){this.faceFrom = this.faceT; this.faceTo = -this.faceT}
+ }
+ seq(list, el){let t=el,prev=this.from;for(const [p,ms] of list){if(t<ms)return lerp(prev,p,ease(t/ms));t-=ms;prev=p}return prev}
+ anim(now){
+  const rm = this.reduce(), amp = rm ? .35 : 1, spd = rm ? .5 : 1, el = now - this.t0;
+  const breathe = {body:[0,0,Math.sin(now/650*spd)*1.2*amp], head:[Math.sin(now/650*spd+1)*1.0*amp,0,0]};
+  const et = (now % 5200) < 260 && !rm ? Math.sin((now % 5200)/260*Math.PI) : 0;
+  // 耳は内側（先が頭の中央へ）にだけ動かす。v5 でも外側へ回すと付け根の内側の角が少し浮くため
+  const ears = {ear_front:[3.5*et,0,0], ear_back:[-3*et,0,0]};
+  // しっぽ（付け根も先も）は背中側（時計回り）にだけ振る。逆へ振ると部品の下の切り口が背中から浮いて段に見えるため
+  const tailIdle = {tail_base:[(Math.sin(now/900*spd)+1)*2*amp,0,0], tail_tip:[(Math.sin(now/900*spd-.6)+1)*3*amp,0,0]};
+  let p; this.mouthOpen = true;
+  switch (this.mode){
+   case 'walk': case 'trot': {
+    const trot = this.mode === 'trot', f = (trot?2.4:1.5)*spd, t = el/1000*f*Math.PI*2, s = Math.sin(t), c = Math.cos(t);
+    const Af = (trot?20:15)*amp, Ah = (trot?18:13)*amp, B = (trot?28:20)*amp;
+    p = {fleg_front_up:[-Af*s,0,0], fleg_front_low:[c>0?B*c:0,0,0], hleg_back_up:[-Ah*s,0,0], hleg_back_low:[c>0?B*c:0,0,0],
+         fleg_back_up:[Af*s,0,0], fleg_back_low:[c<0?-B*c:0,0,0], hleg_front_up:[Ah*s,0,0], hleg_front_low:[c<0?-B*c:0,0,0],
+         body:[0,0,-Math.abs(s)*(trot?5:2.5)*amp], head:[Math.sin(2*t)*1.2*amp,0,0],
+         tail_base:[(s+1)*(trot?5:3)*amp,0,0], tail_tip:[(Math.sin(t-.7)+1)*(trot?8:5)*amp,0,0]};
+    p = lerp(this.from, p, Math.min(1, el/250)); break;
+   }
+   case 'wag': {const w=Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6));p=add(lerp(this.from,{},Math.min(1,el/250)),{tail_base:[(w+1)*(rm?3:7),0,0],tail_tip:[(Math.sin(el/1000*Math.PI*2*(rm?1.2:3.6)-.9)+1)*(rm?5:12),0,0],head:[Math.sin(el/500)*1.5*amp,0,0]});break}
+   case 'ears': {const e=Math.sin(el/1000*Math.PI*2*1.4),k=(1-Math.cos(el/1000*Math.PI*2*1.4))/2;p={ear_front:[7*k*amp,0,0],ear_back:[-6*k*amp,0,0],head:[2*e*amp,0,0]};break}
+   case 'blinktest': p = breathe; break;
+   case 'mouthtest': p = breathe; this.mouthOpen = Math.floor(el/450)%2 === 0; break;
+   case 'eat': {const k=(Math.sin(el/1000*Math.PI*2*(rm?.8:2.2))+1)/2;p=el<450?lerp(this.from,A.eat1,ease(el/450)):lerp(A.eat1,A.eat2,k*(rm?.4:1));this.mouthOpen=el<450||k>.5;break}
+   case 'paw': p = this.seq([[{},400],[A.paw,450],[A.paw,900],[{},450]], el); break;
+   // チンチンは前足を出したまま保ち、手先を小さく揺らす（最後に縮こまった形へ戻らないように）
+   case 'beg': {const w=el<450?0:Math.sin((el-450)/380);p=add(this.seq([[A.beg,450]], el),{fleg_front_low:[w*4*amp,0,0],fleg_back_low:[Math.sin((el-450)/380+.6)*(el<450?0:4)*amp,0,0]});break}
+   case 'sleep': p = add(this.seq([[A.sleep,700]], el), {body:[0,0,Math.sin(now/1100)*1.4*amp]}); break;
+   case 'turn': {const k=Math.min(1,el/(rm?250:420));this.faceT=this.faceFrom+(this.faceTo-this.faceFrom)*ease(k);if(k>=1){this.face=this.faceTo;this.mode='idle';this.t0=now;this.from=this.cur}p=lerp(this.from,{},Math.min(1,el/250));break}
+   default: p = add(lerp(this.from, {}, Math.min(1, el/350)), breathe);
+  }
+  if (!['walk','trot','wag','sleep'].includes(this.mode)) p = add(p, tailIdle);
+  if (this.mode !== 'ears' && this.mode !== 'sleep') p = add(p, ears);
+  this.cur = p; return p;
+ }
+ blinking(now){if(this.mode==='blinktest')return Math.floor((now-this.t0)/600)%2===1;if(this.mode==='sleep')return true;if(this.reduce())return false;if(now>this.blinkAt+140)this.blinkAt=now+2200+Math.random()*3000;return now>this.blinkAt&&now<this.blinkAt+140}
+ matrices(pose, p){
+  const PS = this.R.POSES[pose], M = {};
+  for (const k of ORDER){const [par, jn] = BONES[k], j = PS.J[jn]; if (!j){M[k]=par?M[par]:I;continue} const q = p[k]||Z; let m = local(j[0], j[1], q[0], q[1], q[2]); if (par) m = mul(M[par], m); M[k] = m}
+  // 接地: いちばん低い足先を床へ
+  let maxY = -1e9;
+  for (const [part, pt] of PS.foot){const T = PS.T[part] || I, m = mul(M[boneOf(part)], T), y = ap(m, pt[0], pt[1])[1]; if (y > maxY) maxY = y}
+  return [M, maxY];
+ }
+ drawPose(ctx, pose, p, now, opt){
+  const R = this.R, PS = R.POSES[pose], [M, maxY] = this.matrices(pose, p), blink = this.blinking(now);
+  ctx.save();
+  // 姿勢ごとの大きさ合わせ（頭の大きさが立ち姿と同じになるように）、足もと中央を基準に
+  // 首の位置を姿勢どうしで横にそろえる（座っても頭の真下に体がくる）
+  const sx = (R.POSES.stand.J.neck[0] - R.CX) * R.POSES.stand.scale, cx = PS.J.neck[0] - sx / PS.scale;
+  ctx.scale(PS.scale, PS.scale); ctx.translate(-cx, -maxY);
+  for (let n of PS.order){
+   if (n === 'EYES') n = blink ? 'eye_close' : 'eye_open';
+   else if (n === 'MOUTH') n = this.mouthOpen ? 'mouth_open' : 'mouth_close';
+   const pt = R.P[n]; if (!pt) continue;
+   const tn = n === 'eye_close' ? 'eye_open' : n === 'mouth_close' ? 'mouth_open' : n === 'neck_fill' ? 'head' : n;
+   const m = mul(M[boneOf(n)], PS.T[n] || PS.T[tn] || I);
+   ctx.save(); ctx.transform(m[0],m[1],m[2],m[3],m[4],m[5]); if (pt.w) ctx.drawImage(pt.img, pt.ox, pt.oy, pt.w, pt.h); else ctx.drawImage(pt.img, pt.ox, pt.oy); ctx.restore();
+  }
+  if (opt.bones){ctx.fillStyle='#e02020';for(const k of ORDER){const j=PS.J[BONES[k][1]];if(!j)continue;const q=ap(M[k],j[0],j[1]);ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.fill()}}
+  ctx.restore();
+ }
+ // (x,y)=足もと中央、scale=表示の縮尺（立ち姿の基準）
+ draw(ctx, now, x, y, scale, opt = {}){
+  const p = this.anim(now), R = this.R;
+  const begin = c => {c.save(); c.translate(x, y); c.scale(scale*this.faceT, scale)};
+  if (!opt.noShadow){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='rgba(120,90,60,.16)';ctx.beginPath();ctx.ellipse(0,-2,240,14,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+  // 姿勢の切りかえは一瞬で入れかえ、少しだけ縦に弾ませる（重ねて薄く見せると頭が二重に見えるため）
+  const el = now - (this.tStart || -1e9), bounce = this.reduce() ? 0 : (el < 220 ? Math.sin(el/220*Math.PI)*0.035 : 0);
+  begin(ctx); if (bounce) ctx.scale(1 + bounce*0.5, 1 - bounce); this.drawPose(ctx, this.pose, p, now, opt); ctx.restore();
+ }
+}
+return {Dog, BONES, A};
+})();
+if (typeof module !== 'undefined') module.exports = SK3;
