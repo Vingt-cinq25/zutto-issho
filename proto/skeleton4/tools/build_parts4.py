@@ -22,8 +22,12 @@ def neck_fill():
     for dy in [int(v) for v in os.environ.get('NF_DY', '3,6,9,12,15,18,21,24,27,30,33,36').split(',')]:
         dx = -round(dy * float(os.environ.get('NF_SL', '0.45')))  # 下へいくほど少し後ろ（胸の線に沿う）
         sh = np.zeros_like(lo); sh[dy:, :W + dx] = lo[:-dy, -dx:]
-        a1 = sh[..., 3:4] / 255; acc[..., :3] = sh[..., :3] * a1 + acc[..., :3] * (1 - a1); acc[..., 3:4] = 255 * (a1 + acc[..., 3:4] / 255 * (1 - a1))
-    return Image.fromarray(np.clip(acc, 0, 255).astype(np.uint8), 'RGBA')
+        a1 = sh[..., 3:4] / 255; a0 = acc[..., 3:4] / 255; ao = a1 + a0 * (1 - a1)
+        acc[..., :3] = np.where(ao > 0, (sh[..., :3] * a1 + acc[..., :3] * a0 * (1 - a1)) / np.maximum(ao, 1e-6), 0); acc[..., 3:4] = 255 * ao
+    out = Image.fromarray(np.clip(acc, 0, 255).astype(np.uint8), 'RGBA')
+    # 段々にならないよう、縁だけ少しぼかす
+    out.putalpha(out.getchannel('A').filter(ImageFilter.GaussianBlur(1.5)))
+    return out
 
 # グラディス追加（マイケルの絵の直しが来るまでのつなぎ）: 立ちの胴の背中に描かれた、しっぽの付け根の白い毛先を消す
 def body_fix(im):

@@ -30,7 +30,8 @@ const BASE = {idle:'stand',walk:'stand',trot:'stand',wag:'stand',ears:'stand',bl
 const A = {
  paw:  {fleg_front_up:[-20,0,0], fleg_front_low:[-46,0,0], head:[-4,0,0]},
  // v4 はチンチン専用の前足があるので、小さく動かすだけ
- beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_low:[8,0,0], fleg_back_low:[-7,0,0]},
+ // 前足を少し前へ出して「ちょうだい」の形に（専用前足のままだと胸に縮こまって見えるため）
+ beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_up:[6,0,0], fleg_front_low:[-55,0,0], fleg_back_up:[6,0,0], fleg_back_low:[-58,0,0]},
  sleep:{head:[9,-6,14], ear_front:[8,0,0], ear_back:[-4,0,0], tail_base:[0,0,0]},
  // 胴を大きく傾けると後ろ足が浮くので、胴はほんの少しだけ傾けて下げ、首（頭）で下を向く
  eat1: {body:[1,0,6], head:[20,2,18]},
