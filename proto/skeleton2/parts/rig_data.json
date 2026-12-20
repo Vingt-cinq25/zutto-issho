@@ -1,0 +1,524 @@
+{
+ "J": {
+  "neck": [
+   430,
+   300
+  ],
+  "fleg_front_shoulder": [
+   418,
+   359
+  ],
+  "fleg_front_elbow": [
+   445,
+   451
+  ],
+  "fleg_back_shoulder": [
+   454,
+   364
+  ],
+  "fleg_back_elbow": [
+   445,
+   428
+  ],
+  "hleg_front_hip": [
+   143,
+   381
+  ],
+  "hleg_front_knee": [
+   137,
+   468
+  ],
+  "hleg_back_hip": [
+   259,
+   379
+  ],
+  "hleg_back_knee": [
+   254,
+   453
+  ],
+  "tail_root": [
+   116,
+   336
+  ],
+  "tail_mid": [
+   158,
+   263
+  ],
+  "ear_front_root": [
+   407,
+   148
+  ],
+  "ear_back_root": [
+   555,
+   145
+  ],
+  "body_c": [
+   300,
+   400
+  ]
+ },
+ "J_michael": {
+  "neck": [
+   463,
+   303
+  ],
+  "fleg_front_shoulder": [
+   418,
+   359
+  ],
+  "fleg_front_elbow": [
+   445,
+   451
+  ],
+  "fleg_back_shoulder": [
+   454,
+   364
+  ],
+  "fleg_back_elbow": [
+   455,
+   426
+  ],
+  "hleg_front_hip": [
+   143,
+   381
+  ],
+  "hleg_front_knee": [
+   137,
+   468
+  ],
+  "hleg_back_hip": [
+   259,
+   379
+  ],
+  "hleg_back_knee": [
+   254,
+   453
+  ],
+  "tail_root": [
+   109,
+   310
+  ],
+  "tail_mid": [
+   158,
+   263
+  ],
+  "ear_front_root": [
+   410,
+   145
+  ],
+  "ear_back_root": [
+   555,
+   145
+  ],
+  "body_c": [
+   300,
+   400
+  ]
+ },
+ "J_adjusted": {
+  "neck": [
+   430,
+   300
+  ],
+  "fleg_back_elbow": [
+   445,
+   428
+  ],
+  "tail_root": [
+   116,
+   336
+  ],
+  "ear_front_root": [
+   407,
+   148
+  ]
+ },
+ "parts": {
+  "body": {
+   "ox": 75,
+   "oy": 263,
+   "w": 409,
+   "h": 241,
+   "webp": 30398
+  },
+  "head": {
+   "ox": 350,
+   "oy": 105,
+   "w": 260,
+   "h": 229,
+   "webp": 22536
+  },
+  "eye_open": {
+   "ox": 403,
+   "oy": 176,
+   "w": 152,
+   "h": 57,
+   "webp": 3722
+  },
+  "eye_close": {
+   "ox": 406,
+   "oy": 187,
+   "w": 149,
+   "h": 39,
+   "webp": 2302
+  },
+  "mouth_close": {
+   "ox": 451,
+   "oy": 246,
+   "w": 108,
+   "h": 44,
+   "webp": 2434
+  },
+  "mouth_open": {
+   "ox": 455,
+   "oy": 244,
+   "w": 106,
+   "h": 88,
+   "webp": 4266
+  },
+  "ear_front": {
+   "ox": 359,
+   "oy": 36,
+   "w": 111,
+   "h": 138,
+   "webp": 7422
+  },
+  "ear_back": {
+   "ox": 508,
+   "oy": 62,
+   "w": 109,
+   "h": 121,
+   "webp": 5898
+  },
+  "fleg_front_up": {
+   "ox": 371,
+   "oy": 330,
+   "w": 113,
+   "h": 147,
+   "webp": 7630
+  },
+  "fleg_front_low": {
+   "ox": 407,
+   "oy": 437,
+   "w": 92,
+   "h": 148,
+   "webp": 7116
+  },
+  "fleg_back_up": {
+   "ox": 390,
+   "oy": 312,
+   "w": 111,
+   "h": 155,
+   "webp": 7936
+  },
+  "fleg_back_low": {
+   "ox": 422,
+   "oy": 409,
+   "w": 84,
+   "h": 137,
+   "webp": 6100
+  },
+  "hleg_front_up": {
+   "ox": 76,
+   "oy": 348,
+   "w": 137,
+   "h": 149,
+   "webp": 9664
+  },
+  "hleg_front_low": {
+   "ox": 93,
+   "oy": 449,
+   "w": 86,
+   "h": 139,
+   "webp": 6230
+  },
+  "hleg_back_up": {
+   "ox": 203,
+   "oy": 344,
+   "w": 124,
+   "h": 137,
+   "webp": 7794
+  },
+  "hleg_back_low": {
+   "ox": 215,
+   "oy": 443,
+   "w": 83,
+   "h": 129,
+   "webp": 5624
+  },
+  "tail_base": {
+   "ox": 82,
+   "oy": 213,
+   "w": 137,
+   "h": 138,
+   "webp": 7498
+  },
+  "tail_tip": {
+   "ox": 108,
+   "oy": 157,
+   "w": 181,
+   "h": 171,
+   "webp": 13908
+  },
+  "body_sit": {
+   "ox": 106,
+   "oy": 245,
+   "w": 384,
+   "h": 316,
+   "webp": 29534
+  },
+  "body_down": {
+   "ox": 95,
+   "oy": 369,
+   "w": 418,
+   "h": 199,
+   "webp": 25796
+  }
+ },
+ "FOOT": {
+  "body": [
+   [
+    "fleg_front_low",
+    [
+     463.15841584158414,
+     581.0
+    ]
+   ],
+   [
+    "fleg_back_low",
+    [
+     464.5980392156863,
+     541.0
+    ]
+   ],
+   [
+    "hleg_front_low",
+    [
+     140.0530303030303,
+     583.0
+    ]
+   ],
+   [
+    "hleg_back_low",
+    [
+     253.14150943396226,
+     567.0
+    ]
+   ]
+  ],
+  "body_sit": [
+   [
+    "fleg_front_low",
+    [
+     463.15841584158414,
+     581.0
+    ]
+   ],
+   [
+    "fleg_back_low",
+    [
+     464.5980392156863,
+     541.0
+    ]
+   ],
+   [
+    "hleg_front_low",
+    [
+     140.0530303030303,
+     583.0
+    ]
+   ],
+   [
+    "hleg_back_low",
+    [
+     253.14150943396226,
+     567.0
+    ]
+   ],
+   [
+    "body",
+    [
+     207.02631578947367,
+     554.0
+    ]
+   ]
+  ],
+  "body_down": [
+   [
+    "fleg_front_low",
+    [
+     463.15841584158414,
+     581.0
+    ]
+   ],
+   [
+    "fleg_back_low",
+    [
+     464.5980392156863,
+     541.0
+    ]
+   ],
+   [
+    "hleg_front_low",
+    [
+     140.0530303030303,
+     583.0
+    ]
+   ],
+   [
+    "hleg_back_low",
+    [
+     253.14150943396226,
+     567.0
+    ]
+   ],
+   [
+    "body",
+    [
+     371.43283582089555,
+     561.0
+    ]
+   ]
+  ]
+ },
+ "ORDER": {
+  "body": [
+   "tail_tip",
+   "tail_base",
+   "hleg_back_low",
+   "hleg_back_up",
+   "fleg_back_low",
+   "fleg_back_up",
+   "BODY",
+   "hleg_front_low",
+   "hleg_front_up",
+   "fleg_front_low",
+   "fleg_front_up",
+   "ear_back",
+   "ear_front",
+   "head",
+   "EYES",
+   "MOUTH"
+  ],
+  "body_sit": [
+   "tail_tip",
+   "tail_base",
+   "hleg_back_low",
+   "hleg_back_up",
+   "fleg_back_low",
+   "fleg_back_up",
+   "BODY",
+   "hleg_front_low",
+   "hleg_front_up",
+   "fleg_front_low",
+   "fleg_front_up",
+   "ear_back",
+   "ear_front",
+   "head",
+   "EYES",
+   "MOUTH"
+  ],
+  "body_down": [
+   "tail_tip",
+   "tail_base",
+   "hleg_back_low",
+   "hleg_back_up",
+   "fleg_back_low",
+   "fleg_back_up",
+   "BODY",
+   "hleg_front_low",
+   "hleg_front_up",
+   "fleg_front_low",
+   "fleg_front_up",
+   "ear_back",
+   "ear_front",
+   "head",
+   "EYES",
+   "MOUTH"
+  ]
+ },
+ "GROUND": 587,
+ "CX": 340,
+ "feet": {
+  "body": [
+   353.25766871165644,
+   497.0
+  ],
+  "head": [
+   478.9737991266376,
+   329.0
+  ],
+  "eye_open": [
+   430.21875,
+   228.0
+  ],
+  "eye_close": [
+   414.87179487179486,
+   219.0
+  ],
+  "mouth_close": [
+   499.4609375,
+   283.0
+  ],
+  "mouth_open": [
+   518.156626506024,
+   325.0
+  ],
+  "ear_front": [
+   384.225,
+   169.0
+  ],
+  "ear_back": [
+   518.8965517241379,
+   177.0
+  ],
+  "fleg_front_up": [
+   447.85869565217394,
+   473.0
+  ],
+  "fleg_front_low": [
+   463.15841584158414,
+   581.0
+  ],
+  "fleg_back_up": [
+   416.234375,
+   461.0
+  ],
+  "fleg_back_low": [
+   464.5980392156863,
+   541.0
+  ],
+  "hleg_front_up": [
+   112.33333333333333,
+   493.0
+  ],
+  "hleg_front_low": [
+   140.0530303030303,
+   583.0
+  ],
+  "hleg_back_up": [
+   241.9848484848485,
+   477.0
+  ],
+  "hleg_back_low": [
+   253.14150943396226,
+   567.0
+  ],
+  "tail_base": [
+   111.96875,
+   347.0
+  ],
+  "tail_tip": [
+   157.2077922077922,
+   321.0
+  ],
+  "body_sit": [
+   207.02631578947367,
+   554.0
+  ],
+  "body_down": [
+   371.43283582089555,
+   561.0
+  ]
+ }
+}
