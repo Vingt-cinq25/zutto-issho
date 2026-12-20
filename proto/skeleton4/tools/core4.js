@@ -30,8 +30,8 @@ const BASE = {idle:'stand',walk:'stand',trot:'stand',wag:'stand',ears:'stand',bl
 const A = {
  paw:  {fleg_front_up:[-20,0,0], fleg_front_low:[-46,0,0], head:[-4,0,0]},
  // v4 はチンチン専用の前足があるので、小さく動かすだけ
- // 前足を少し前へ出して「ちょうだい」の形に（専用前足のままだと胸に縮こまって見えるため）
- beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_up:[6,0,0], fleg_front_low:[-55,0,0], fleg_back_up:[6,0,0], fleg_back_low:[-58,0,0]},
+ // 前足を前へ出して「ちょうだい」の形に（専用前足のままだと胸に縮こまって見えるため）。肩ごと24px前へ。これ以上は肩が胸から離れる
+ beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_up:[0,24,0], fleg_front_low:[-75,0,0], fleg_back_up:[0,24,0], fleg_back_low:[-78,0,0]},
  sleep:{head:[9,-6,14], ear_front:[8,0,0], ear_back:[-4,0,0], tail_base:[0,0,0]},
  // 胴を大きく傾けると後ろ足が浮くので、胴はほんの少しだけ傾けて下げ、首（頭）で下を向く
  eat1: {body:[1,0,6], head:[20,2,18]},
@@ -77,7 +77,8 @@ class Dog {
    case 'mouthtest': p = breathe; this.mouthOpen = Math.floor(el/450)%2 === 0; break;
    case 'eat': {const k=(Math.sin(el/1000*Math.PI*2*(rm?.8:2.2))+1)/2;p=el<450?lerp(this.from,A.eat1,ease(el/450)):lerp(A.eat1,A.eat2,k*(rm?.4:1));this.mouthOpen=el<450||k>.5;break}
    case 'paw': p = this.seq([[{},400],[A.paw,450],[A.paw,900],[{},450]], el); break;
-   case 'beg': p = this.seq([[{},400],[A.beg,550],[A.beg,1100],[{},500]], el); break;
+   // チンチンは前足を出したまま保ち、手先を小さく揺らす（最後に縮こまった形へ戻らないように）
+   case 'beg': {const w=el<450?0:Math.sin((el-450)/380);p=add(this.seq([[A.beg,450]], el),{fleg_front_low:[w*4*amp,0,0],fleg_back_low:[Math.sin((el-450)/380+.6)*(el<450?0:4)*amp,0,0]});break}
    case 'sleep': p = add(this.seq([[A.sleep,700]], el), {body:[0,0,Math.sin(now/1100)*1.4*amp]}); break;
    case 'turn': {const k=Math.min(1,el/(rm?250:420));this.faceT=this.faceFrom+(this.faceTo-this.faceFrom)*ease(k);if(k>=1){this.face=this.faceTo;this.mode='idle';this.t0=now;this.from=this.cur}p=lerp(this.from,{},Math.min(1,el/250));break}
    default: p = add(lerp(this.from, {}, Math.min(1, el/350)), breathe);
