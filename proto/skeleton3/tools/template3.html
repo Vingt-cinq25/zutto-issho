@@ -32,6 +32,7 @@ ul.chk{font-size:12.5px;color:var(--sub);padding-left:18px;margin:4px 0}
 <h1>骨格アニメーション試作（柴犬・成犬）</h1>
 <p class="note">左が今のコマ絵、右がマイケルの成犬v3（部品28枚）を骨格で動かしたものです（2026年12月20日）。立ち・おすわり・伏せは、それぞれ専用の胴と前足に切りかえます。部品はマイケルの書き出しのまま使っています。</p>
 
+<p id="status" class="note" role="status">絵を読み込んでいます…</p>
 <div class="cmp">
  <div class="cell"><b>今のコマ絵</b><canvas id="cvOld" width="200" height="230"></canvas></div>
  <div class="cell"><b>マイケルの部品</b><canvas id="cvNew" width="200" height="230"></canvas></div>
@@ -65,6 +66,12 @@ ul.chk{font-size:12.5px;color:var(--sub);padding-left:18px;margin:4px 0}
 </ul>
 </main>
 <script>
+// うまく動かないときに、原因をページ上に出す
+(function(){const show=m=>{const e=document.getElementById('status');if(e){e.textContent='うまく動いていません: '+m;e.style.color='#c0392b';e.style.fontWeight='700'}};
+addEventListener('error',e=>show((e.message||'')+(e.lineno?' （'+e.lineno+'行目）':'')));
+addEventListener('unhandledrejection',e=>show(String(e.reason&&e.reason.message||e.reason)));window.__showErr=show})();
+</script>
+<script>
 "use strict";
 const RIG3=__RIG__;
 const PARTSRC=__PARTSRC__;
@@ -77,7 +84,7 @@ const reduceSys=()=>!!window.matchMedia&&matchMedia('(prefers-reduced-motion: re
 const rmBox=document.getElementById('rm');rmBox.checked=reduceSys();
 const RM=()=>rmBox.checked;
 const bonesBox=document.getElementById('bones');
-function loadImg(src){return new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=src})}
+function loadImg(src,name){return new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ng(new Error('絵が読み込めません: '+(name||'')));i.src=src})}
 
 // ---- 毛の色のぬり替え（前の試作と同じ方法）
 function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60}return [h,s,l]}
@@ -118,8 +125,9 @@ function fit(cv){const r=window.devicePixelRatio||1,w=cv.clientWidth||cv._cssw,h
 const ACTS=[['idle','たつ'],['walk','歩く'],['trot','小走り'],['wag','しっぽ'],['ears','耳'],['blinktest','まばたき'],['mouthtest','口'],['eat','食べる'],['sit','おすわり'],['paw','お手'],['beg','チンチン'],['down','伏せ'],['sleep','ねんね'],['turn','向きをかえる']];
 (async()=>{
  const P={};
- for(const k in PARTSRC){P[k]={img:await loadImg(PARTSRC[k]),ox:RIG3.parts[k].ox,oy:RIG3.parts[k].oy}}
- IMG_SHEET=await loadImg(SHEET);IMG_BASE=await loadImg(BASE);
+ const st=document.getElementById('status');const keys=Object.keys(PARTSRC);let nOK=0;
+ await Promise.all(keys.map(async k=>{P[k]={img:await loadImg(PARTSRC[k],k),ox:RIG3.parts[k].ox,oy:RIG3.parts[k].oy};nOK++;st.textContent=`絵を読み込んでいます… ${nOK}/${keys.length}`}));
+ IMG_SHEET=await loadImg(SHEET,'コマ絵');IMG_BASE=await loadImg(BASE,'コマ絵');st.textContent='';
  const R=makeRig(P);
  const opt={reduce:RM,makeCanvas:mkCanvas};
  const main=new SK3.Dog(R,opt),big=new SK3.Dog(R,opt),old=new OldDog();
@@ -137,7 +145,10 @@ const ACTS=[['idle','たつ'],['walk','歩く'],['trot','小走り'],['wag','し
  setN(4);
  setTimeout(()=>{for(const c of COATS.slice(1,4)){const Q={};for(const k in P)Q[k]={img:recolor(P[k].img,c),ox:P[k].ox,oy:P[k].oy};coatRigs.push(makeRig(Q))}setN(walkers.length)},300);
  let fr=0,ft=performance.now(),cost=0;
+ let errShown=false;
  function loop(now){
+  requestAnimationFrame(loop);
+  try{
   const t0=performance.now();
   let [c,r]=fit(cvO);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvO.width,cvO.height);old.draw(c,now,cvO.width/2,cvO.height-10*r,.56*cvO.width/200);
   [c,r]=fit(cvN);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvN.width,cvN.height);main.draw(c,now,cvN.width/2,cvN.height-10*r,.31*cvN.width/200,{bones:bonesBox.checked});
@@ -150,7 +161,8 @@ const ACTS=[['idle','たつ'],['walk','歩く'],['trot','小走り'],['wag','し
    d.draw(c,now,d.x*r,cvW.height-8*r,.2*r)}
   cost+=performance.now()-t0;
   fr++;if(now-ft>1000){document.getElementById('fps').textContent=`1秒あたり ${fr} コマ・1コマの描画 ${(cost/fr).toFixed(1)} ミリ秒（${walkers.length}匹＋上の3匹）`;fr=0;cost=0;ft=now}
-  requestAnimationFrame(loop)}
+  }catch(e){if(!errShown){errShown=true;window.__showErr&&window.__showErr(e.message||String(e))}}
+ }
  requestAnimationFrame(loop);
 })();
 </script>

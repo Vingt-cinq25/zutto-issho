@@ -13,7 +13,7 @@ for k, v in rig['part_files'].items():
     x0 = max(0, x0 - 1); y0 = max(0, y0 - 1); x1 = min(650, x1 + 1); y1 = min(620, y1 + 1)
     c = im.crop((x0, y0, x1, y1))
     c.save(f'{OUT}/parts/{k}.png')
-    b = io.BytesIO(); c.save(b, 'WEBP', quality=88, method=6, exact=True)
+    b = io.BytesIO(); c.save(b, 'WEBP', quality=int(os.environ.get('Q','88')), method=6, exact=True)
     open(f'{OUT}/parts/{k}.webp', 'wb').write(b.getvalue())
     parts[k] = {'ox': x0, 'oy': y0, 'w': x1 - x0, 'h': y1 - y0, 'webp': len(b.getvalue())}
     a = np.asarray(im)[..., 3]

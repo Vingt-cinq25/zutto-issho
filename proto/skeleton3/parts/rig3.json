@@ -5,196 +5,196 @@
    "oy": 139,
    "w": 207,
    "h": 143,
-   "webp": 12336
+   "webp": 10048
   },
   "tail_base": {
    "ox": 45,
    "oy": 190,
    "w": 171,
    "h": 135,
-   "webp": 9850
+   "webp": 7902
   },
   "body": {
    "ox": 52,
    "oy": 239,
    "w": 505,
    "h": 225,
-   "webp": 37322
+   "webp": 29030
   },
   "hleg_back_up": {
    "ox": 106,
    "oy": 372,
    "w": 114,
    "h": 141,
-   "webp": 6602
+   "webp": 5444
   },
   "hleg_back_low": {
    "ox": 110,
    "oy": 450,
    "w": 85,
    "h": 123,
-   "webp": 5174
+   "webp": 4376
   },
   "hleg_front_up": {
    "ox": 52,
    "oy": 311,
    "w": 143,
    "h": 199,
-   "webp": 11028
+   "webp": 8926
   },
   "hleg_front_low": {
    "ox": 54,
    "oy": 435,
    "w": 71,
    "h": 145,
-   "webp": 5452
+   "webp": 4540
   },
   "fleg_back_up": {
    "ox": 404,
    "oy": 335,
    "w": 93,
    "h": 175,
-   "webp": 6354
+   "webp": 5184
   },
   "fleg_back_low": {
    "ox": 402,
    "oy": 451,
    "w": 88,
    "h": 129,
-   "webp": 5656
+   "webp": 4838
   },
   "fleg_front_up": {
    "ox": 329,
    "oy": 301,
    "w": 117,
    "h": 217,
-   "webp": 10372
+   "webp": 8228
   },
   "fleg_front_low": {
    "ox": 356,
    "oy": 451,
    "w": 97,
    "h": 129,
-   "webp": 5704
+   "webp": 4818
   },
   "ear_front": {
    "ox": 349,
    "oy": 31,
    "w": 106,
    "h": 132,
-   "webp": 6798
+   "webp": 5592
   },
   "ear_back": {
    "ox": 479,
    "oy": 25,
    "w": 105,
    "h": 141,
-   "webp": 6858
+   "webp": 5634
   },
   "head": {
    "ox": 333,
    "oy": 78,
    "w": 266,
    "h": 290,
-   "webp": 25502
+   "webp": 20090
   },
   "eye_open": {
    "ox": 379,
    "oy": 129,
    "w": 175,
    "h": 79,
-   "webp": 5980
+   "webp": 5026
   },
   "mouth_open": {
    "ox": 435,
    "oy": 198,
    "w": 124,
    "h": 98,
-   "webp": 4766
+   "webp": 3876
   },
   "eye_close": {
    "ox": 399,
    "oy": 153,
    "w": 143,
    "h": 36,
-   "webp": 2194
+   "webp": 1918
   },
   "mouth_close": {
    "ox": 454,
    "oy": 220,
    "w": 94,
    "h": 39,
-   "webp": 2092
+   "webp": 1822
   },
   "body_sit": {
    "ox": 171,
    "oy": 283,
    "w": 317,
    "h": 290,
-   "webp": 27666
+   "webp": 21550
   },
   "fleg_back_up_sit": {
    "ox": 396,
    "oy": 345,
    "w": 82,
    "h": 160,
-   "webp": 5956
+   "webp": 4844
   },
   "fleg_back_low_sit": {
    "ox": 410,
    "oy": 451,
    "w": 79,
    "h": 111,
-   "webp": 4524
+   "webp": 3840
   },
   "fleg_front_up_sit": {
    "ox": 329,
    "oy": 315,
    "w": 101,
    "h": 199,
-   "webp": 8242
+   "webp": 6574
   },
   "fleg_front_low_sit": {
    "ox": 361,
    "oy": 456,
    "w": 84,
    "h": 117,
-   "webp": 4872
+   "webp": 4118
   },
   "body_down": {
    "ox": 75,
    "oy": 374,
    "w": 432,
    "h": 176,
-   "webp": 28740
+   "webp": 22226
   },
   "fleg_back_up_down": {
    "ox": 448,
    "oy": 413,
    "w": 114,
    "h": 117,
-   "webp": 5044
+   "webp": 4258
   },
   "fleg_back_low_down": {
    "ox": 497,
    "oy": 485,
    "w": 116,
    "h": 66,
-   "webp": 4230
+   "webp": 3574
   },
   "fleg_front_up_down": {
    "ox": 350,
    "oy": 393,
    "w": 134,
    "h": 156,
-   "webp": 7610
+   "webp": 5980
   },
   "fleg_front_low_down": {
    "ox": 410,
    "oy": 471,
    "w": 201,
    "h": 85,
-   "webp": 7070
+   "webp": 5840
   }
  },
  "POSES": {
