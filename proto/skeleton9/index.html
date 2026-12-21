@@ -30,7 +30,7 @@ ul.chk{font-size:12.5px;color:var(--sub);padding-left:18px;margin:4px 0}
 <body>
 <main>
 <h1>骨格アニメーション試作（柴犬・成犬）</h1>
-<p class="note">左が今のコマ絵、右がマイケルの成犬v9（部品32枚）を骨格で動かしたものです（2026年12月20日）。立ち・おすわり・伏せ・チンチンは、それぞれ専用の胴と前足に切りかえます。どの姿勢も頭の大きさが同じなので、姿勢ごとの拡大はしていません。部品はマイケルの書き出しのまま使っています。チンチンの前足はv9で描き直された絵とrigを使い、肘から先だけを試作側で40度下へ曲げて、手先が垂れる形にしています（12月21日。v9の絵のままだと肘から先がまっすぐ前へ伸びます）。胴−5度・頭4度の傾けはそのままです。お手は、前足を相手へ向けて持ち上げてから、上から乗せる動きにしています（12月21日に変更）。ねんねは今は伏せの形で目を閉じるだけで、仰向けの絵はまだありません。</p>
+<p class="note">左が今のコマ絵、右がマイケルの成犬v9（部品32枚）を骨格で動かしたものです（2026年12月20日）。立ち・おすわり・伏せ・チンチンは、それぞれ専用の胴と前足に切りかえます。どの姿勢も頭の大きさが同じなので、姿勢ごとの拡大はしていません。部品はマイケルの書き出しのまま使っています。チンチンの前足はv9で描き直された絵とrigを使い、肘から先だけを試作側で40度下へ曲げて、手先が垂れる形にしています（12月21日。v9の絵のままだと肘から先がまっすぐ前へ伸びます）。胴−5度・頭4度の傾けはそのままです。お手は、前足を顔の高さまで持ち上げてから、相手へ向けて上から乗せる動きにしています（12月21日に変更）。ねんねは今は伏せの形で目を閉じるだけで、仰向けの絵はまだありません。</p>
 
 <p id="status" class="note" role="status">絵を読み込んでいます…</p>
 <div class="cmp">
@@ -109,7 +109,7 @@ const BASE = {idle:'stand',walk:'stand',trot:'stand',wag:'stand',ears:'stand',bl
 // 動きの値（骨ごとに [回転(度、時計回り+), x, y]、その姿勢のキャンバス座標）
 const A = {
  paw:  {fleg_front_up:[-30,0,0], fleg_front_low:[-12,0,0], head:[2,0,0]},
- pawUp:{fleg_front_up:[-50,0,0], fleg_front_low:[-22,0,0], head:[-2,0,0]},
+ pawUp:{fleg_front_up:[-85,0,0], fleg_front_low:[-35,0,0], head:[-4,0,0]},
  // v4 はチンチン専用の前足があるので、小さく動かすだけ
  // v5 はチンチン専用の前足が差し出した形で描かれている。さらに肩ごと12px前へ、手首を15度前へ
  beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_low:[40,0,0], fleg_back_low:[40,0,0]},
@@ -158,7 +158,7 @@ class Dog {
    case 'mouthtest': p = breathe; this.mouthOpen = Math.floor(el/450)%2 === 0; break;
    case 'eat': {const k=(Math.sin(el/1000*Math.PI*2*(rm?.8:2.2))+1)/2;p=el<450?lerp(this.from,A.eat1,ease(el/450)):lerp(A.eat1,A.eat2,k*(rm?.4:1));this.mouthOpen=el<450||k>.5;break}
    // お手: 前足を相手へ向けて持ち上げ、上から乗せて少し保つ
-   case 'paw': p = this.seq([[{},350],[A.pawUp,380],[A.paw,260],[A.paw,850],[{},450]], el); break;
+   case 'paw': p = this.seq([[{},300],[A.pawUp,450],[A.pawUp,120],[A.paw,320],[A.paw,850],[{},450]], el); break;
    // チンチンは前足を出したまま保ち、手先を小さく揺らす（最後に縮こまった形へ戻らないように）
    case 'beg': {const w=el<450?0:Math.sin((el-450)/380);p=add(this.seq([[A.beg,450]], el),{fleg_front_low:[w*4*amp,0,0],fleg_back_low:[Math.sin((el-450)/380+.6)*(el<450?0:4)*amp,0,0]});break}
    case 'sleep': p = add(this.seq([[A.sleep,700]], el), {body:[0,0,Math.sin(now/1100)*1.4*amp]}); break;
