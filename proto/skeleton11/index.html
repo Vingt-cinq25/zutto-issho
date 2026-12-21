@@ -30,12 +30,12 @@ ul.chk{font-size:12.5px;color:var(--sub);padding-left:18px;margin:4px 0}
 <body>
 <main>
 <h1>骨格アニメーション試作（柴犬・成犬）</h1>
-<p class="note">左が今のコマ絵、右が成犬v11（部品62枚）を骨格で動かしたものです（2026年12月21日）。v11は、マイケルのv10（49枚）を母体に、ジェミーがチンチン・食べる・ねんねの部品を描き足したものです。チンチンは後ろ足で立つ専用の胴と後ろ足、食べるは首を前下へ伸ばして口がお皿に届く専用の胴と頭まわり、ねんねは横を向いて寝る頭まわりに替わりました。部品はジェミーとマイケルの書き出しのまま使っています（補正なし）。チンチンは体を少し前後に揺らし、食べるは頭を小さく上下させます。お手・おすわり・伏せ・立ち姿はv10のままです。</p>
+<p class="note">左が今のコマ絵、右が成犬v11（部品62枚）を骨格で動かしたものです（2026年12月21日）。v11は、マイケルのv10（49枚）を母体に、ジェミーがチンチン・食べる・ねんねの部品を描き足したものです。チンチンは後ろ足で立つ専用の胴と後ろ足、食べるは首を前下へ伸ばして口がお皿に届く専用の胴と頭まわり、ねんねは横を向いて寝る頭まわりに替わりました。部品はジェミーとマイケルの書き出しのまま使っています（補正なし）。チンチンは体を少し前後に揺らし、食べるは頭を小さく上下させます。全体の釣り合いを見るため、頭まわり（頭・耳・目・口）を首の付け根を中心に、どの姿勢もそろえて0.88倍にしています（12月21日、試し）。お手・おすわり・伏せ・立ち姿はv10のままです。</p>
 
 <p id="status" class="note" role="status">絵を読み込んでいます…</p>
 <div class="cmp">
  <div class="cell"><b>今のコマ絵</b><canvas id="cvOld" width="200" height="230"></canvas></div>
- <div class="cell"><b>マイケルの部品</b><canvas id="cvNew" width="200" height="230"></canvas></div>
+ <div class="cell"><b>部品（v11）</b><canvas id="cvNew" width="200" height="230"></canvas></div>
 </div>
 <div class="btns" id="acts"></div>
 <div class="row"><label><input type="checkbox" id="bones">関節を表示</label><label><input type="checkbox" id="rm">動きを減らす</label></div>
@@ -94,6 +94,8 @@ const BONES = {
  fleg_front_paw: ['fleg_front_low', 'fleg_front_wrist'],
 };
 const ORDER = Object.keys(BONES);
+// 頭まわり（頭・耳・目・口）を首の付け根を中心に、全姿勢そろえて縮める（全体の釣り合いの試し）
+let HS = (typeof process !== 'undefined' && process.env && process.env.HS) ? +process.env.HS : 0.88;
 const boneOf = p => {
  if (/^body/.test(p)) return 'body';
  if (/^(eye|mouth)_|^neck_fill$/.test(p)) return 'head';
@@ -175,7 +177,7 @@ class Dog {
  blinking(now){if(this.mode==='blinktest')return Math.floor((now-this.t0)/600)%2===1;if(this.mode==='sleep')return true;if(this.reduce())return false;if(now>this.blinkAt+140)this.blinkAt=now+2200+Math.random()*3000;return now>this.blinkAt&&now<this.blinkAt+140}
  matrices(pose, p){
   const PS = this.R.POSES[pose], M = {};
-  for (const k of ORDER){const [par, jn] = BONES[k], j = PS.J[jn]; if (!j){M[k]=par?M[par]:I;continue} const q = p[k]||Z; let m = local(j[0], j[1], q[0], q[1], q[2]); if (par) m = mul(M[par], m); M[k] = m}
+  for (const k of ORDER){const [par, jn] = BONES[k], j = PS.J[jn]; if (!j){M[k]=par?M[par]:I;continue} const q = p[k]||Z; let m = local(j[0], j[1], q[0], q[1], q[2]); if (k === 'head' && HS !== 1) m = mul(m, [HS,0,0,HS,j[0]*(1-HS),j[1]*(1-HS)]); if (par) m = mul(M[par], m); M[k] = m}
   // 接地: いちばん低い足先を床へ
   let maxY = -1e9;
   for (const [part, pt] of PS.foot){const T = PS.T[part] || I, m = mul(M[boneOf(part)], T), y = ap(m, pt[0], pt[1])[1]; if (y > maxY) maxY = y}
@@ -209,7 +211,7 @@ class Dog {
   begin(ctx); if (bounce) ctx.scale(1 + bounce*0.5, 1 - bounce); this.drawPose(ctx, this.pose, p, now, opt); ctx.restore();
  }
 }
-return {Dog, BONES, A};
+return {Dog, BONES, A, setHS: v => {HS = v}};
 })();
 
 
