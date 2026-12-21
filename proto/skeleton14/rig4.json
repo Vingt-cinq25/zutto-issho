@@ -1,0 +1,1382 @@
+{
+ "parts": {
+  "tail_tip": {
+   "ox": 171,
+   "oy": 169,
+   "w": 207,
+   "h": 167,
+   "webp": 8874
+  },
+  "tail_base": {
+   "ox": 165,
+   "oy": 220,
+   "w": 172,
+   "h": 150,
+   "webp": 6648
+  },
+  "body": {
+   "ox": 172,
+   "oy": 269,
+   "w": 505,
+   "h": 225,
+   "webp": 23340
+  },
+  "hleg_back_up": {
+   "ox": 226,
+   "oy": 402,
+   "w": 114,
+   "h": 141,
+   "webp": 4632
+  },
+  "hleg_back_low": {
+   "ox": 231,
+   "oy": 480,
+   "w": 84,
+   "h": 121,
+   "webp": 3464
+  },
+  "hleg_front_up": {
+   "ox": 172,
+   "oy": 341,
+   "w": 143,
+   "h": 199,
+   "webp": 7420
+  },
+  "hleg_front_low": {
+   "ox": 174,
+   "oy": 465,
+   "w": 71,
+   "h": 145,
+   "webp": 3924
+  },
+  "fleg_front_up": {
+   "ox": 449,
+   "oy": 331,
+   "w": 117,
+   "h": 217,
+   "webp": 6776
+  },
+  "fleg_front_low": {
+   "ox": 476,
+   "oy": 481,
+   "w": 97,
+   "h": 129,
+   "webp": 4138
+  },
+  "ear_front": {
+   "ox": 470,
+   "oy": 61,
+   "w": 110,
+   "h": 165,
+   "webp": 4414
+  },
+  "ear_back": {
+   "ox": 593,
+   "oy": 57,
+   "w": 113,
+   "h": 171,
+   "webp": 4672
+  },
+  "eye_open": {
+   "ox": 499,
+   "oy": 159,
+   "w": 175,
+   "h": 79,
+   "webp": 4234
+  },
+  "mouth_open": {
+   "ox": 555,
+   "oy": 228,
+   "w": 124,
+   "h": 98,
+   "webp": 3228
+  },
+  "eye_close": {
+   "ox": 519,
+   "oy": 183,
+   "w": 143,
+   "h": 36,
+   "webp": 1682
+  },
+  "mouth_close": {
+   "ox": 574,
+   "oy": 250,
+   "w": 95,
+   "h": 39,
+   "webp": 1628
+  },
+  "head": {
+   "ox": 450,
+   "oy": 107,
+   "w": 269,
+   "h": 299,
+   "webp": 14646
+  },
+  "fleg_back_up": {
+   "ox": 516,
+   "oy": 326,
+   "w": 114,
+   "h": 211,
+   "webp": 6272
+  },
+  "fleg_back_low": {
+   "ox": 543,
+   "oy": 472,
+   "w": 94,
+   "h": 126,
+   "webp": 3986
+  },
+  "fleg_back_up_sit": {
+   "ox": 549,
+   "oy": 336,
+   "w": 106,
+   "h": 198,
+   "webp": 5838
+  },
+  "fleg_front_up_sit": {
+   "ox": 468,
+   "oy": 303,
+   "w": 124,
+   "h": 238,
+   "webp": 7466
+  },
+  "fleg_front_low_sit": {
+   "ox": 502,
+   "oy": 467,
+   "w": 77,
+   "h": 112,
+   "webp": 3360
+  },
+  "body_down": {
+   "ox": 80,
+   "oy": 363,
+   "w": 574,
+   "h": 234,
+   "webp": 29564
+  },
+  "fleg_back_up_down": {
+   "ox": 576,
+   "oy": 415,
+   "w": 152,
+   "h": 155,
+   "webp": 5384
+  },
+  "fleg_back_low_down": {
+   "ox": 642,
+   "oy": 511,
+   "w": 154,
+   "h": 88,
+   "webp": 4560
+  },
+  "fleg_front_up_down": {
+   "ox": 446,
+   "oy": 389,
+   "w": 178,
+   "h": 207,
+   "webp": 7834
+  },
+  "fleg_front_low_down": {
+   "ox": 527,
+   "oy": 492,
+   "w": 267,
+   "h": 112,
+   "webp": 7446
+  },
+  "body_sit": {
+   "ox": 266,
+   "oy": 237,
+   "w": 408,
+   "h": 371,
+   "webp": 22630
+  },
+  "fleg_back_low_sit": {
+   "ox": 565,
+   "oy": 462,
+   "w": 100,
+   "h": 140,
+   "webp": 4378
+  },
+  "fleg_front_up_beg": {
+   "ox": 357,
+   "oy": 217,
+   "w": 157,
+   "h": 93,
+   "webp": 2690
+  },
+  "fleg_front_low_beg": {
+   "ox": 457,
+   "oy": 235,
+   "w": 83,
+   "h": 101,
+   "webp": 1824
+  },
+  "fleg_back_up_beg": {
+   "ox": 547,
+   "oy": 213,
+   "w": 84,
+   "h": 88,
+   "webp": 1680
+  },
+  "fleg_back_low_beg": {
+   "ox": 547,
+   "oy": 245,
+   "w": 75,
+   "h": 85,
+   "webp": 1686
+  },
+  "fleg_front_paw_sit": {
+   "ox": 511,
+   "oy": 523,
+   "w": 97,
+   "h": 93,
+   "webp": 3390
+  },
+  "head_sleep": {
+   "ox": 506,
+   "oy": 376,
+   "w": 283,
+   "h": 235,
+   "webp": 8870
+  },
+  "ear_front_sleep": {
+   "ox": 697,
+   "oy": 523,
+   "w": 115,
+   "h": 84,
+   "webp": 2284
+  },
+  "ear_back_sleep": {
+   "ox": 732,
+   "oy": 409,
+   "w": 97,
+   "h": 87,
+   "webp": 1934
+  },
+  "eye_close_sleep": {
+   "ox": 690,
+   "oy": 418,
+   "w": 51,
+   "h": 126,
+   "webp": 2356
+  },
+  "mouth_close_sleep": {
+   "ox": 588,
+   "oy": 414,
+   "w": 91,
+   "h": 129,
+   "webp": 2736
+  },
+  "tail_base_sleep": {
+   "ox": 80,
+   "oy": 424,
+   "w": 164,
+   "h": 176,
+   "webp": 6958
+  },
+  "tail_tip_sleep": {
+   "ox": 17,
+   "oy": 415,
+   "w": 189,
+   "h": 189,
+   "webp": 9034
+  },
+  "body_sleep": {
+   "ox": 158,
+   "oy": 389,
+   "w": 452,
+   "h": 224,
+   "webp": 13864
+  },
+  "hleg_back_up_sleep": {
+   "ox": 183,
+   "oy": 341,
+   "w": 185,
+   "h": 174,
+   "webp": 6106
+  },
+  "hleg_back_low_sleep": {
+   "ox": 176,
+   "oy": 253,
+   "w": 80,
+   "h": 153,
+   "webp": 3492
+  },
+  "fleg_back_up_sleep": {
+   "ox": 457,
+   "oy": 314,
+   "w": 133,
+   "h": 162,
+   "webp": 4546
+  },
+  "fleg_back_low_sleep": {
+   "ox": 390,
+   "oy": 272,
+   "w": 141,
+   "h": 113,
+   "webp": 3798
+  },
+  "hleg_front_up_sleep": {
+   "ox": 128,
+   "oy": 421,
+   "w": 207,
+   "h": 103,
+   "webp": 4166
+  },
+  "hleg_front_low_sleep": {
+   "ox": 77,
+   "oy": 383,
+   "w": 132,
+   "h": 129,
+   "webp": 3818
+  },
+  "fleg_front_up_sleep": {
+   "ox": 420,
+   "oy": 387,
+   "w": 140,
+   "h": 106,
+   "webp": 3072
+  },
+  "fleg_front_low_sleep": {
+   "ox": 345,
+   "oy": 338,
+   "w": 153,
+   "h": 120,
+   "webp": 4292
+  },
+  "body_beg": {
+   "ox": 337,
+   "oy": 106,
+   "w": 288,
+   "h": 367,
+   "webp": 10474
+  },
+  "hleg_front_up_beg": {
+   "ox": 323,
+   "oy": 378,
+   "w": 126,
+   "h": 161,
+   "webp": 3628
+  },
+  "hleg_front_low_beg": {
+   "ox": 339,
+   "oy": 498,
+   "w": 69,
+   "h": 116,
+   "webp": 2022
+  },
+  "hleg_back_up_beg": {
+   "ox": 433,
+   "oy": 393,
+   "w": 126,
+   "h": 139,
+   "webp": 3092
+  },
+  "hleg_back_low_beg": {
+   "ox": 475,
+   "oy": 491,
+   "w": 96,
+   "h": 102,
+   "webp": 2302
+  },
+  "body_eat": {
+   "ox": 172,
+   "oy": 271,
+   "w": 468,
+   "h": 216,
+   "webp": 19300
+  },
+  "head_eat": {
+   "ox": 542,
+   "oy": 294,
+   "w": 230,
+   "h": 301,
+   "webp": 8064
+  },
+  "ear_front_eat": {
+   "ox": 615,
+   "oy": 352,
+   "w": 85,
+   "h": 100,
+   "webp": 1970
+  },
+  "ear_back_eat": {
+   "ox": 722,
+   "oy": 377,
+   "w": 77,
+   "h": 74,
+   "webp": 1666
+  },
+  "eye_open_eat": {
+   "ox": 664,
+   "oy": 482,
+   "w": 98,
+   "h": 44,
+   "webp": 2136
+  },
+  "eye_close_eat": {
+   "ox": 662,
+   "oy": 482,
+   "w": 98,
+   "h": 45,
+   "webp": 2108
+  },
+  "mouth_close_eat": {
+   "ox": 654,
+   "oy": 531,
+   "w": 87,
+   "h": 64,
+   "webp": 1350
+  },
+  "mouth_open_eat": {
+   "ox": 646,
+   "oy": 518,
+   "w": 94,
+   "h": 94,
+   "webp": 1906
+  }
+ },
+ "POSES": {
+  "stand": {
+   "order": [
+    "tail_tip",
+    "tail_base",
+    "hleg_back_low",
+    "hleg_back_up",
+    "fleg_back_low",
+    "fleg_back_up",
+    "body",
+    "hleg_front_low",
+    "hleg_front_up",
+    "fleg_front_low",
+    "fleg_front_up",
+    "ear_back",
+    "ear_front",
+    "head",
+    "EYES",
+    "MOUTH"
+   ],
+   "J": {
+    "neck": [
+     579,
+     340
+    ],
+    "ear_front_root": [
+     512,
+     179
+    ],
+    "ear_back_root": [
+     655,
+     177
+    ],
+    "fleg_front_shoulder": [
+     509,
+     390
+    ],
+    "fleg_front_elbow": [
+     510,
+     509
+    ],
+    "fleg_back_shoulder": [
+     575,
+     384
+    ],
+    "fleg_back_elbow": [
+     576,
+     499
+    ],
+    "hleg_front_hip": [
+     238,
+     393
+    ],
+    "hleg_front_knee": [
+     211,
+     490
+    ],
+    "hleg_back_hip": [
+     287,
+     439
+    ],
+    "hleg_back_knee": [
+     268,
+     510
+    ],
+    "tail_root": [
+     215,
+     319
+    ],
+    "tail_mid": [
+     262,
+     272
+    ],
+    "body_c": [
+     402,
+     397
+    ]
+   },
+   "T": {},
+   "body": "body",
+   "foot": [
+    [
+     "fleg_front_low",
+     [
+      533.4230769230769,
+      607.0
+     ]
+    ],
+    [
+     "fleg_back_low",
+     [
+      598.7109375,
+      594.0
+     ]
+    ],
+    [
+     "hleg_front_low",
+     [
+      212.08527131782947,
+      607.0
+     ]
+    ],
+    [
+     "hleg_back_low",
+     [
+      283.53521126760563,
+      595.0
+     ]
+    ]
+   ],
+   "scale": 1
+  },
+  "sit": {
+   "order": [
+    "tail_tip",
+    "tail_base",
+    "fleg_back_low_sit",
+    "fleg_back_up_sit",
+    "body_sit",
+    "fleg_front_low_sit",
+    "fleg_front_paw_sit",
+    "fleg_front_up_sit",
+    "ear_back",
+    "ear_front",
+    "head",
+    "EYES",
+    "MOUTH"
+   ],
+   "J": {
+    "neck": [
+     579,
+     297
+    ],
+    "ear_front_root": [
+     512,
+     136
+    ],
+    "ear_back_root": [
+     655,
+     134
+    ],
+    "tail_root": [
+     314,
+     446
+    ],
+    "tail_mid": [
+     344,
+     382
+    ],
+    "body_c": [
+     428,
+     427
+    ],
+    "fleg_front_shoulder": [
+     524,
+     347
+    ],
+    "fleg_front_elbow": [
+     535,
+     501
+    ],
+    "fleg_back_shoulder": [
+     602,
+     391
+    ],
+    "fleg_back_elbow": [
+     596,
+     494
+    ],
+    "fleg_front_wrist": [
+     543,
+     550
+    ]
+   },
+   "T": {
+    "ear_back": [
+     1,
+     0,
+     0,
+     1,
+     0.051282051282043994,
+     -42.871794871794876
+    ],
+    "ear_front": [
+     1,
+     0,
+     0,
+     1,
+     0.051282051282043994,
+     -42.871794871794876
+    ],
+    "head": [
+     1,
+     0,
+     0,
+     1,
+     0.051282051282043994,
+     -42.871794871794876
+    ],
+    "eye_open": [
+     1,
+     0,
+     0,
+     1,
+     0.051282051282043994,
+     -42.871794871794876
+    ],
+    "eye_close": [
+     1,
+     0,
+     0,
+     1,
+     0.051282051282043994,
+     -42.871794871794876
+    ],
+    "mouth_open": [
+     1,
+     0,
+     0,
+     1,
+     0.051282051282043994,
+     -42.871794871794876
+    ],
+    "mouth_close": [
+     1,
+     0,
+     0,
+     1,
+     0.051282051282043994,
+     -42.871794871794876
+    ],
+    "tail_tip": [
+     1.0897435897435896,
+     0,
+     0,
+     1.0897435897435896,
+     58.512820512820525,
+     85.2051282051282
+    ],
+    "tail_base": [
+     1.0897435897435896,
+     0,
+     0,
+     1.0897435897435896,
+     58.512820512820525,
+     85.2051282051282
+    ]
+   },
+   "body": "body_sit",
+   "foot": [
+    [
+     "body_sit",
+     [
+      409.5895691609977,
+      604.0
+     ]
+    ],
+    [
+     "fleg_front_low_sit",
+     [
+      543.0,
+      575.0
+     ]
+    ],
+    [
+     "fleg_back_low_sit",
+     [
+      622.4416666666667,
+      597.0
+     ]
+    ]
+   ],
+   "scale": 1
+  },
+  "down": {
+   "order": [
+    "tail_tip",
+    "tail_base",
+    "fleg_back_low_down",
+    "fleg_back_up_down",
+    "body_down",
+    "fleg_front_low_down",
+    "fleg_front_up_down",
+    "ear_back",
+    "ear_front",
+    "head",
+    "EYES",
+    "MOUTH"
+   ],
+   "J": {
+    "neck": [
+     579,
+     425
+    ],
+    "ear_front_root": [
+     512,
+     264
+    ],
+    "ear_back_root": [
+     655,
+     261
+    ],
+    "tail_root": [
+     112,
+     443
+    ],
+    "tail_mid": [
+     163,
+     393
+    ],
+    "body_c": [
+     360,
+     499
+    ],
+    "fleg_front_shoulder": [
+     499,
+     441
+    ],
+    "fleg_front_elbow": [
+     564,
+     540
+    ],
+    "fleg_back_shoulder": [
+     622,
+     463
+    ],
+    "fleg_back_elbow": [
+     687,
+     532
+    ]
+   },
+   "T": {
+    "ear_back": [
+     1,
+     0,
+     0,
+     1,
+     0.3333333333333144,
+     84.66666666666666
+    ],
+    "ear_front": [
+     1,
+     0,
+     0,
+     1,
+     0.3333333333333144,
+     84.66666666666666
+    ],
+    "head": [
+     1,
+     0,
+     0,
+     1,
+     0.3333333333333144,
+     84.66666666666666
+    ],
+    "eye_open": [
+     1,
+     0,
+     0,
+     1,
+     0.3333333333333144,
+     84.66666666666666
+    ],
+    "eye_close": [
+     1,
+     0,
+     0,
+     1,
+     0.3333333333333144,
+     84.66666666666666
+    ],
+    "mouth_open": [
+     1,
+     0,
+     0,
+     1,
+     0.3333333333333144,
+     84.66666666666666
+    ],
+    "mouth_close": [
+     1,
+     0,
+     0,
+     1,
+     0.3333333333333144,
+     84.66666666666666
+    ],
+    "tail_tip": [
+     1.0666666666666667,
+     0,
+     0,
+     1.0666666666666667,
+     -117,
+     102.66666666666663
+    ],
+    "tail_base": [
+     1.0666666666666667,
+     0,
+     0,
+     1.0666666666666667,
+     -117,
+     102.66666666666663
+    ]
+   },
+   "body": "body_down",
+   "foot": [
+    [
+     "body_down",
+     [
+      271.9013157894737,
+      592.0
+     ]
+    ],
+    [
+     "fleg_front_low_down",
+     [
+      729.6981132075472,
+      598.0
+     ]
+    ],
+    [
+     "fleg_back_low_down",
+     [
+      749.8,
+      593.0
+     ]
+    ]
+   ],
+   "scale": 1
+  },
+  "beg": {
+   "order": [
+    "tail_tip",
+    "tail_base",
+    "hleg_back_low_beg",
+    "hleg_back_up_beg",
+    "body_beg",
+    "hleg_front_low_beg",
+    "hleg_front_up_beg",
+    "ear_back",
+    "ear_front",
+    "head",
+    "fleg_back_low_beg",
+    "fleg_back_up_beg",
+    "fleg_front_low_beg",
+    "fleg_front_up_beg",
+    "EYES",
+    "MOUTH"
+   ],
+   "J": {
+    "neck": [
+     504,
+     174
+    ],
+    "ear_front_root": [
+     437,
+     13
+    ],
+    "ear_back_root": [
+     580,
+     11
+    ],
+    "tail_root": [
+     342,
+     352
+    ],
+    "tail_mid": [
+     384,
+     310
+    ],
+    "body_c": [
+     472,
+     325
+    ],
+    "fleg_front_shoulder": [
+     392,
+     260
+    ],
+    "fleg_front_elbow": [
+     478,
+     260
+    ],
+    "fleg_back_shoulder": [
+     585,
+     250
+    ],
+    "fleg_back_elbow": [
+     592,
+     278
+    ],
+    "hleg_front_hip": [
+     378,
+     435
+    ],
+    "hleg_front_knee": [
+     368,
+     518
+    ],
+    "hleg_back_hip": [
+     495,
+     432
+    ],
+    "hleg_back_knee": [
+     492,
+     512
+    ]
+   },
+   "T": {
+    "ear_back": [
+     1,
+     0,
+     0,
+     1,
+     -75.0,
+     -166.0
+    ],
+    "ear_front": [
+     1,
+     0,
+     0,
+     1,
+     -75.0,
+     -166.0
+    ],
+    "head": [
+     1,
+     0,
+     0,
+     1,
+     -75.0,
+     -166.0
+    ],
+    "eye_open": [
+     1,
+     0,
+     0,
+     1,
+     -75.0,
+     -166.0
+    ],
+    "eye_close": [
+     1,
+     0,
+     0,
+     1,
+     -75.0,
+     -166.0
+    ],
+    "mouth_open": [
+     1,
+     0,
+     0,
+     1,
+     -75.0,
+     -166.0
+    ],
+    "mouth_close": [
+     1,
+     0,
+     0,
+     1,
+     -75.0,
+     -166.0
+    ],
+    "tail_tip": [
+     0.9,
+     0,
+     0,
+     0.9,
+     148.0,
+     65.0
+    ],
+    "tail_base": [
+     0.9,
+     0,
+     0,
+     0.9,
+     148.0,
+     65.0
+    ]
+   },
+   "body": "body_beg",
+   "foot": [
+    [
+     "hleg_front_low_beg",
+     [
+      372.09638554216866,
+      610.0
+     ]
+    ],
+    [
+     "hleg_back_low_beg",
+     [
+      541.6967741935484,
+      588.0
+     ]
+    ]
+   ],
+   "scale": 1
+  },
+  "sleep": {
+   "order": [
+    "tail_tip_sleep",
+    "tail_base_sleep",
+    "hleg_back_low_sleep",
+    "hleg_back_up_sleep",
+    "fleg_back_low_sleep",
+    "fleg_back_up_sleep",
+    "body_sleep",
+    "hleg_front_low_sleep",
+    "hleg_front_up_sleep",
+    "ear_back_sleep",
+    "head_sleep",
+    "ear_front_sleep",
+    "eye_close_sleep",
+    "mouth_close_sleep",
+    "fleg_front_low_sleep",
+    "fleg_front_up_sleep"
+   ],
+   "J": {
+    "body_c": [
+     380,
+     492
+    ],
+    "neck": [
+     565,
+     480
+    ],
+    "ear_front_root": [
+     742,
+     562
+    ],
+    "ear_back_root": [
+     756,
+     452
+    ],
+    "tail_root": [
+     204,
+     515
+    ],
+    "tail_mid": [
+     138,
+     515
+    ],
+    "hleg_back_hip": [
+     274,
+     437
+    ],
+    "hleg_back_knee": [
+     223,
+     373
+    ],
+    "fleg_back_shoulder": [
+     524,
+     425
+    ],
+    "fleg_back_elbow": [
+     503,
+     349
+    ],
+    "hleg_front_hip": [
+     243,
+     509
+    ],
+    "hleg_front_knee": [
+     160,
+     479
+    ],
+    "fleg_front_shoulder": [
+     495,
+     479
+    ],
+    "fleg_front_elbow": [
+     462,
+     422
+    ]
+   },
+   "T": {
+    "head_sleep": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "ear_front_sleep": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "ear_back_sleep": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "eye_close_sleep": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "mouth_close_sleep": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "tail_base_sleep": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "tail_tip_sleep": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "body": "body_sleep",
+   "foot": [
+    [
+     "body_sleep",
+     [
+      343.1485507246377,
+      607.0
+     ]
+    ],
+    [
+     "head_sleep",
+     [
+      624.31330472103,
+      608.0
+     ]
+    ],
+    [
+     "tail_base_sleep",
+     [
+      151.85714285714286,
+      593.0
+     ]
+    ]
+   ],
+   "scale": 1
+  },
+  "eat": {
+   "order": [
+    "tail_tip",
+    "tail_base",
+    "hleg_back_low",
+    "hleg_back_up",
+    "fleg_back_low",
+    "fleg_back_up",
+    "body_eat",
+    "hleg_front_low",
+    "hleg_front_up",
+    "fleg_front_low",
+    "fleg_front_up",
+    "ear_back_eat",
+    "head_eat",
+    "ear_front_eat",
+    "EYES",
+    "MOUTH"
+   ],
+   "J": {
+    "neck": [
+     602,
+     392
+    ],
+    "ear_front_root": [
+     662,
+     422
+    ],
+    "ear_back_root": [
+     745,
+     422
+    ],
+    "fleg_front_shoulder": [
+     509,
+     390
+    ],
+    "fleg_front_elbow": [
+     510,
+     509
+    ],
+    "fleg_back_shoulder": [
+     575,
+     384
+    ],
+    "fleg_back_elbow": [
+     576,
+     499
+    ],
+    "hleg_front_hip": [
+     238,
+     393
+    ],
+    "hleg_front_knee": [
+     211,
+     490
+    ],
+    "hleg_back_hip": [
+     287,
+     439
+    ],
+    "hleg_back_knee": [
+     268,
+     510
+    ],
+    "tail_root": [
+     215,
+     319
+    ],
+    "tail_mid": [
+     262,
+     272
+    ],
+    "body_c": [
+     402,
+     397
+    ]
+   },
+   "T": {
+    "body_eat": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "head_eat": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "ear_front_eat": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "ear_back_eat": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "eye_open_eat": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "eye_close_eat": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "mouth_close_eat": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "mouth_open_eat": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "body": "body_eat",
+   "foot": [
+    [
+     "fleg_front_low",
+     [
+      533.4230769230769,
+      607.0
+     ]
+    ],
+    [
+     "fleg_back_low",
+     [
+      598.7109375,
+      594.0
+     ]
+    ],
+    [
+     "hleg_front_low",
+     [
+      212.08527131782947,
+      607.0
+     ]
+    ],
+    [
+     "hleg_back_low",
+     [
+      283.53521126760563,
+      595.0
+     ]
+    ]
+   ],
+   "scale": 1,
+   "sfx": "_eat",
+   "ax": 579
+  }
+ },
+ "GROUND": 640,
+ "CX": 450,
+ "DS": 1.0
+}
