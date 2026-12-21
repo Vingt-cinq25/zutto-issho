@@ -30,7 +30,7 @@ ul.chk{font-size:12.5px;color:var(--sub);padding-left:18px;margin:4px 0}
 <body>
 <main>
 <h1>骨格アニメーション試作（柴犬・成犬）</h1>
-<p class="note">左が今のコマ絵、右が成犬v13（部品62枚）を骨格で動かしたものです（2026年12月21日）。マイケルのv10を母体に、ジェミーが描き足した部品を使っています。v13では、チンチンが前に傾かずまっすぐ立つ形に、ねんねが顔をこちらへ斜めに向けて口を大きく開けて笑う寝顔になりました。食べるはv11のままです。部品は書き出しのまま使っています（補正なし）。全体の釣り合いを見るため、頭まわり（頭・耳・目・口）を首の付け根を中心に、どの姿勢もそろえて0.88倍にしています（試し）。</p>
+<p class="note">左が今のコマ絵、右が成犬v13（部品62枚）を骨格で動かしたものです（2026年12月21日）。マイケルのv10を母体に、ジェミーが描き足した部品を使っています。v13では、チンチンが前に傾かずまっすぐ立つ形に、ねんねが顔をこちらへ斜めに向けて口を大きく開けて笑う寝顔になりました。食べるはv11のままです。部品は書き出しのまま使っています（補正なし）。チンチンは絵の胴と足が立ち姿より小さく描かれているので、胴と足だけを1.3倍にして立ち姿と大きさをそろえています（頭はそのまま、試し）。全体の釣り合いを見るため、頭まわり（頭・耳・目・口）を首の付け根を中心に、どの姿勢もそろえて0.88倍にしています（試し）。</p>
 
 <p id="status" class="note" role="status">絵を読み込んでいます…</p>
 <div class="cmp">
@@ -94,6 +94,8 @@ const BONES = {
  fleg_front_paw: ['fleg_front_low', 'fleg_front_wrist'],
 };
 const ORDER = Object.keys(BONES);
+// 姿勢ごとの胴と足の倍率（頭はそのまま）。チンチンの絵が胴・足だけ小さく描かれているのを合わせる
+const BS = (typeof process !== 'undefined' && process.env && process.env.BS) ? JSON.parse(process.env.BS) : {beg: 1.3};
 // 頭まわり（頭・耳・目・口）を首の付け根を中心に、全姿勢そろえて縮める（全体の釣り合いの試し）
 let HS = (typeof process !== 'undefined' && process.env && process.env.HS) ? +process.env.HS : 0.88;
 const boneOf = p => {
@@ -176,8 +178,8 @@ class Dog {
  }
  blinking(now){if(this.mode==='blinktest')return Math.floor((now-this.t0)/600)%2===1;if(this.mode==='sleep')return true;if(this.reduce())return false;if(now>this.blinkAt+140)this.blinkAt=now+2200+Math.random()*3000;return now>this.blinkAt&&now<this.blinkAt+140}
  matrices(pose, p){
-  const PS = this.R.POSES[pose], M = {};
-  for (const k of ORDER){const [par, jn] = BONES[k], j = PS.J[jn]; if (!j){M[k]=par?M[par]:I;continue} const q = p[k]||Z; let m = local(j[0], j[1], q[0], q[1], q[2]); if (k === 'head' && HS !== 1) m = mul(m, [HS,0,0,HS,j[0]*(1-HS),j[1]*(1-HS)]); if (par) m = mul(M[par], m); M[k] = m}
+  const PS = Object.assign({}, this.R.POSES[pose], {bs: BS[pose] || 1}), M = {};
+  for (const k of ORDER){const [par, jn] = BONES[k], j = PS.J[jn]; if (!j){M[k]=par?M[par]:I;continue} const q = p[k]||Z; let m = local(j[0], j[1], q[0], q[1], q[2]); if (k === 'body' && PS.bs && PS.bs !== 1) {const s=PS.bs; m = mul(m, [s,0,0,s,j[0]*(1-s),j[1]*(1-s)])} const hs = k === 'head' ? HS / (PS.bs || 1) : 1; if (hs !== 1) m = mul(m, [hs,0,0,hs,j[0]*(1-hs),j[1]*(1-hs)]); if (par) m = mul(M[par], m); M[k] = m}
   // 接地: いちばん低い足先を床へ
   let maxY = -1e9;
   for (const [part, pt] of PS.foot){const T = PS.T[part] || I, m = mul(M[boneOf(part)], T), y = ap(m, pt[0], pt[1])[1]; if (y > maxY) maxY = y}
