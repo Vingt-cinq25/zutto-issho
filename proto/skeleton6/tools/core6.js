@@ -31,7 +31,7 @@ const A = {
  paw:  {fleg_front_up:[-20,0,0], fleg_front_low:[-46,0,0], head:[-4,0,0]},
  // v4 はチンチン専用の前足があるので、小さく動かすだけ
  // v5 はチンチン専用の前足が差し出した形で描かれている。さらに肩ごと12px前へ、手首を15度前へ
- beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_up:[0,12,0], fleg_front_low:[-15,0,0], fleg_back_up:[0,12,0], fleg_back_low:[-15,0,0]},
+ beg:  {body:[-5,0,0], head:[4,0,0], fleg_front_up:[0,24,0], fleg_front_low:[-5,0,0], fleg_back_up:[0,24,0], fleg_back_low:[-5,0,0]},
  sleep:{head:[9,-6,14], ear_front:[8,0,0], ear_back:[8,0,0], tail_base:[0,0,0]},
  // 胴を大きく傾けると後ろ足が浮くので、胴はほんの少しだけ傾けて下げ、首（頭）で下を向く
  eat1: {body:[1,0,6], head:[20,2,18]},
