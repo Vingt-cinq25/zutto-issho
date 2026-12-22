@@ -122,23 +122,29 @@ class Dog {
   return [M, maxY];
  }
  restFeet(pose){
-  // 休みの形（動かしていない）での各接地点の高さ（床からの差）を覚えておく
+  // 休みの形（動かしていない）での各接地点の高さ（床からの差）と、大きな影の左右の広がりを覚えておく
   this._rest = this._rest || {};
-  if (!this._rest[pose]){const PS = this.R.POSES[pose], [M, maxY] = this.matrices(pose, {});
-   this._rest[pose] = PS.foot.map(([part, pt]) => maxY - ap(mul(M[boneOf(part)], PS.T[part] || I), pt[0], pt[1])[1])}
+  if (!this._rest[pose]){const R = this.R, PS = R.POSES[pose], [M, maxY] = this.matrices(pose, {});
+   let x0 = 1e9, x1 = -1e9;
+   const ys = PS.foot.map(([part, pt]) => {const m = mul(M[boneOf(part)], PS.T[part] || I), pp = R.P[part];
+    const xs = /^body/.test(part) && pp ? [pp.ox + pp.w*.18, pp.ox + pp.w*.82] : [pt[0]];
+    for (const xx of xs){const q = ap(m, xx, pt[1]); x0 = Math.min(x0, q[0] - 34); x1 = Math.max(x1, q[0] + 34)}
+    return maxY - ap(m, pt[0], pt[1])[1]});
+   this._rest[pose] = {ys, cx: (x0 + x1) / 2, rx: Math.max(80, (x1 - x0) / 2 + 34)}}
   return this._rest[pose];
  }
  drawShadow(ctx, pose, PS, M, maxY){
+  // 大きな影は姿勢ごとに休みの形で決めた位置・大きさに固定（歩く・しっぽなどで動かない）
+  // 足先の小さな濃い影だけが足について、持ち上げると薄れる
   const R = this.R, rest = this.restFeet(pose), blobs = [];
-  let x0 = 1e9, x1 = -1e9;
   PS.foot.forEach(([part, pt], i) => {
    const m = mul(M[boneOf(part)], PS.T[part] || I), pp = R.P[part], isBody = /^body/.test(part) && pp;
    const xs = isBody ? [.18,.34,.5,.66,.82].map(f => pp.ox + pp.w*f) : [pt[0]];
-   const lift = (maxY - ap(m, pt[0], pt[1])[1]) - rest[i];   // 休みの形より何だけ持ち上がっているか
-   const a = Math.max(0, 1 - Math.max(0, lift) / 34), y = maxY - rest[i];
-   for (const xx of xs){const q = ap(m, xx, pt[1]); x0 = Math.min(x0, q[0] - 34); x1 = Math.max(x1, q[0] + 34); if (a > 0) blobs.push([q[0], y, isBody ? 46 : 36, a])}
+   const lift = (maxY - ap(m, pt[0], pt[1])[1]) - rest.ys[i];
+   const a = Math.max(0, 1 - Math.max(0, lift) / 34), y = maxY - rest.ys[i];
+   if (a > 0) for (const xx of xs){const q = ap(m, xx, pt[1]); blobs.push([q[0], y, isBody ? 46 : 36, a])}
   });
-  const cx = (x0 + x1) / 2, rx = Math.max(80, (x1 - x0) / 2 + 34), ry = 36, cy = maxY - 15;
+  const cx = rest.cx, rx = rest.rx, ry = 36, cy = maxY - 15;
   const sg = shadowSprite(ctx, 'g'), sb = shadowSprite(ctx, 'b');
   ctx.save();
   if (sg){ctx.globalAlpha = .34; ctx.drawImage(sg, cx - rx, cy - ry, rx*2, ry*2)}
