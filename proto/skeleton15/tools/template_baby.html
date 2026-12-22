@@ -30,7 +30,7 @@ ul.chk{font-size:12.5px;color:var(--sub);padding-left:18px;margin:4px 0}
 <body>
 <main>
 <h1>骨格アニメーション試作（柴犬・赤ちゃん）</h1>
-<p class="note">柴犬の赤ちゃん（ジェミーの v1、2026年12月23日、部品41枚）を補正なしで動かしています。左は今のゲームの止まった絵です。大きさはゲームの1匹表示（横幅約240px）に合わせています。</p>
+<p class="note">柴犬の赤ちゃん（ジェミーの v2、2026年12月23日、部品41枚）を補正なしで動かしています。左は今のゲームの止まった絵です。大きさはゲームの1匹表示（横幅約240px）に合わせています。</p>
 
 <p id="status" class="note" role="status">絵を読み込んでいます…</p>
 <div class="btns" id="stg"></div>
@@ -71,7 +71,7 @@ addEventListener('unhandledrejection',e=>show(String(e.reason&&e.reason.message|
 const RIGS=__RIGS__;
 const PARTSRCS=__PARTSRCS__;
 const OLDIMG=__OLDIMG__;
-const STAGES=[["baby","赤ちゃん（v1）"]];
+const STAGES=[["baby","赤ちゃん（v2）"]];
 __CORE__
 
 const reduceSys=()=>!!window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
