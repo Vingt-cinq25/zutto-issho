@@ -136,15 +136,17 @@ class Dog {
  drawShadow(ctx, pose, PS, M, maxY){
   // 大きな影は姿勢ごとに休みの形で決めた位置・大きさに固定（歩く・しっぽなどで動かない）
   // 足先の小さな濃い影だけが足について、持ち上げると薄れる
-  const R = this.R, rest = this.restFeet(pose), blobs = [];
+  const R = this.R, SH = R.SH || {ry: 36, dy: 15, bodyOne: false}, rest = this.restFeet(pose), blobs = [];
   PS.foot.forEach(([part, pt], i) => {
    const m = mul(M[boneOf(part)], PS.T[part] || I), pp = R.P[part], isBody = /^body/.test(part) && pp;
-   const xs = isBody ? [.18,.34,.5,.66,.82].map(f => pp.ox + pp.w*f) : [pt[0]];
    const lift = (maxY - ap(m, pt[0], pt[1])[1]) - rest.ys[i];
    const a = Math.max(0, 1 - Math.max(0, lift) / 34), y = maxY - rest.ys[i];
-   if (a > 0) for (const xx of xs){const q = ap(m, xx, pt[1]); blobs.push([q[0], y, isBody ? 46 : 36, a])}
+   if (a <= 0) return;
+   if (isBody && !SH.bodyOne){for (const f of [.18,.34,.5,.66,.82]){const q = ap(m, pp.ox + pp.w*f, pt[1]); blobs.push([q[0], y, 46, a])}}
+   else if (isBody){const qa = ap(m, pp.ox + pp.w*.16, pt[1]), qb = ap(m, pp.ox + pp.w*.84, pt[1]); blobs.push([(qa[0]+qb[0])/2, y, Math.max(40, Math.abs(qb[0]-qa[0])/2 + 20), a])}  // 胴は1つの長い影
+   else {const q = ap(m, pt[0], pt[1]); blobs.push([q[0], y, 36, a])}
   });
-  const cx = rest.cx, rx = rest.rx, ry = 36, cy = maxY - 15;
+  const cx = rest.cx, rx = rest.rx, ry = SH.ry, cy = maxY - SH.dy;
   const sg = shadowSprite(ctx, 'g'), sb = shadowSprite(ctx, 'b');
   ctx.save();
   if (sg){ctx.globalAlpha = .34; ctx.drawImage(sg, cx - rx, cy - ry, rx*2, ry*2)}
@@ -159,7 +161,7 @@ class Dog {
   const sx = (R.POSES.stand.J.neck[0] - R.CX) * R.POSES.stand.scale, cx = (PS.ax || PS.J.neck[0]) - sx / PS.scale;
   ctx.scale(PS.scale, PS.scale); ctx.translate(-cx, -maxY);
   // 影: 地面に広がるやわらかい影（足先より奥＝上まで広げる）＋足先ごとの濃い接地影
-  if (!opt.noShadow) this.drawShadow(ctx, pose, PS, M, maxY);
+  if (!opt.noShadow && !(R.SH && R.SH.classic)) this.drawShadow(ctx, pose, PS, M, maxY);
   for (let n of PS.order){
    if (n === 'EYES') n = (blink ? 'eye_close' : 'eye_open') + (PS.sfx || '');
    else if (n === 'MOUTH') n = (this.mouthOpen ? 'mouth_open' : 'mouth_close') + (PS.sfx || '');
@@ -176,7 +178,8 @@ class Dog {
   const p = this.anim(now), R = this.R;
   scale *= (R.SC || 1);
   const begin = c => {c.save(); c.translate(x, y); c.scale(scale*this.faceT, scale)};
-  // 影は drawPose の中で、その姿勢の足もとに合わせて描く
+  // 成犬（SH.classic）は確定したとき（core22）の影のまま。子犬は drawPose の中で、その姿勢の足もとに合わせて描く
+  if (!opt.noShadow && R.SH && R.SH.classic){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='rgba(120,90,60,.16)';ctx.beginPath();ctx.ellipse(0,-2,240,14,0,0,Math.PI*2);ctx.fill();ctx.restore()}
   // 姿勢の切りかえは一瞬で入れかえ、少しだけ縦に弾ませる（重ねて薄く見せると頭が二重に見えるため）
   const el = now - (this.tStart || -1e9), bounce = this.reduce() ? 0 : (el < 220 ? Math.sin(el/220*Math.PI)*0.035 : 0);
   begin(ctx); if (bounce) ctx.scale(1 + bounce*0.5, 1 - bounce); this.drawPose(ctx, this.pose, p, now, opt); ctx.restore();
