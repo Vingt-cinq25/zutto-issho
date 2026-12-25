@@ -297,6 +297,16 @@ header small{font-size:13px;opacity:.85}
 .acts button.fav{border-color:#f2a7b7}
 .giftb{display:block;width:calc(100% - 36px);margin:0 18px 12px;background:#fff0f2;border:2px solid #f2a7b7;color:#c4365a;font-weight:900}
 .deco{position:absolute;bottom:10px;z-index:0;pointer-events:none}
+.toy{transform-origin:50% 54%;position:absolute;left:0;bottom:0;z-index:3;pointer-events:none;will-change:transform}
+.spr .mtoy{position:absolute;max-width:none;pointer-events:none;z-index:2;transition:scale .12s ease}
+.spr .mtoy.sq{scale:1.22 .72}
+.spr .mk{position:absolute;width:0;height:0}
+.ropel{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.thint{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:4;background:var(--acc);color:#fff;font-weight:900;font-size:14px;line-height:1.3;border-radius:99px;padding:5px 14px;white-space:nowrap;pointer-events:none;animation:up0 .25s ease}
+@keyframes up0{from{opacity:0}}
+.stage.toyplay{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fx.n{color:#e9772b;font-size:17px;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;animation:upn 1.1s ease-out forwards}
+@keyframes upn{70%{opacity:1}to{transform:translateY(-26px) scale(1.12);opacity:0}}
 .lbdots{font-size:22px;letter-spacing:4px;color:var(--acc);margin:4px 0 10px}
 .toi{margin:0 18px 12px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#fff7d6;border:2px solid #f2d36b}
 .toi span{flex:1;font-weight:700;font-size:14px}
@@ -857,9 +867,9 @@ function walkTo(p,nx,opts={}){
   const distPx=Math.abs(nx-cur)/100*stageW;
   if(distPx<8){resolve();return}
   const m=motionOf(p.d), trot=!!opts.trot;
-  const pxPerSec=(trot?118:72)*m.spd;
+  const pxPerSec=(opts.run?320:trot?118:72)*m.spd;
   const dur=Math.round(Math.max(opts.minMs||580,Math.min(opts.maxMs||3600,distPx/pxPerSec*1000)));
-  const frameMs=Math.round(Math.max(96,Math.min(215,(trot?122:162)*m.stride)));
+  const frameMs=Math.round(Math.max(opts.run?70:96,Math.min(215,(opts.run?84:trot?122:162)*m.stride)));
   const dir=nx<cur?'l':'r';
   const turning=p.facing!=dir;
   p.facing=dir;
@@ -1035,7 +1045,7 @@ function render(rebuild){
  const w=$('wait');
  if(d.acted){const o=S.dogs.find(x=>!x.acted);w.textContent=o?`${d.name}はこの時間のお世話がおわりました。${o.name}のお世話をしよう。`:'';w.classList.toggle('hide',!o)}else w.classList.add('hide');
  $('acts').innerHTML=A.map(a=>{const young=a.min&&s<a.min, rain=a.id=='walk'&&S.rain, off=d.acted||young||rain;
-  const note=young?'まだはやい':rain?'雨でおやすみ':a.d;
+  const note=young?'まだはやい':rain?'雨でおやすみ':a.id=='play'&&myToys().length?'おもちゃ・げんき−':a.d;
   return `<button data-a="${a.id}" ${off?'disabled':''} class="${a.id=='walk'?'walk ':''}${b.fav==a.id?'fav':''}">${a.l(s)}<small>${note}</small></button>`}).join('');
  const ev=$('ev');ev.classList.toggle('hide',!S.ev);ev.textContent=S.ev||'';
  if(stageOf(d.age)>0&&(d.pee||0)>=70&&!d.need)d.need=Math.random()<.35?'poo':'pee';
@@ -1049,7 +1059,7 @@ $('tabs').onclick=e=>{const t=e.target.closest('button');if(!t||busy)return;if(t
 const LINES={
  food:[['ちゅぱちゅぱ…','けぷっ'],['もぐもぐ！','おいしい！'],['おかわり！','ガツガツ！'],['ゆっくり、もぐもぐ','やわらかくておいしい']],
  pet:[['すぴー…','（しっぽがぴくっ）'],['きゅーん','もっとなでて！'],['そこそこ、そこ！','ふふん'],['あったかい手だね','ずっとこうしていたい']],
- play:[[],['まてまてー！','ボールだ！'],['もういっかい！','いくよー！'],['ちょっとだけね','むかしはもっと走れたなあ']],
+ play:[[],['まてまてー！','わーい！'],['もういっかい！','いくよー！'],['ちょっとだけね','むかしはもっと走れたなあ']],
  bath:[['ぽかぽか…','ぷるぷるっ'],['あわあわ！','ぷるぷるぷるっ'],['さっぱり！','いいにおい'],['きもちいいねえ','ふう、ごくらく']],
  nap:[['すやすや…','ぴすー'],['ぐうぐう','むにゃむにゃ'],['すぴー','ゆめでかけっこ'],['ぐっすり…','いいゆめ見てる']]};
 const ANIM={food:'eat',pet:'wig',play:'jump',bath:'shk',nap:'nap'};
@@ -1140,7 +1150,7 @@ const GIFTS=[
  {id:'bed',n:'ふかふかベッド',c:40,keep:true,m:25,b:8,e:20,pos:'left:2%;bottom:14px',w:120,svg:'<ellipse cx="50" cy="48" rx="46" ry="18" fill="#8fc3e3"/><ellipse cx="50" cy="44" rx="36" ry="11" fill="#d6effa"/><path d="M8 46 Q50 70 92 46" stroke="#5f9fc7" stroke-width="3" fill="none"/>'}];
 const TOYS=['ball','rope','plush'];
 const favGift=d=>(d.favGift=d.favGift||pick(TOYS));
-function decoHTML(){return (S.items||[]).map(id=>{const g=GIFTS.find(x=>x.id==id);if(!g||!g.pos)return '';return `<img class="deco" alt="" src="${svgURI(g.svg)}" style="${g.pos};width:${g.w}px">`}).join('')}
+function decoHTML(){return (S.items||[]).map(id=>{const g=GIFTS.find(x=>x.id==id);if(!g||!g.pos)return '';return `<img class="deco" data-t="${id}" alt="" src="${svgURI(g.svg)}" style="${g.pos};width:${g.w}px">`}).join('')}
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 let lbBusy=false;
@@ -1159,7 +1169,7 @@ $('bGift').onclick=async()=>{
  if(busy)return;busy=true;const d=S.dogs[S.cur];
  for(;;){
   const pts=S.pts||0, own=S.items||[];
-  const r=await choose(`${d.name}にプレゼント`,`どれを贈る？（いま ${pts}ポイント）\nポイントは毎日のログイン・おさんぽ・しつけでたまります。`,GIFTS.map(g=>({img:svgURI(g.svg),label:g.n,sub:(g.keep&&own.includes(g.id)?'お部屋にあるよ・':'')+(pts>=g.c?`${g.c}ポイント`:`あと${g.c-pts}ポイント`)})),'やめておく');
+  const r=await choose(`${d.name}にプレゼント`,`どれを贈る？（いま ${pts}ポイント）\nポイントは毎日のログイン・おさんぽ・しつけでたまります。\nボール・ロープ・ぬいぐるみは、「あそぶ」でも使えます。`,GIFTS.map(g=>({img:svgURI(g.svg),label:g.n,sub:(g.keep&&own.includes(g.id)?'お部屋にあるよ・':'')+(pts>=g.c?`${g.c}ポイント`:`あと${g.c-pts}ポイント`)})),'やめておく');
   if(r<0)break;
   const g=GIFTS[r];
   if(pts<g.c){await modal('ポイントがたりない',`${g.n}には${g.c}ポイント必要です。\n毎日ログインしたり、おさんぽに行ったりしてためよう。`,null,'もどる');continue}
@@ -1174,11 +1184,161 @@ $('bGift').onclick=async()=>{
   save();render(isNew);
   const q=pets.get(d.k);if(q){react(d,'wig',fav?`${g.n}！ いちばんのお気に入り！`:g.id=='collar'?'似合う？ （ほこらしげ）':`${g.n}だ！ ありがとう！`,1800);fx(q,'h',fav?5:3)}
   await wait(1500);
-  await modal(fav?'いちばんのお気に入り！':'よろこんでくれた！',`${d.name}に${g.n}を贈りました。\nなかよし度 ＋${g.b+(fav?3:0)}`+(isNew?'\nお部屋に置いておくね。':'')+(g.id=='bed'?'\nみんな、よく眠れるようになります。':''),[img(d.b,stageOf(d.age)),svgURI(g.svg)],'よかった');
+  await modal(fav?'いちばんのお気に入り！':'よろこんでくれた！',`${d.name}に${g.n}を贈りました。\nなかよし度 ＋${g.b+(fav?3:0)}`+(isNew?'\nお部屋に置いておくね。':'')+(isNew&&TOYS.includes(g.id)?`\n${stageOf(d.age)?'':'子犬になったら、'}「あそぶ」でいっしょに使えるよ。`:'')+(g.id=='bed'?'\nみんな、よく眠れるようになります。':''),[img(d.b,stageOf(d.age)),svgURI(g.svg)],'よかった');
   break;
  }
  busy=false;
 };
+// ---- おもちゃであそぶ（お部屋にあるおもちゃを「あそぶ」で選ぶ）
+// 口の位置：歩くコマ（右向き）の中での [左から％, 上から％]。
+// 骨格アニメに替えるときは、mouthAt() が口の骨の位置を返すようにすれば、遊びの流れはそのまま使える。
+const MOUTH={beagle1:[82,34],beagle2:[82,36],bernese1:[85,41],bernese2:[85,28],bichon1:[82,43],bichon2:[86,41],border1:[84,40],border2:[87,33],chihuahua1:[81,48],chihuahua2:[83,38],corgi1:[85,48],corgi2:[86,41],dachs1:[85,45],dachs2:[86,40],golden1:[84,36],golden2:[86,27],h11:[82,44],h12:[85,41],h21:[83,40],h22:[80,44],h31:[84,42],h32:[86,42],h41:[84,47],h42:[86,45],h51:[85,38],h52:[87,38],husky1:[83,46],husky2:[81,33],maltese1:[86,41],maltese2:[86,30],pome1:[83,41],pome2:[84,37],poodle1:[81,39],poodle2:[82,37],pug1:[85,38],pug2:[84,40],q11:[85,40],q12:[81,47],q21:[85,41],q22:[79,44],q31:[85,51],q32:[86,48],q41:[86,47],q42:[86,48],q51:[84,42],q52:[83,37],schnauzer1:[79,48],schnauzer2:[81,33],shiba1:[80,41],shiba2:[92,34]};
+const TOYPLAY={
+ ball:{l:'とってこい',run:playBall,st:{mood:30,energy:-25,food:-12,clean:-12},say:[['もういっかい！','ボールすき！'],['ナイスボール！','まだはしれるよ']]},
+ rope:{l:'ひっぱりっこ',run:playRope,st:{mood:28,energy:-20,food:-10,clean:-8},say:[['ぐいぐい！','もういっかい！'],['まだまだ！','たのしいね！']]},
+ plush:{l:'ぷきゅぷきゅ',run:playPlush,st:{mood:24,energy:-10,food:-5,clean:-5},say:[['ぎゅーっ','くまさん…'],['ふかふか…','だいじにする']]}};
+function myToys(){return (S.items||[]).filter(id=>TOYPLAY[id])}
+// 選んだおもちゃのid。''=いつもの遊び、null=やめる。おもちゃが1つもなければ、聞かずにいつもの遊び
+async function toyMenu(d){
+ const own=TOYS.filter(id=>myToys().includes(id));if(!own.length)return '';
+ const r=await choose(`${d.name}とあそぶ`,'なにであそぶ？',[{img:img(d.b,stageOf(d.age)),label:'いつもの遊び',sub:'かけまわる'},
+  ...own.map(id=>{const g=GIFTS.find(x=>x.id==id);return {img:svgURI(g.svg),label:g.n,sub:TOYPLAY[id].l+(d.firsts.favGift&&favGift(d)==id?' ♥お気に入り':'')}})],'やめておく');
+ return r<0?null:r?own[r-1]:'';
+}
+async function toyFav(d,id){
+ if(favGift(d)!=id||d.firsts.favGift)return;
+ const g=GIFTS.find(x=>x.id==id);
+ d.firsts.favGift=1;d.log.push(`${S.day}日目　いちばんのお気に入りは${g.n}だとわかった`);save();await wait(1700);
+ await modal(`いちばんのお気に入りは${g.n}！`,`${d.name}は、${g.n}で遊ぶのがいちばん好きみたい。\nこれからも、いっしょに遊ぼうね。`,[img(d.b,stageOf(d.age)),svgURI(g.svg)],'またあそぼうね');
+}
+function tween(ms,fn){return new Promise(r=>{
+ if(reducedMotion()){fn(1);setTimeout(r,Math.min(ms,250));return}
+ const t0=performance.now();
+ const f=()=>{const k=Math.min(1,(performance.now()-t0)/ms);fn(k);if(k<1)requestAnimationFrame(f);else r()};f()})}
+const mix=(a,b,k)=>a+(b-a)*k;
+function toyEl(id,w){const e=document.createElement('img');e.className='toy';e.alt='';e.src=svgURI(GIFTS.find(x=>x.id==id).svg);e.style.width=w+'px';$('stage').appendChild(e);return e}
+// x=まんなかの位置、y=床からの高さ（px）
+function put(e,x,y,rot,sc){e._x=x;e._y=y;e.style.transform=`translate(${x.toFixed(1)}px,${(-y).toFixed(1)}px) translateX(-50%) rotate(${Math.round(rot||0)}deg)${sc?` scale(${sc.toFixed(3)})`:''}`}
+function hint(t){const st=$('stage');let h=st.querySelector('.thint');if(h)h.remove();if(!t)return;st.querySelectorAll('.bubble').forEach(b=>b.classList.add('hide'));h=document.createElement('div');h.className='thint';h.textContent=t;st.appendChild(h)}
+// 画面のタップを待つ。タップされた左右の位置（0〜1）、されなければ null
+function stageTap(ms){return new Promise(r=>{const st=$('stage');let t=0;
+ const end=v=>{clearTimeout(t);st.removeEventListener('pointerdown',h);r(v)};
+ const h=e=>{const q=st.getBoundingClientRect();end((e.clientX-q.left)/Math.max(1,q.width))};
+ t=setTimeout(()=>end(null),ms);st.addEventListener('pointerdown',h)})}
+function mouthAt(p){
+ if(frames(p.key,'w'))return MOUTH[p.key]||[84,40];
+ return [facesLeft(p.d.b,stageOf(p.d.age))?8:92,38];
+}
+// 口にくわえる：犬の絵の中に置くので、向きや体の動きにそのままついていく
+const GRIP={ball:[24,50,54],rope:[36,50,57],plush:[38,50,34]};
+function carry(p,id){
+ drop(p);const [w,ox,oy]=GRIP[id]||GRIP.plush, [mx,my]=mouthAt(p), e=document.createElement('img');
+ e.className='mtoy';e.alt='';e.src=svgURI(GIFTS.find(x=>x.id==id).svg);
+ e.style.cssText=`width:${w}%;left:${mx}%;top:${my}%;transform:translate(-${ox}%,-${oy}%)`;
+ p.el.querySelector('.spr').appendChild(e);return e;
+}
+function drop(p){p.el.querySelectorAll('.mtoy,.mk').forEach(x=>x.remove())}
+function spot(el){const q=el.getBoundingClientRect(), s=$('stage').getBoundingClientRect();return {x:q.left-s.left+q.width/2,y:s.bottom-q.bottom}}
+// 動きを止めて、くわえた姿勢（歩くコマの1枚目）で立つ
+function calm(p){endStroll(p);setAnim(p,'');if(p.bi._fi||p.bi._end||p.bi._onStop)stopFrames(p.bi)}
+function hold(p,list,ms){calm(p);const w=frames(p.key,'w');if(!w)return;
+ syncFlip(p,true,true);playFrames(p.bi,(list||[0]).map(i=>w[i%w.length]),ms||200,0,()=>{if(pets.get(p.d.k)===p)syncFlip(p,false,true)})}
+function runTo(p,nx,opts){
+ calm(p);return walkTo(p,nx,{trot:true,...opts});
+}
+// 口からぽとんと落とす。落ちた場所は犬の足もとの前
+async function putDown(p,toy){
+ const m=p.el.querySelector('.mtoy');if(!m)return;
+ const a=spot(m), W=$('stage').clientWidth, x=Math.max(26,Math.min(W-26,a.x+(p.facing=='l'?-8:8)));
+ drop(p);toy.style.visibility='';
+ await tween(430,k=>put(toy,mix(a.x,x,k),k<.6?mix(a.y,4,(k/.6)**2):4+Math.sin((k-.6)/.4*Math.PI)*12,0));
+}
+async function toyScene(d,id){
+ const p=pets.get(d.k), st=$('stage');if(!p)return;
+ const deco=st.querySelector(`.deco[data-t="${id}"]`), from=deco?spot(deco):{x:st.clientWidth/2,y:4};
+ const sib=[...pets.values()].filter(x=>x!==p);sib.forEach(x=>endStroll(x));
+ const n=S.dogs.length, home=(S.dogs.indexOf(d)+.5)/n*100;
+ calm(p);if(deco)deco.style.visibility='hidden';st.classList.add('toyplay');
+ let toy=null;
+ try{
+  const u=Math.max(80,p.bi.offsetWidth);
+  toy=toyEl(id,Math.round(Math.max(id=='ball'?48:62,u*(GRIP[id]||GRIP.plush)[0]/100)));put(toy,from.x,from.y);
+  await TOYPLAY[id].run({d,p,toy,from,home,u,W:Math.max(1,st.clientWidth)});
+ }catch(e){}
+ hint('');drop(p);st.querySelectorAll('.ropel').forEach(x=>x.remove());st.classList.remove('toyplay');
+ p.el.style.marginLeft='';p.el.querySelector('.spr').style.cssText='';calm(p);
+ if(Math.abs((parseFloat(p.el.style.left)||50)-home)>25)await walkTo(p,home,{trot:true,maxMs:900});
+ // おもちゃは、よろこんでいるあいだにお部屋の元の場所へもどる
+ if(toy){toy.style.visibility='';toy.style.transformOrigin='50% 100%';const x=toy._x,y=toy._y,sc=(deco?parseFloat(deco.style.width)||40:40)/(parseFloat(toy.style.width)||80);wait(900).then(()=>tween(500,k=>{put(toy,mix(x,from.x,k),mix(y,from.y,k)+Math.sin(k*Math.PI)*24,0,mix(1,sc,k))})).then(()=>{toy.remove();if(deco)deco.style.visibility=''})}
+ else if(deco)deco.style.visibility='';
+}
+// ボール：タップしたほうへ投げる → 画面の外まで追いかけて、くわえて帰ってくる（2回）
+async function playBall({d,p,toy,from,home,u,W}){
+ const cx=W/2;let prev=true;
+ await tween(560,k=>put(toy,mix(from.x,cx,k),4+Math.sin(k*Math.PI)*34,k*360));
+ for(let i=0;i<2;i++){
+  react(d,'wig','',3400);hint(i?'もう1回！ どっちに投げる？':'投げたいほうをタップ！');
+  const t=await stageTap(i?2100:2700), right=t==null?(i?!prev:p.facing=='r'):t>=.5;prev=right;hint('');
+  const x0=toy._x, y0=toy._y, x1=right?W+60:-60, out=(right?W+u/2+14:-u/2-14)/W*100;
+  await Promise.all([tween(680,k=>put(toy,mix(x0,x1,k),mix(y0,30,k)+560*k*(1-k),k*(right?620:-620))),wait(200).then(()=>runTo(p,out,{run:true,maxMs:1300}))]);
+  toy.style.visibility='hidden';await wait(320);
+  carry(p,'ball');await runTo(p,home,{maxMs:1500});
+  hold(p);say(p,i?'はい、どうぞ！':'とってきた！');fx(p,'h',1+i);await wait(520);
+  await putDown(p,toy);await wait(i?150:350);calm(p);
+ }
+}
+// ロープ：タップで引っぱる。引っぱらなければ犬の勝ち
+async function playRope({d,p,toy,W}){
+ toy.style.visibility='hidden';
+ if(S.dogs.length>1)p.facing=S.dogs.indexOf(d)<S.dogs.length/2?'r':'l';
+ hold(p,[0,1],190);
+ const st=$('stage'), H=st.clientHeight, spr=p.el.querySelector('.spr'), mk=document.createElement('i'), [mx,my]=mouthAt(p), dir=p.facing=='l'?-1:1;
+ spr.style.transition='none';spr.style.transformOrigin='50% 98%';mk.className='mk';mk.style.cssText=`left:${mx-2}%;top:${my}%`;spr.appendChild(mk);
+ st.insertAdjacentHTML('beforeend','<svg class="ropel" aria-hidden="true"><path stroke="#5fb3d9" stroke-width="10" fill="none" stroke-linecap="round"/><path stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none"/><circle r="8" fill="#ef6f8d"/><circle r="10" fill="#ef6f8d"/></svg>');
+ const sv=st.querySelector('.ropel'), pa=sv.querySelectorAll('path'), ci=sv.querySelectorAll('circle');
+ const at=()=>{const s=spot(mk);return {x:s.x,y:H-s.y}};
+ const m0=at(), e0={x:Math.max(18,Math.min(W-18,m0.x+dir*70)),y:H+10};
+ const draw=(a,b,sag)=>{const c=`M${a.x.toFixed(1)} ${a.y.toFixed(1)}Q${((a.x+b.x)/2-dir*sag*.6).toFixed(1)} ${((a.y+b.y)/2+sag).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  pa.forEach(q=>q.setAttribute('d',c));[a,b].forEach((q,i)=>{ci[i].setAttribute('cx',q.x.toFixed(1));ci[i].setAttribute('cy',q.y.toFixed(1))})};
+ draw(m0,e0,26);say(p,'ロープだ！');await wait(650);
+ hint('タップでひっぱれ！');
+ const red=reducedMotion();let v=0, kick=0, over=false;
+ const tap=()=>{v-=.15;kick=1};st.addEventListener('pointerdown',tap);
+ const t0=performance.now();let last=t0;
+ await new Promise(r=>{(function f(){
+  const now=performance.now(), dt=Math.min(.05,(now-last)/1000), t=(now-t0)/1000;last=now;
+  v+=dt*(.27+.12*Math.sin(t*5));kick=Math.max(0,kick-dt*5);
+  const s=Math.max(-1,Math.min(1,v));
+  if(!red){p.el.style.marginLeft=(-dir*s*24+Math.sin(t*22)*1.2).toFixed(1)+'px';spr.style.transform=`rotate(${(-4-3*s-2*Math.sin(t*9)+kick*5).toFixed(1)}deg)`}
+  draw(at(),{x:e0.x+dir*kick*7,y:e0.y+kick*6},red?4:5+Math.sin(t*16)*4);
+  if(v>=1||v<=-1||t>7){over=v>0;r()}else requestAnimationFrame(f)})()});
+ st.removeEventListener('pointerdown',tap);hint('');
+ const a=at(), b={...e0}, dogWon=over;
+ if(dogWon){await tween(260,k=>draw(a,{x:mix(b.x,a.x+dir*26,k),y:mix(b.y,a.y+44,k)},5+k*18));sv.remove()}
+ else{await tween(320,k=>draw({x:mix(a.x,b.x,k),y:mix(a.y,b.y+30,k)},{x:b.x+dir*k*30,y:b.y+k*60},5+k*20));sv.remove()}
+ p.el.style.marginLeft='';spr.style.cssText='';drop(p);
+ if(dogWon){hold(p);carry(p,'rope');say(p,'かったー！');setAnim(p,'shk',900);fx(p,'h',2);await wait(1100);await putDown(p,toy)}
+ else{react(d,'wig','まけたー！',1300);await wait(1300);toy.style.visibility='';const s=spot(p.el);put(toy,s.x,4)}
+}
+// ぬいぐるみ：くわえてぶんぶん。タップすると、ぷきゅっと鳴る
+async function playPlush({d,p,toy,from,W}){
+ hold(p);
+ const dir=p.facing=='l'?-1:1, c=spot(p.el).x, x=Math.max(30,Math.min(W-30,c+dir*p.bi.offsetWidth*.38));
+ say(p,'くまさん！');await tween(560,k=>put(toy,mix(from.x,x,k),4+Math.sin(k*Math.PI)*34));
+ await wait(250);toy.style.visibility='hidden';
+ let m=carry(p,'plush');setAnim(p,'shk',1000);say(p,'ぶんぶん！');await wait(1100);
+ hint('タップすると鳴るよ');
+ const st=$('stage');let lastSq=performance.now();
+ const sq=()=>{lastSq=performance.now();m.classList.add('sq');setTimeout(()=>m.classList.remove('sq'),130);st.querySelectorAll('.fx.n').forEach(x=>x.remove());
+  const q=spot(m), f=document.createElement('span');f.className='fx n';f.textContent=pick(['ぷきゅ♪','ぴぷー♪','ぷぴっ♪']);
+  f.style.left=Math.max(4,Math.min(W-60,q.x-24+Math.random()*20-10))+'px';f.style.top=(st.clientHeight-q.y+6)+'px';st.appendChild(f);setTimeout(()=>f.remove(),1400);
+  if(p.im.className=='anim')setAnim(p,'hop',620)};
+ st.addEventListener('pointerdown',sq);
+ const t0=performance.now();
+ while(performance.now()-t0<4600){await wait(200);if(performance.now()-lastSq>1300)sq()}
+ st.removeEventListener('pointerdown',sq);hint('');await wait(300);
+ setAnim(p,'');await putDown(p,toy);await wait(150);
+}
 async function trainFlow(d){
  const k=sk(d), opts=SKL.slice(1);
  const r=await choose(`${d.name}のしつけ`,'どれを練習する？',opts.map(([id,l])=>({img:img(d.b,stageOf(d.age)),label:l,sub:k[id]>=100?'おぼえた！':stars(k[id])})),'やめておく');
@@ -1196,18 +1356,19 @@ $('acts').onclick=async e=>{
  const t=e.target.closest('button');if(!t||t.disabled||busy)return;busy=true;
  const a=t.dataset.a, d=S.dogs[S.cur];
  let meal=null;if(a=='food'&&stageOf(d.age)>0&&d.st.food<=90){meal=await mealFlow(d);if(!meal){busy=false;return}}
+ let toy='';if(a=='play'&&d.st.energy>=20){toy=await toyMenu(d);if(toy===null){busy=false;return}}
  if(a=='train'){if(!(await trainFlow(d))){busy=false;return}d.acted=true;save();render()}
- else if(a=='walk'){await walkFlow(d)}else{await focusStage();care(d,a);if(meal)await mealBonus(d,meal)}
+ else if(a=='walk'){await walkFlow(d)}else{await focusStage();if(toy)await toyScene(d,toy);care(d,a,toy);if(toy)await toyFav(d,toy);if(meal)await mealBonus(d,meal)}
  if(stageOf(d.age)>0&&a!='walk')d.pee=(d.pee||0)+(a=='food'?30:12);
  save();render();await wait(700);await toiletCheck(d);
  await luckyCheck(a);
  await afterAct();busy=false;
 };
-function care(d,a){
- const s=stageOf(d.age), b=brOf(d), st=d.st;let bond=0, msg=pick(LINES[a][s]||['わん！']), ok=true;
+function care(d,a,toy){
+ const s=stageOf(d.age), b=brOf(d), st=d.st;const tp=toy&&TOYPLAY[toy], fav=!!toy&&favGift(d)==toy;let bond=0, msg=fav?'これ、いちばんすき！':pick(tp?tp.say[s-1]:LINES[a][s]||['わん！']), ok=true;
  if(a=='food'){if(st.food>90){st.mood-=5;msg='おなかいっぱい…';ok=false}else{st.food+=35;st.mood+=5}}
  if(a=='pet'){st.mood+=12;bond+=1}
- if(a=='play'){if(st.energy<20){msg='つかれてるみたい…';ok=false}else{st.mood+=25;st.energy-=20;st.food-=10;st.clean-=10;bond+=1}}
+ if(a=='play'){if(st.energy<20){msg='つかれてるみたい…';ok=false}else if(tp){for(const k in tp.st)st[k]+=tp.st[k];bond+=2;if(fav){st.mood+=10;bond+=1}}else{st.mood+=25;st.energy-=20;st.food-=10;st.clean-=10;bond+=1}}
  if(a=='bath'){st.clean+=45;st.mood-=8}
  if(a=='nap'){st.energy+=35;st.food-=5}
  if(ok&&b.fav==a){st.mood+=15;bond+=2;msg='だいすき！ '+msg}
@@ -1217,10 +1378,10 @@ function care(d,a){
  if(ok&&a=='play'&&s>0&&!d.firsts['play'+s]){d.firsts['play'+s]=1;d.log.push(`${S.day}日目　${STG[s]}になってはじめてのあそび`)}
  d.acted=true;save();render();
  const p=pets.get(d.k);
- react(d,bad||!ok?'no':ANIM[a],msg,a=='nap'?3500:a=='bath'?1300:2000);
+ react(d,bad||!ok?'no':toy&&!fav?'wig':ANIM[a],msg,a=='nap'?3500:a=='bath'?1300:2000);
  if(a=='bath'&&!bad)fx(p,'d',12);
  if(a=='nap')fx(p,'z',4);
- if(bond>0)fx(p,'h',Math.min(bond+1,4));
+ if(bond>0)fx(p,'h',fav?6:Math.min(bond+1,4));
 }
 async function afterAct(){
  const nx=S.dogs.findIndex(x=>!x.acted);
