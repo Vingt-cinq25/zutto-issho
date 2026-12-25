@@ -319,6 +319,13 @@ header small{font-size:13px;opacity:.85}
 .tabs .need{color:#c98a00;font-size:12px;font-weight:900}
 .acts button.walk{grid-column:1/-1;background:#fff4e8;border-color:#f3c49a;flex-direction:row;justify-content:center;gap:10px}
 .note{margin:0 18px 12px;padding:9px 14px;border-radius:14px;background:#eef6fb;font-size:14px}
+#ltr{display:flow-root;margin:-2px 18px 14px;padding:13px 16px 9px;border:1px solid var(--line);border-radius:6px;background:#fffdf6;box-shadow:0 3px 10px rgba(110,80,50,.12);font-size:16px;line-height:1.75}
+#ltr p{margin:0;word-break:auto-phrase;text-wrap:pretty}
+#ltr .from{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft)}
+#ltr .from svg{width:17px;fill:#e0a27a;transform:rotate(14deg)}
+#ltr .ph{position:relative;display:flex;justify-content:center;align-items:flex-end;height:158px;margin:2px auto 12px;max-width:236px;border:8px solid #fff;border-bottom-width:18px;box-shadow:0 2px 9px rgba(80,60,40,.24);overflow:hidden;transform:rotate(-1.5deg)}
+#ltr .ph svg{position:absolute;inset:0;width:100%;height:100%}
+#ltr .ph img{position:relative;height:86px;width:auto;max-width:58%;object-fit:contain;object-position:50% 100%;margin:0 -5px 5px}
 </style>
 <section id="play" class="card hide">
   <div class="bar"><div><b id="pDay"></b> <span id="pTime"></span> <span class="pts" id="pPts"></span></div><span style="display:flex;gap:6px"><button id="bTr2" style="background:#fff4e8;padding:4px 12px;font-weight:700;font-size:14px;color:var(--acc)">家系図</button><button id="bZk2" style="background:#fff4e8;padding:4px 12px;font-weight:700;font-size:14px;color:var(--acc)">図鑑</button></span></div>
@@ -326,6 +333,7 @@ header small{font-size:13px;opacity:.85}
   <div class="tabs" id="tabs"></div>
   <div class="stage" id="stage"></div>
   <div id="ev" class="note hide"></div>
+  <div id="ltr" class="hide"></div>
   <div id="wait" class="note hide"></div>
   <div class="stats" id="stats"></div>
   <div class="bond"><span id="pName"></span><span>なかよし度 <b id="pBond">0</b></span></div>
@@ -1047,7 +1055,7 @@ function render(rebuild){
  $('acts').innerHTML=A.map(a=>{const young=a.min&&s<a.min, rain=a.id=='walk'&&S.rain, off=d.acted||young||rain;
   const note=young?'まだはやい':rain?'雨でおやすみ':a.id=='play'&&myToys().length?'おもちゃ・げんき−':a.d;
   return `<button data-a="${a.id}" ${off?'disabled':''} class="${a.id=='walk'?'walk ':''}${b.fav==a.id?'fav':''}">${a.l(s)}<small>${note}</small></button>`}).join('');
- const ev=$('ev');ev.classList.toggle('hide',!S.ev);ev.textContent=S.ev||'';
+ const ev=$('ev');ev.classList.toggle('hide',!S.ev);ev.textContent=S.ev||'';renderLetter();
  if(stageOf(d.age)>0&&(d.pee||0)>=70&&!d.need)d.need=Math.random()<.35?'poo':'pee';
  $('toi').classList.toggle('hide',!d.need);$('toiT').textContent=d.need?`${d.name}がそわそわしてる…${d.need=='poo'?'うんち':'おしっこ'}かも？`:'';
  const k=sk(d);$('skills').classList.toggle('hide',s==0);
@@ -1391,6 +1399,270 @@ async function afterAct(){
  if(S.slot>=3)await night();
 }
 
+// ---- 旅立った子からの手紙
+// LT[種類]=[文,…]。どの種類から選ぶかは letterKinds で決める。文を足すときは、その種類の終わりに1行足すだけでよい。
+// 差しこみ：{n}=本人 {p}=パートナー {k}=こども {o}=親 {h}=いま家にいる子 {g}=何代目 {x}=大好物やお気に入り
+const LT={
+ // 着いてすぐ（旅立って6日以内の、はじめの1通）
+ newF:['無事についたよ！ 森の家は、木のいいにおいがします。{p}は、もうひるねしてます。',
+  '引っ越しの荷物を、ぜんぶほどいたよ。いちばん下から、おやつが出てきました。'],
+ newM:['無事についたよ！ みんながいっせいににおいをかぎに来て、顔じゅう鼻だらけになりました。',
+  '牧場のみんなに、ごあいさつしたよ。しっぽをふりすぎて、おしりがくたびれました。'],
+ // だれからでも
+ any:['みんな元気にしてる？ こっちは元気いっぱいだよ。',
+  'こっちは毎日いい天気だよ。おなかを出して、ひるねしてます。',
+  'またいつか会いにいくね。おみやげは、なにがいい？',
+  'けさ、いちばんに起きたよ。だれかにじまんしたくて、手紙を書きました。',
+  '字がへたでごめんね。にくきゅうでペンを持つのは、むずかしいんだ。',
+  '手紙に土がついていたら、それは前足のあとです。',
+  'きのう、自分のしっぽをつかまえました。すぐ逃げられたけど。',
+  'ごはん、ちゃんと食べてる？ こっちは、おかわりしてるよ。',
+  'おやつの袋の音がしたら、いまもいちばんに走っていくよ。',
+  '水たまりをのぞいたら、変な顔の犬がいたよ。よく見たら、自分だった。',
+  '穴をほったら、前にうめた骨が出てきた！ うめたのも自分です。',
+  '便せんのはしっこがないのは、書きながらかじったからです。',
+  '郵便屋さんに、ほえずに手紙を渡せたよ。すごいでしょ。',
+  '友だちに、うちのじまんをしたよ。話が長いって言われました。',
+  'よく寝て、よく食べて、よく走ってます。以上、ほうこくでした。',
+  'きょうは、なんにもない日。なんにもないのも、いい日だね。',
+  'いいにおいの葉っぱを見つけたから、手紙に入れておくね。',
+  '教えてもらったこと、ぜんぶ覚えてるよ。たまに、忘れたふりもするけど。',
+  '返事はいらないよ。でも、おやつはいつでも受けつけてます。',
+  '足の速い虫と競走しました。向こうは、競走だと知らなかったみたい。'],
+ // 森の家から（パートナーと暮らしている子）
+ homeF:['森でどんぐりをひろったよ。いちばん丸いのを、とってあります。',
+  '庭が広すぎて、{p}をさがすのに半日かかりました。',
+  '{p}と、どっちが先に起きるか競争してるよ。いまのところ、三勝二敗。',
+  '木の上のりすに、{p}がずっと話しかけてます。りすは、忙しそうです。',
+  '夜になると、ふくろうが「ほう」って鳴くよ。「わん」って返事してます。',
+  '小川を見つけたよ。つめたくて、ふたりでとびあがりました。',
+  'きのこを見つけたよ。においだけかいで、食べてません。えらいでしょ。',
+  '庭に道ができたよ。毎日ふたりで、同じところを走るからです。',
+  '大きな切り株が、見はり台になりました。{p}と順番に立ってます。',
+  '{p}が寝言で「わふ」って言うので、「わふ」って返しておいたよ。',
+  '{p}はおこると、そっぽを向きます。でも、しっぽはふってるんだ。',
+  'ひとつのまくらを、{p}と半分こしてるよ。ほんとうは、六対四くらい。',
+  '雨の日は、{p}と窓にならんで、しずくのかけっこを見てます。',
+  '{p}が「いいうちで育ったんだね」って言ってたよ。そうだよって言っておきました。',
+  'かみなりが鳴ったから{p}を守ろうとしたら、{p}のほうが前にいました。',
+  '庭にしかが来たよ。大きいので、ごあいさつはていねいにしました。'],
+ // 高原の牧場から（なかまと暮らしている子）
+ homeM:['高原は広いよ。走っても走っても、まだ草です。',
+  'ひつじの群れでひるねしたら、ひつじの数に入れられてました。',
+  '友だちがたくさんできたよ。名前が多いから、においで覚えてます。',
+  '草の上でごろごろしたら、背中がみどり色になりました。',
+  '牛さんは大きいけど、やさしいよ。きのう、おでこをなめられました。',
+  '朝はみんなでかけっこ、昼はみんなでひるね。毎日、忙しいです。',
+  'みんなで遠ぼえしたら、山が返事をしたよ。',
+  '穴ほり大会で三位になりました。賞品は、その穴です。',
+  'しぼりたてのミルクのにおいがすると、赤ちゃんだったころを思い出すよ。',
+  '寝るときは、みんなでおだんごになります。まん中がとれたら大当たり。',
+  'さくの向こうの馬を、ライバルに決めたよ。まだ一度も勝ってません。',
+  '新しい子が来たから、案内係をしてるよ。先輩って呼ばれました。',
+  '「どんなうちで育ったの？」って聞かれて、ひと晩じゅう話しました。',
+  '丘のてっぺんまで競走したよ。みんなでゴールして、みんな一位です。',
+  '友だちはボールをかくすのがうまいよ。でも、こっちには鼻があるからね。',
+  '干し草の上が特等席です。ゆずってもらうまで、三日かかったよ。'],
+ // いま家にいる、こどものこと
+ kid:['{k}とは、なかよくやってる？ あの子をよろしくね。',
+  '{k}に、いつでもあそびにおいでって伝えてね。どんぐりをためてあるよ。'],
+ kid0:['{k}は、よく寝てる？ 寝るのも仕事だよって、伝えてね。',
+  '{k}のにおい、よく覚えてるよ。ミルクとおひさまのにおい。',
+  '{k}が夜中に起きたら、背中をぽんぽんしてあげてね。すぐ寝るから。'],
+ kid1:['{k}は、もうスリッパをかじった？ こっちにも覚えがあります。',
+  '{k}に伝言です。穴をほるなら、雨の次の日がいいよ。',
+  '{k}がトイレをまちがえても、大目に見てね。だれでも、はじめはそうでした。',
+  '{k}は、もう走りまわってる？ 曲がるときは、しっぽを使うといいよ。',
+  '{k}がいたずらしたら、それはきっと{p}に似たんだと思う。'],
+ kid2:['{k}がおとなになったって聞いて、{p}と庭をぐるぐる走りました。',
+  '{k}は、どっちに似てきた？ 耳は{p}で、食いしんぼうはこっちかな。',
+  '{k}へ。好きなことをして、好きなだけ寝なさい。以上、親からでした。'],
+ kidS:['{k}に、おみあいの話は来た？ においで決めるといいよ。{p}もそうでした。'],
+ kidW:['{k}がけっこんしたんだって？ {p}が、三回も聞き返してきたよ。',
+  '{k}に家族ができて、うれしいな。{p}が、もうお祝いの骨をえらんでます。'],
+ // 旅立ったこども・親のこと
+ kidF:['{k}たちが、近くに引っ越してきたよ。森が、いっきににぎやかになりました。',
+  'きのうは、{k}たちとごはん。家族がふえると、おかわりの順番がたいへんです。',
+  '{k}はもう、森の近道をぜんぶ覚えたよ。教えたかったのになあ。'],
+ kidM:['牧場の{k}からも手紙が来たよ。字がそっくりだって、{p}が笑ってました。',
+  '{k}が牧場からあそびに来たよ。背中に、草をいっぱいつけたまま。'],
+ parF:['{o}の家まで、走って三分だよ。毎朝、おはようを言いにいってます。',
+  '{o}が、会うたびに「大きくなったね」って言うんだ。もう、おとななのに。'],
+ parM:['森の家の{o}に会いにいったよ。ごはんを、三回もよそわれました。',
+  '{o}からどんぐりがとどいたよ。お礼に、牧場のいいにおいの草を送りました。'],
+ // いま家にいる、ほかの子へ
+ mate:['{h}によろしくね。鼻をちょんってしておいて。',
+  '{h}に伝言です。ひるねは、窓ぎわがいちばんだよ。',
+  '{h}にだけ、教えるね。おやつがほしいときは、すわって目を見るのがコツです。'],
+ // 覚えた芸のこと
+ toilet:['トイレは、いまもかんぺきです。こっちでも、場所をちゃんと決めてるよ。',
+  '小さい子に、トイレを教えたよ。できたら、いっぱいほめるのがコツなんだよね。'],
+ sit:['おすわりして、夕やけを見てるよ。きれいなものは、すわって見ることにしてるんだ。',
+  'おすわりがきれいだって、ほめられたよ。だれに教わったかも、じまんしました。'],
+ paw:['お手をしたら、りんごをひと切れもらったよ。どこでも使えて便利だね。',
+  '最後に、お手のはんこを押しておきます。ぺたん。'],
+ wait:['じっと「まて」をしてたら、てんとう虫が飛ぶところを見られたよ。',
+  'ごはんの前の「まて」、自分でやってるよ。五つ数えたら、いただきます。'],
+ beg:['チンチンをしたら、高い枝のりんごに鼻がとどいたよ。',
+  'うしろ足で立つと、遠くまで見えるね。きょうは、となりの山まで見えたよ。'],
+ spin:['うれしいと、ついおまわりしちゃう。きょうは七回まわりました。',
+  'おまわりを見せたら、大人気だったよ。アンコールで、目がまわりました。'],
+ down:['伏せをすると、草と同じ高さになるよ。ありさんの行列が、よく見えます。',
+  'かくれんぼは、伏せの出番です。おしりが見えてるって言われたけど。'],
+ house:['こっちにも、自分のハウスができたよ。{n}って、表札もつけました。',
+  '「ハウス」って言われなくても、夕方になるとちゃんと帰ってるよ。'],
+ nenne:['ねんねは、いまもとくいだよ。きょうは、三回も練習しました。',
+  'ねんねのお手本をたのまれたよ。じょうずすぎて、そのまま朝になりました。'],
+ // 犬種ごと
+ shiba:['おふろは、いまもにがてです。水たまりなら、まあ、いいかな。',
+  'おさんぽから帰りたくないときの、足のふんばり。こっちでも有名です。'],
+ poodle:['なでてほしいときは、ひざにあごをのせるといいよって、みんなに教えてます。',
+  'くるくるの毛の中から、葉っぱが三枚と、どんぐりがひとつ出てきました。'],
+ corgi:['草がおなかにあたって、くすぐったいよ。短い足も、いいものです。',
+  'おしりの形で、遠くからでもだれだかわかるんだって。てれるなあ。'],
+ golden:['投げた枝を、とってきました。投げてない枝も、とってきました。',
+  'だれか来るたびに、くつをくわえておむかえしてるよ。片方だけね。'],
+ dachs:['穴をほったら奥まで行きすぎて、出口をもうひとつ作りました。',
+  '体が長いので、ひなたとひかげ、両方でいっぺんにひるねできます。'],
+ bichon:['おふろのあとは、わたあめみたいって言われるよ。甘くはないです。',
+  '白い花の中にかくれたら、だれにも見つからなくて、自分から出てきました。'],
+ border:['友だちを追いかけてたら、いつのまにか、みんなを一か所に集めてました。',
+  'ボールが木のうしろに入っても、すぐわかるよ。目をはなさないのがコツ。'],
+ pug:['おさんぽは、ちょっとだけ。ごはんの時間には、いちばんのりです。',
+  'いびきが大きいって、みんなに言われるよ。犬ちがいだと思います。'],
+ pome:['だっこは、いまも大すきです。いつでもできるように、軽くしてあります。',
+  '風の強い日は、毛がぜんぶ右を向きます。きょうも、右でした。'],
+ beagle:['いいにおいを追いかけていったら、ばんごはんのおなべに着きました。',
+  '鼻がいいって評判です。なくしたもの、いつでもさがします。'],
+ chihuahua:['体は小さいけど、番犬の仕事は大きいよ。きょうは、ちょうちょを二匹通しました。',
+  'ひざがあいてると、すわってみたくなるね。でも、うちのひざがいちばんです。'],
+ schnauzer:['ひげにスープがついて、一日じゅう、いいにおいでした。',
+  'かくしてあったおもちゃは、ぜんぶ見つけたよ。次は、もっとむずかしくしてね。'],
+ husky:['となりの村まで走ってきたよ。遠かったけど、夕ごはんには間に合いました。',
+  'だれかが遠ぼえすると、つい、最後まで歌っちゃうんだ。'],
+ bernese:['ごはんの音は、どこにいても聞こえるよ。じまんの耳です。',
+  '小さい子たちが、背中をソファだと思ってます。動けないので、手紙を書いてます。'],
+ maltese:['おふろのあとは、まっ白だよ。水たまりを見つけるまでは。',
+  'リボンをむすんでもらったよ。ひとまわり走ったら、どこかへ行っちゃった。'],
+ mix:['どっちの親に似たのって聞かれるので、いいほうって答えてるよ。',
+  '「なんていう犬？」って聞かれたら、「うちの子です」って答えてます。',
+  'いろんな犬の、いいところが入ってるんだって。食いしんぼうも、そのひとつ。'],
+ // 犬種の「すきなこと」ごと
+ walk:['おさんぽの道を、自分で決めてるよ。毎日、ちがう道です。',
+  'きょうのおさんぽは、においが二十種類。当たりの日でした。'],
+ pet:['なでてもらうのが、やっぱりいちばん好き。耳のうしろを、お願いします。',
+  '木に背中をこすってみたけど、なでてくれる手には、かなわないね。'],
+ food:['ごはんがおいしいです。ごはんの前も、ごはんのことを考えてます。',
+  'お皿をピカピカになめるので、洗いものが楽だって、ほめられたよ。'],
+ play:['あそびすぎて、しっぽまでくたびれました。あしたも、あそびます。',
+  'ボールを持って逃げるあそびを、発明したよ。みんなが追いかけてくるので、大いそがしです。'],
+ bath:['おふろのあとのぷるぷるが、こっちではやってるよ。教えたのは、だれでしょう。',
+  '石けんのにおいがすると、うちのおふろを思い出すよ。ぽかぽかだったなあ。'],
+ // 思い出の記録にのこっていること
+ like:['ばんごはんに{x}が出たよ！ お皿まで食べるところでした。',
+  '{x}のにおいがしたから、走っていったよ。好きなものは、ずっと好き。'],
+ toy:['お気に入りの{x}、いまいる子にかしてあげるね。かすだけだよ。',
+  '{x}の話をしたら、みんなうらやましそうだったよ。'],
+ collar:['名前入りの首輪、毎日つけてるよ。おかげで、すぐ名前を覚えてもらえました。',
+  '首輪がきらっと光るので、おしゃれだねって言われるよ。'],
+ // なかよし度
+ bondA:['遠くにいても、ずっといっしょ。この手紙が、しょうこです。',
+  'いいことがあると、まっさきに知らせたくなるんだ。きょうは、鼻にてんとう虫がとまったよ。',
+  '「{n}」って呼ぶ声、いまもいちばん好きな音です。',
+  'じまんの親友がいるって、みんなに話してるよ。もちろん、きみのこと。'],
+ bondB:['うちですごした日のことを、友だちに話したよ。どの日も、いい日でした。',
+  '今度会ったら、いっぱいなでてね。約束。',
+  '好きなにおいを聞かれたので、うちの玄関って答えたよ。'],
+ gen:['うちの家系図を書いて、みんなに見せたよ。{g}代目って、ちょっとえらそうでしょ。'],
+ // 季節（あそんでいる日の月）
+ spring:['桜の花びらが、鼻の上にのったよ。落とさないように、そっと帰ってきました。',
+  'つくしを見つけたよ。背くらべをして、勝ちました。',
+  'ぽかぽかだね。三歩あるくと、眠くなります。',
+  '冬の毛がぬけて、もう一匹できそうです。'],
+ summer:['川であそんだよ。ぷるぷるしたらみんながぬれて、みんなでぷるぷるしました。',
+  'せみに鳴き方を習ったけど、「わん」になりました。',
+  '暑い日は、木かげといっしょに、ちょっとずつ動いてます。',
+  'すいかをころがしてあそびました。ボールより重いけど、あとで食べられるよ。',
+  '夕立が来て、みんなでのき下にぎゅうぎゅうになりました。雨のにおい、好きだなあ。'],
+ autumn:['落ち葉の山に、とびこみました。出てきたら、背中に三枚。',
+  'どんぐりをうめたよ。どこにうめたかは、ひみつ。じつは、忘れました。',
+  '焼きいものにおいがする日は、仕事になりません。',
+  '風がひんやりして、走るのにちょうどいいよ。きょうは、いつもの倍走りました。',
+  'まんまるのお月さまを、みんなで見たよ。おだんごも、よく見ました。'],
+ winter:['雪がふったよ！ 足あとで、自分の顔をかいてみました。似てないけど。',
+  '雪を食べてみたよ。味のないかき氷でした。',
+  'だんろの前の場所とりに、きょうは勝ちました。',
+  '寒い日は、丸くなるのがいちばん。きょうは、ドーナツの日です。',
+  '息が白いね。きかん車のまねをして、庭を三周しました。'],
+ // 行事
+ newyear:['あけましておめでとう。今年の目標は、ゆっくり食べることです。もう、やぶりました。',
+  '初夢に、うちのみんなが出てきたよ。みんなで、大きな骨をほり当ててました。'],
+ setsubun:['豆まきをしたよ。まいた豆は、責任をもって食べておきました。'],
+ tanabata:['たんざくに「おかわり」って書いたよ。お願いは、短いほうがいいんだって。'],
+ halloween:['かぼちゃのおばけに、ほえちゃった。中で、あかりがついてただけでした。'],
+ xmas:['メリークリスマス！ くつ下をつるして寝たら、朝、片方なくなってました。犯人は、さがさないで。',
+  'もみの木のてっぺんの星を、ずっとねらってます。ボールじゃないって、本当？'],
+ // 写真つきの手紙
+ photo:['カメラのレンズは、なめちゃだめなんだって。なめてから言われました。',
+  'ちょっと大きくなった？ 太ったんじゃないよ、毛です。',
+  'じまんの一枚です。うらに、にくきゅうのサインをしておいたよ。',
+  'おめかしして、とってもらったよ。耳も、きれいにしました。'],
+ photoF:['これが森の家だよ。赤い屋根が、目印です。',
+  '{p}といっしょに、とってもらったよ。どっちが前に立つかで、少しもめました。',
+  'いい顔ができるまで、{p}と十枚もとりなおしたよ。',
+  'すましてるけど、このあとすぐ、ふたりでかけっこしました。',
+  'うしろに見えるのが、いつもどんぐりをひろう森だよ。'],
+ photoM:['ここが高原の牧場だよ。見えるところは、ぜんぶあそび場です。',
+  'さくの前で、決めポーズ。みんなが笑わせてくるので、たいへんでした。',
+  'うしろの山まで、いつか、かけっこで行くつもりです。',
+  '友だちも写る予定だったけど、みんな、おやつに行っちゃった。',
+  'ひるねの前の一枚です。ひるねのあとは、寝ぐせがすごいので。']};
+// a（旅立った子）がいま書けそうな手紙の種類と、選ばれやすさ。古い記録には無い項目があるので、あるものだけ使う
+function letterKinds(a,photo){
+ const F=!!a.partner, br=B.find(x=>x.id==a.b)||{}, v={n:a.name,p:a.partner&&a.partner.name,g:a.gen}, K=[];
+ if(photo)return {v,K:[['photo',2],[F?'photoF':'photoM',4],['any',1],[br.mix?'mix':a.b,1]]};
+ const log=a.log||[], left=/^(\d+)日目.*旅立った$/.exec(log[log.length-1]||'');
+ if(left&&!a.wrote&&S.day-left[1]<=6)return {v,K:[[F?'newF':'newM',1]]};
+ const isKid=x=>x.parentK?x.parentK===a.k:!!a.kid&&x.name===a.kid&&(x.parentName||x.parent)===a.name;
+ const kid=S.dogs.find(isKid), kidOut=S.albums.find(isKid), par=S.albums.find(x=>x!==a&&(a.parentK?x.k===a.parentK:!!a.parent&&x.name===a.parent&&x.kid===a.name));
+ K.push(['any',4],[F?'homeF':'homeM',4],[br.mix?'mix':a.b,2],[br.fav,1],[a.bond>=130?'bondA':'bondB',1.5]);
+ if(kid){v.k=kid.name;const s=stageOf(kid.age);K.push(['kid',1],['kid'+s,3]);if(s==2)K.push([kid.partner?'kidW':'kidS',1])}
+ else if(kidOut){v.k=kidOut.name;K.push([kidOut.partner?'kidF':'kidM',2])}
+ if(par){v.o=par.name;K.push([F?'parF':'parM',1.5])}
+ const mate=S.dogs.filter(x=>x!==kid);if(mate.length){v.h=pick(mate).name;K.push(['mate',1])}
+ const sk=SKL.filter(x=>(a.skills||[]).includes(x[1]));if(sk.length)K.push([pick(sk)[0],2]);
+ const has=re=>{for(const l of log){const m=re.exec(l);if(m)return m}return null};
+ const like=has(/大好物は(.+)だとわかった/), toy=has(/お気に入りは(.+)だとわかった/), mem=[];
+ if(like)mem.push(['like',like[1]]);if(toy)mem.push(['toy',toy[1]]);if(has(/首輪をもらった/))mem.push(['collar']);
+ if(mem.length){const m=pick(mem);v.x=m[1];K.push([m[0],1.5])}
+ if(a.gen>=3)K.push(['gen',.5]);
+ const t=new Date(), m=t.getMonth()+1, d=t.getDate();
+ K.push([m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter',3]);
+ const ev=m==1&&d<=7?'newyear':m==2&&d<=3?'setsubun':m==7&&d<=7?'tanabata':m==10&&d>=25?'halloween':m==12&&d>=18&&d<=25?'xmas':'';if(ev)K.push([ev,6]);
+ return {v,K};
+}
+// 手紙を1通えらぶ。最近60通に出た文は使わず、使える文がなくなったら、いちばん前に出た文にもどる
+function writeLetter(a,photo){
+ const {v,K}=letterKinds(a,photo), old=S.lt||[], ok=t=>[...t.matchAll(/\{(\w)\}/g)].every(m=>v[m[1]]);
+ const pool=K.map(([k,w])=>[w,(LT[k]||[]).map((t,i)=>[k+i,t]).filter(x=>ok(x[1]))]);
+ const fresh=pool.map(([w,l])=>[w,l.filter(x=>!old.includes(x[0]))]).filter(x=>x[1].length);
+ let c;
+ if(fresh.length){let r=Math.random()*fresh.reduce((s,x)=>s+x[0],0);c=pick((fresh.find(x=>(r-=x[0])<0)||fresh[0])[1])}
+ else c=pool.flatMap(x=>x[1]).sort((x,y)=>old.indexOf(x[0])-old.indexOf(y[0]))[0];
+ a.wrote=1;S.lt=[...old.filter(x=>x!=c[0]),c[0]].slice(-60);
+ S.ltr={n:a.name,b:a.b,p:a.partner?a.partner.b:'',ph:photo?1:0,t:c[1].replace(/\{(\w)\}/g,(m,x)=>v[x])};
+ return `${a.name}から${photo?'写真つきの':''}手紙が届いた。ごきげん＋`;
+}
+// 写真の背景（森の家／高原の牧場）
+const SCENE={
+ f:'<rect width="160" height="110" fill="#bfe3f2"/><path d="M0 66 Q40 48 80 60 T160 54 V110 H0Z" fill="#9ccf82"/><g fill="#5f9e58"><path d="M4 70 L18 22 L32 70Z"/><path d="M126 70 L141 16 L156 70Z"/></g><g fill="#74b167"><path d="M22 72 L33 36 L44 72Z"/><path d="M112 72 L122 38 L132 72Z"/></g><rect x="58" y="38" width="44" height="32" fill="#f6e6c8"/><path d="M52 42 L80 18 L108 42Z" fill="#d9604a"/><rect x="74" y="50" width="12" height="20" fill="#a7754f"/><rect x="62" y="48" width="9" height="9" fill="#fff3a0"/><rect x="89" y="48" width="9" height="9" fill="#fff3a0"/><path d="M0 74 Q80 62 160 74 V110 H0Z" fill="#86c46e"/>',
+ m:'<rect width="160" height="110" fill="#bfe3f2"/><path d="M0 62 L34 22 L58 48 L88 14 L128 52 L146 36 L160 50 V110 H0Z" fill="#a9c6da"/><path d="M80 23 L88 14 L97 23 L91 21 L87 26Z M28 29 L34 22 L41 29 L35 28Z" fill="#fff"/><path d="M0 62 Q50 44 100 58 T160 54 V110 H0Z" fill="#a8d98a"/><g fill="#fff"><ellipse cx="30" cy="60" rx="6" ry="4"/><ellipse cx="46" cy="57" rx="5" ry="3.4"/><ellipse cx="126" cy="60" rx="6" ry="4"/></g><g fill="#c9a06c"><rect x="0" y="66" width="160" height="3"/><rect x="0" y="74" width="160" height="3"/><rect x="12" y="62" width="4" height="20"/><rect x="50" y="62" width="4" height="20"/><rect x="88" y="62" width="4" height="20"/><rect x="126" y="62" width="4" height="20"/></g><path d="M0 80 Q80 72 160 80 V110 H0Z" fill="#8fcb76"/>'};
+function renderLetter(){
+ const e=$('ltr'), l=S.ev&&S.ltr;e.classList.toggle('hide',!l);if(!l){e.innerHTML='';return}
+ e.innerHTML=(l.ph?`<div class="ph"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SCENE[l.p?'f':'m']}</svg>${[l.b,l.p].filter(Boolean).map(b=>`<img src="${img(b,2)}" alt="">`).join('')}</div>`:'')+'<p></p><div class="from"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="4.5" cy="10.5" r="2.4"/><circle cx="9" cy="5.6" r="2.6"/><circle cx="15" cy="5.6" r="2.6"/><circle cx="19.5" cy="10.5" r="2.4"/></svg></div>';
+ e.querySelector('p').textContent=l.t;e.querySelector('.from span').textContent=`${l.n}より`;
+}
+
 // ---- 夜
 async function night(){
  const lines=[];
@@ -1413,7 +1685,7 @@ async function night(){
   S.dogs=S.dogs.filter(x=>x!==d);const al=album(d);S.albums.push(al);save();await showEnd(al);
  }
  if(!S.dogs.length){S.done=true;save();return}
- S.day++;S.slot=0;S.rain=false;S.ev='';S.cur=0;
+ S.day++;S.slot=0;S.rain=false;S.ev='';S.ltr=null;S.cur=0;
  for(const d of [...S.dogs]){
   const before=stageOf(d.age);d.age++;const st=d.st;
   st.food=clamp(st.food-28);st.mood=clamp(st.mood-15);st.clean=clamp(st.clean-10);st.energy=clamp(st.energy+40);
@@ -1452,9 +1724,9 @@ async function night(){
   ['近所の人におやつをもらった。おなか＋',d=>{d.st.food=clamp(d.st.food+15)}],
   ['スリッパをかじっちゃった。きれい−',d=>{d.st.clean=clamp(d.st.clean-12);d.st.mood=clamp(d.st.mood+5)}],
   ['日なたぼっこでぽかぽか。げんき＋',d=>{d.st.energy=clamp(d.st.energy+15)}]];
- if(S.albums.length){const a=pick(S.albums);E.push([`${a.name}から手紙が届いた。「`+pick(['みんな元気にしてる？','森でどんぐりをひろったよ','こっちは毎日いい天気だよ','またいつか会いにいくね'])+'」ごきげん＋',d=>{d.st.mood=clamp(d.st.mood+12)}],[`${a.name}から写真つきの手紙が届いた。ごきげん＋`,d=>{d.st.mood=clamp(d.st.mood+12)}])}
+ if(S.albums.length){const a=pick(S.albums), f=d=>{d.st.mood=clamp(d.st.mood+12)};E.push([()=>writeLetter(a),f],[()=>writeLetter(a,true),f])}
  if(S.dogs.some(d=>stageOf(d.age)>0)&&Math.random()<(S.albums.length?.5:.4)){
-  const ev=pick(E);S.dogs.forEach(d=>ev[1](d));S.ev=ev[0];
+  const ev=pick(E);S.dogs.forEach(d=>ev[1](d));S.ev=typeof ev[0]=='function'?ev[0]():ev[0];
  }
  save();render(true);
 }
