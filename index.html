@@ -1269,6 +1269,8 @@ async function toyScene(d,id){
  calm(p);if(deco)deco.style.visibility='hidden';st.classList.add('toyplay');
  let toy=null;
  try{
+  // 端に寄っているときは、顔が画面から切れないように、いつもの場所へもどってから始める
+  if(id!='ball'&&Math.abs((parseFloat(p.el.style.left)||50)-home)/100*st.clientWidth>10){await walkTo(p,home,{trot:true,minMs:350,maxMs:800});calm(p)}
   const u=Math.max(80,p.bi.offsetWidth);
   toy=toyEl(id,Math.round(Math.max(id=='ball'?48:62,u*(GRIP[id]||GRIP.plush)[0]/100)));put(toy,from.x,from.y);
   await TOYPLAY[id].run({d,p,toy,from,home,u,W:Math.max(1,st.clientWidth)});
