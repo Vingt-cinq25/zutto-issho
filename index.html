@@ -1785,7 +1785,7 @@ function renderTegami(){
  const L=$('tgL');L.innerHTML='';
  list.slice(0,tgN).forEach(({e,l})=>{
   const [, ,day,at,p]=e, h=document.createElement('div'), c=document.createElement('article');
-  h.className='tgd';h.textContent=(at?`20${String(at).padStart(6,'0').replace(/(..)(..)(..)/,(m,y,mo,d)=>`${y}年${+mo}月${+d}日`)}（${day}日目）`:day?`${day}日目`:'前に届いた手紙（日づけの記録なし）')+(p<0?'・写真の有無は不明':'');
+  h.className='tgd';h.textContent=(at?`20${String(at).padStart(6,'0').replace(/(..)(..)(..)/,(m,y,mo,d)=>`${y}年${+mo}月${+d}日`)}（${day}日目）`:day?`${day}日目`:`前に届いた手紙（日づけ${p<0?'と写真':''}の記録なし）`);
   c.className='ltr';letterHTML(c,l);c.querySelectorAll('.ph img').forEach(i=>{i.loading='lazy'});L.append(h,c)});
  const rest=list.length-tgN;$('tgMore').classList.toggle('hide',rest<=0);$('tgMore').textContent=`もっと前の手紙を見る（あと${rest}通）`;
 }
