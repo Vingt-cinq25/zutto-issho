@@ -63,6 +63,7 @@ header small{font-size:13px;opacity:.85}
     <button class="big" id="bNew">はじめる</button>
     <button class="ghost hide" id="bCont">つづきから</button>
     <button class="ghost" id="bZukan">いぬ図鑑</button>
+    <button class="ghost hide" id="bTg">手紙箱</button>
     <button class="ghost hide" id="bBak">前の記録にもどす</button>
     <button class="ghost" id="bMove">記録の引っ越し</button>
   </div>
@@ -295,7 +296,9 @@ header small{font-size:13px;opacity:.85}
 .acts button:disabled{opacity:.4;cursor:not-allowed}
 .acts button:not(:disabled):active{background:#fff4e8;border-color:var(--acc)}
 .acts button.fav{border-color:#f2a7b7}
-.giftb{display:block;width:calc(100% - 36px);margin:0 18px 12px;background:#fff0f2;border:2px solid #f2a7b7;color:#c4365a;font-weight:900}
+.gifts{display:flex;gap:8px;margin:0 18px 12px}
+.giftb{flex:1 1 auto;background:#fff0f2;border:2px solid #f2a7b7;color:#c4365a;font-weight:900}
+#bTg2{background:#fffdf6;border-color:#e6cfa8;color:#9a5a2a}
 .deco{position:absolute;bottom:10px;z-index:0;pointer-events:none}
 .toy{transform-origin:50% 54%;position:absolute;left:0;bottom:0;z-index:3;pointer-events:none;will-change:transform}
 .spr .mtoy{position:absolute;max-width:none;pointer-events:none;z-index:2;transition:scale .12s ease}
@@ -319,13 +322,14 @@ header small{font-size:13px;opacity:.85}
 .tabs .need{color:#c98a00;font-size:12px;font-weight:900}
 .acts button.walk{grid-column:1/-1;background:#fff4e8;border-color:#f3c49a;flex-direction:row;justify-content:center;gap:10px}
 .note{margin:0 18px 12px;padding:9px 14px;border-radius:14px;background:#eef6fb;font-size:14px}
-#ltr{display:flow-root;margin:-2px 18px 14px;padding:13px 16px 9px;border:1px solid var(--line);border-radius:6px;background:#fffdf6;box-shadow:0 3px 10px rgba(110,80,50,.12);font-size:16px;line-height:1.75}
-#ltr p{margin:0;word-break:auto-phrase;text-wrap:pretty}
-#ltr .from{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft)}
-#ltr .from svg{width:17px;fill:#e0a27a;transform:rotate(14deg)}
-#ltr .ph{position:relative;display:flex;justify-content:center;align-items:flex-end;height:158px;margin:2px auto 12px;max-width:236px;border:8px solid #fff;border-bottom-width:18px;box-shadow:0 2px 9px rgba(80,60,40,.24);overflow:hidden;transform:rotate(-1.5deg)}
-#ltr .ph svg{position:absolute;inset:0;width:100%;height:100%}
-#ltr .ph img{position:relative;height:86px;width:auto;max-width:58%;object-fit:contain;object-position:50% 100%;margin:0 -5px 5px}
+.ltr{display:flow-root;margin:-2px 18px 14px;padding:13px 16px 9px;border:1px solid var(--line);border-radius:6px;background:#fffdf6;box-shadow:0 3px 10px rgba(110,80,50,.12);font-size:16px;line-height:1.75}
+.ltr p{margin:0;word-break:auto-phrase;text-wrap:pretty}
+.ltr .from{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft)}
+.ltr .from svg{width:17px;fill:#e0a27a;transform:rotate(14deg)}
+.ltr .ph{position:relative;display:flex;justify-content:center;align-items:flex-end;height:158px;margin:2px auto 12px;max-width:236px;border:8px solid #fff;border-bottom-width:18px;box-shadow:0 2px 9px rgba(80,60,40,.24);overflow:hidden;transform:rotate(-1.5deg)}
+.ltr .ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ltr .ph img{position:relative;height:86px;width:auto;max-width:58%;object-fit:contain;object-position:50% 100%;margin:0 -5px 5px}
+#ltrM{display:block;max-width:calc(100% - 36px);margin:-10px 18px 8px auto;text-align:right;background:none;padding:4px 2px;font-size:14px;font-weight:700;color:var(--acc)}
 </style>
 <section id="play" class="card hide">
   <div class="bar"><div><b id="pDay"></b> <span id="pTime"></span> <span class="pts" id="pPts"></span></div><span style="display:flex;gap:6px"><button id="bTr2" style="background:#fff4e8;padding:4px 12px;font-weight:700;font-size:14px;color:var(--acc)">家系図</button><button id="bZk2" style="background:#fff4e8;padding:4px 12px;font-weight:700;font-size:14px;color:var(--acc)">図鑑</button></span></div>
@@ -333,11 +337,12 @@ header small{font-size:13px;opacity:.85}
   <div class="tabs" id="tabs"></div>
   <div class="stage" id="stage"></div>
   <div id="ev" class="note hide"></div>
-  <div id="ltr" class="hide"></div>
+  <div id="ltr" class="ltr hide"></div>
+  <button id="ltrM" class="hide"></button>
   <div id="wait" class="note hide"></div>
   <div class="stats" id="stats"></div>
   <div class="bond"><span id="pName"></span><span>なかよし度 <b id="pBond">0</b></span></div>
-  <button class="giftb" id="bGift">プレゼントを贈る</button>
+  <div class="gifts"><button class="giftb" id="bGift">プレゼントを贈る</button><button class="giftb hide" id="bTg2">手紙箱</button></div>
   <div class="toi hide" id="toi"><span id="toiT"></span><button id="toiB">トイレに連れていく</button></div>
   <div class="skills" id="skills"></div>
   <div class="acts" id="acts"></div>
@@ -373,6 +378,30 @@ header small{font-size:13px;opacity:.85}
   <button class="ghost" id="trBack">もどる</button>
 </section>
 
+<!-- 手紙箱 -->
+<style>
+#tegami{padding:18px 0}
+#tegami h2{margin:0 18px 2px;font-size:24px}
+#tegami .sub{margin:0 18px 12px;color:var(--soft);font-size:14px}
+.tgf{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 14px;-webkit-overflow-scrolling:touch}
+.tgf button{flex:none;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);padding:2px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.tgf button img{width:34px;height:32px;object-fit:contain;margin-left:-4px}
+.tgf button small{font-weight:500;font-size:12px;color:var(--soft)}
+.tgf button[aria-pressed=true]{border-color:var(--acc);background:#fff4e8}
+.tgd{margin:0 18px 5px;font-size:13px;color:var(--soft)}
+#tegami .ltr{margin:0 18px 20px}
+#tgMore{display:block;width:calc(100% - 36px);margin:0 18px;background:#fff;border:2px solid var(--line);font-weight:700}
+#eTg{background:#fff;color:var(--ink);border:2px solid var(--line);font-size:16px;font-weight:700;box-shadow:none;padding:9px;margin-bottom:10px}
+</style>
+<section id="tegami" class="card hide">
+  <h2>手紙箱</h2>
+  <p class="sub" id="tgSub"></p>
+  <div class="tgf" id="tgF" role="group" aria-label="手紙をしぼりこむ"></div>
+  <div id="tgL"></div>
+  <button id="tgMore" class="hide"></button>
+  <button class="ghost" id="tgBack">もどる</button>
+</section>
+
 <!-- エンディング -->
 <style>
 #end{padding:22px 18px;text-align:center}
@@ -395,6 +424,7 @@ header small{font-size:13px;opacity:.85}
   <div class="memo" id="memo"></div>
   <button class="big" id="bShare">結果をコピーして友達に送る</button>
   <div id="copyMsg"></div>
+  <button class="big sec hide" id="eTg"></button>
   <button class="ghost" id="bTrE">家系図を見る</button>
   <button class="ghost" id="bAgain">べつの子をむかえる</button>
 </section>
@@ -581,6 +611,24 @@ function askName(t,p,src,def){return new Promise(r=>{
 })}
 let S=null, sel=null, busy=false, adding=false, lastEnd=null;
 
+// ---- 手紙箱：届いた手紙をぜんぶ残す。図鑑と同じく、育てている子の記録とは別に置くので、新しく始めても消えない
+// {d:[{k,n,b,p,pn,g}…]差出人, l:[[差出人の番号, 文の番号, 何日目, 届いた日(yymmdd), 写真, 差しこみ]…]古い順}
+// 引っ越しコードを短くするため、文は LT の番号（any12 など）で持つ。番号が無い文だけ、文をそのまま持つ
+// 何日目・届いた日の0と、写真の-1は「記録がない」
+const LK='zuttoTegami';let LBM=null, LBF=false;
+function lbox(){if(!LBF)try{const o=JSON.parse(localStorage.getItem(LK));if(o&&Array.isArray(o.l)&&Array.isArray(o.d))return LBM=o}catch(e){}return LBM||{d:[],l:[]}}
+function putBox(x){LBM=x;try{localStorage.setItem(LK,JSON.stringify(x));LBF=false}catch(e){LBF=true}}
+const senderKey=d=>[d.k,d.n,d.b].join('|');
+const sender=a=>({k:String(a.k||0).slice(0,8),n:a.name,b:a.b,...(a.partner?{p:a.partner.b,pn:a.partner.name}:{}),...(a.gen>1?{g:a.gen}:{})});
+function putLetter(x,d,e){let i=x.d.findIndex(y=>senderKey(y)==senderKey(d));if(i<0)i=x.d.push(d)-1;x.l.push([i,...e]);return x}
+// よその記録（引っ越しコード・アドレス）の手紙を合わせる。同じ手紙は二重にしない
+function addBox(o){
+ if(!o||!Array.isArray(o.l)||!Array.isArray(o.d)||!o.l.length)return;
+ const x=lbox(), id=(b,e)=>senderKey(b.d[e[0]])+'|'+e.slice(1,4).join('|'), have=new Set(x.l.map(e=>id(x,e))), known=b=>B.some(y=>y.id==b);let n=0;
+ for(const e of o.l){const d=Array.isArray(e)&&o.d[e[0]];if(!d||!known(d.b)||(d.p&&!known(d.p))||typeof e[1]!='string'||have.has(id(o,e)))continue;have.add(id(o,e));putLetter(x,d,e.slice(1));n++}
+ if(n){x.l=x.l.map((e,i)=>[e,i]).sort((p,q)=>(+p[0][3]||0)-(+q[0][3]||0)||p[1]-q[1]).map(p=>p[0]);putBox(x)}
+}
+const packed=s=>{const l=lbox();return {s,z:zukan(),...(l.l.length?{l}:{})}};
 // ---- 記録の保存：ブラウザ（localStorage）と、ページのアドレス（#の後ろ）の両方に書く
 // iPhoneのSafariなどでは、はめ込まれたページの localStorage がブラウザを閉じると消えるため、
 // アドレスにも圧縮した記録を書き、開いたときにそこから読み戻す。
@@ -602,7 +650,7 @@ async function unpackHash(h){
 let HS=null, hashT=0;
 const EMBED=(()=>{try{return window.top!==window}catch(e){return true}})();
 function writeHash(){if(!EMBED)return;clearTimeout(hashT);hashT=setTimeout(async()=>{
- try{if(!S||!S.dogs){location.replace('#start');return}const code=await packHash({s:S,z:zukan()});location.replace('#'+code)}catch(e){}},400)}
+ try{if(!S||!S.dogs){location.replace('#start');return}const code=await packHash(packed(S));location.replace('#'+code)}catch(e){}},400)}
 const save=()=>{if(S){S.sv=(S.sv||0)+1}try{localStorage.setItem('zutto2',JSON.stringify(S))}catch(e){}HS=S?{s:S}:null;writeHash()};
 function load(){
  let loc=null;try{const s=JSON.parse(localStorage.getItem('zutto2'));if(s&&s.dogs)loc=s}catch(e){}
@@ -613,7 +661,7 @@ function load(){
    dogs:[{k:1,b:o.b,name:o.name,age:o.day,st:o.st,bond:o.bond,log:o.log||[],firsts:o.firsts||{},acted:false}]}}}catch(e){}
  return null;
 }
-function show(id){for(const s of ['title','select','play','end','zukan','tree','move','welcome'])$(s).classList.toggle('hide',s!=id);window.scrollTo(0,0);if(id=='play')setTimeout(()=>{try{loginBonus()}catch(e){}},900)}
+function show(id){for(const s of ['title','select','play','end','zukan','tree','tegami','move','welcome'])$(s).classList.toggle('hide',s!=id);window.scrollTo(0,0);if(id=='title')$('bTg').classList.toggle('hide',!lbox().l.length);if(id=='play')setTimeout(()=>{try{loginBonus()}catch(e){}},900)}
 function modal(t,p,srcs,btn,btn2,heart){return new Promise(r=>{
  $('oT').textContent=t;$('oP').textContent=p;$('oC').innerHTML='';$('oIn').classList.add('hide');
  $('oI').innerHTML=(srcs||[]).map(s=>`<img src="${s}" alt="">`).join(heart?'<span class="heartrow">♥</span>':'');
@@ -688,7 +736,7 @@ function showWelcome(st){
 $('wlGo').onclick=()=>{box_stop();$('bCont').click()};
 $('wlTitle').onclick=()=>{box_stop();show('title')};
 function box_stop(){$('wlStage').querySelectorAll('img').forEach(im=>{try{stopFrames(im)}catch(e){}})}
-function refreshTitle(){const has=load();refreshBak();
+function refreshTitle(){const has=load();refreshBak();$('bTg').classList.toggle('hide',!lbox().l.length);
  if(has&&has.dogs&&has.dogs.length&&!welcomed&&!S&&!$('title').classList.contains('hide')){welcomed=true;setTimeout(()=>{if(!S&&!$('title').classList.contains('hide'))showWelcome(has)},0)}
  if(has&&has.dogs.length){$('bCont').classList.remove('hide');$('bCont').className='big';$('bNew').className='ghost';$('bCont').after($('bNew'))}}
 refreshTitle();
@@ -697,6 +745,7 @@ if(!EMBED)$('hashNote').classList.add('hide');
 (async()=>{const h=(location.hash||'').slice(1);if(!/^z[dr][0-9a-v]+$/.test(h))return;
  try{const o=await unpackHash(h);if(!o||!o.s||!o.s.dogs)return;HS=o;
   try{const z=zukan();localStorage.setItem(ZK,JSON.stringify([...new Set([...z,...(o.z||[])])]))}catch(e){}
+  addBox(o.l);
   if(!S)refreshTitle()}catch(e){}})();
 function openSelect(add){adding=add;sel=null;renderBreeds();$('nm').value='';$('pick').textContent='';$('selH').textContent=add?'もう1匹むかえる？':'どの子をむかえる？';show('select')}
 $('bNew').onclick=async()=>{
@@ -713,7 +762,7 @@ $('bMove').onclick=()=>{$('mvMsg').textContent='';$('mvIn').value='';show('move'
 $('mvBack').onclick=()=>{const h=load();$('bCont').classList.toggle('hide',!(h&&h.dogs.length));show('title')};
 $('mvCopy').onclick=async()=>{
  const h=load();if(!h||!h.dogs.length){$('mvMsg').textContent='このブラウザには、続きの記録がありません。';return}
- const code='ZI1:'+enc({s:h,z:zukan()});
+ const code='ZI1:'+enc(packed(h));
  try{await navigator.clipboard.writeText(code);$('mvMsg').textContent='コピーしました。引っ越し先に貼り付けてください。\n（LINEで自分に送っておくと便利です）'}
  catch(e){$('mvIn').value=code;$('mvIn').select();$('mvMsg').textContent='下の欄のコードを長押しでコピーしてください。'}};
 $('mvLoad').onclick=async()=>{
@@ -721,7 +770,7 @@ $('mvLoad').onclick=async()=>{
  let o=null;try{if(!t.startsWith('ZI1:'))throw 0;o=dec(t.slice(4));if(!o.s||!o.s.dogs)throw 0}catch(e){$('mvMsg').textContent='コードが読み取れませんでした。最初から最後まで、まるごと貼り付けてください。';return}
  const cur=load();
  if(cur&&cur.dogs&&cur.dogs.length){const r=await modal('いまの記録を上書きします',`このブラウザにある${cur.dogs.map(d=>d.name).join('と')}の記録は消えて、引っ越しコードの記録になります。`,null,'上書きする','やめる');if(r!=1)return}
- backup(cur);try{localStorage.setItem('zutto2',JSON.stringify(o.s));const z=zukan();localStorage.setItem(ZK,JSON.stringify([...new Set([...z,...(o.z||[])])]))}catch(e){
+ backup(cur);addBox(o.l);try{localStorage.setItem('zutto2',JSON.stringify(o.s));const z=zukan();localStorage.setItem(ZK,JSON.stringify([...new Set([...z,...(o.z||[])])]))}catch(e){
   // 保存できないブラウザでも、読み込んだ記録でそのまま続きから遊べるようにする
   S=o.s;S.dogs.forEach(d=>{d.k=d.k||Math.random()});await modal('引っ越し完了',`${o.s.dogs.map(d=>d.name).join('と')}の続きから遊べます。\nこのブラウザでは記録が残らないので、遊び終わる前にまたコードをコピーしてください。`,null,'続きから遊ぶ');show('play');render(true);return}
  $('mvMsg').textContent=`${o.s.dogs.map(d=>d.name).join('と')}の記録を読み込みました。`;
@@ -1403,6 +1452,8 @@ async function afterAct(){
 
 // ---- 旅立った子からの手紙
 // LT[種類]=[文,…]。どの種類から選ぶかは letterKinds で決める。文を足すときは、その種類の終わりに1行足すだけでよい。
+// 手紙箱が「種類＋何番目」で文を呼び出すので、いちど出した文は、消さない・並べかえない・書きかえない。
+// 直したいときは、もとの文を [ ] で囲んで残し（読み返しにだけ使われる）、直した文を終わりに足す。
 // 差しこみ：{n}=本人 {p}=パートナー {k}=こども {o}=親 {h}=いま家にいる子 {g}=何代目 {x}=大好物やお気に入り
 const LT={
  // 着いてすぐ（旅立って6日以内の、はじめの1通）
@@ -1646,24 +1697,103 @@ function letterKinds(a,photo){
 // 手紙を1通えらぶ。最近60通に出た文は使わず、使える文がなくなったら、いちばん前に出た文にもどる
 function writeLetter(a,photo){
  const {v,K}=letterKinds(a,photo), old=S.lt||[], ok=t=>[...t.matchAll(/\{(\w)\}/g)].every(m=>v[m[1]]);
- const pool=K.map(([k,w])=>[w,(LT[k]||[]).map((t,i)=>[k+i,t]).filter(x=>ok(x[1]))]);
+ const pool=K.map(([k,w])=>[w,(LT[k]||[]).map((t,i)=>[k+i,t]).filter(x=>typeof x[1]=='string'&&ok(x[1]))]);
  const fresh=pool.map(([w,l])=>[w,l.filter(x=>!old.includes(x[0]))]).filter(x=>x[1].length);
  let c;
  if(fresh.length){let r=Math.random()*fresh.reduce((s,x)=>s+x[0],0);c=pick((fresh.find(x=>(r-=x[0])<0)||fresh[0])[1])}
  else c=pool.flatMap(x=>x[1]).sort((x,y)=>old.indexOf(x[0])-old.indexOf(y[0]))[0];
  a.wrote=1;S.lt=[...old.filter(x=>x!=c[0]),c[0]].slice(-60);
  S.ltr={n:a.name,b:a.b,p:a.partner?a.partner.b:'',ph:photo?1:0,t:c[1].replace(/\{(\w)\}/g,(m,x)=>v[x])};
+ const t=new Date(), w={};for(const m of c[1].matchAll(/\{([kohx])\}/g))w[m[1]]=v[m[1]];
+ putBox(putLetter(lbox(),sender(a),[c[0],S.day,(t.getFullYear()%100)*1e4+(t.getMonth()+1)*100+t.getDate(),photo?1:0,...(Object.keys(w).length?[w]:[])]));
  return `${a.name}から${photo?'写真つきの':''}手紙が届いた。ごきげん＋`;
 }
 // 写真の背景（森の家／高原の牧場）
 const SCENE={
  f:'<rect width="160" height="110" fill="#bfe3f2"/><path d="M0 66 Q40 48 80 60 T160 54 V110 H0Z" fill="#9ccf82"/><g fill="#5f9e58"><path d="M4 70 L18 22 L32 70Z"/><path d="M126 70 L141 16 L156 70Z"/></g><g fill="#74b167"><path d="M22 72 L33 36 L44 72Z"/><path d="M112 72 L122 38 L132 72Z"/></g><rect x="58" y="38" width="44" height="32" fill="#f6e6c8"/><path d="M52 42 L80 18 L108 42Z" fill="#d9604a"/><rect x="74" y="50" width="12" height="20" fill="#a7754f"/><rect x="62" y="48" width="9" height="9" fill="#fff3a0"/><rect x="89" y="48" width="9" height="9" fill="#fff3a0"/><path d="M0 74 Q80 62 160 74 V110 H0Z" fill="#86c46e"/>',
  m:'<rect width="160" height="110" fill="#bfe3f2"/><path d="M0 62 L34 22 L58 48 L88 14 L128 52 L146 36 L160 50 V110 H0Z" fill="#a9c6da"/><path d="M80 23 L88 14 L97 23 L91 21 L87 26Z M28 29 L34 22 L41 29 L35 28Z" fill="#fff"/><path d="M0 62 Q50 44 100 58 T160 54 V110 H0Z" fill="#a8d98a"/><g fill="#fff"><ellipse cx="30" cy="60" rx="6" ry="4"/><ellipse cx="46" cy="57" rx="5" ry="3.4"/><ellipse cx="126" cy="60" rx="6" ry="4"/></g><g fill="#c9a06c"><rect x="0" y="66" width="160" height="3"/><rect x="0" y="74" width="160" height="3"/><rect x="12" y="62" width="4" height="20"/><rect x="50" y="62" width="4" height="20"/><rect x="88" y="62" width="4" height="20"/><rect x="126" y="62" width="4" height="20"/></g><path d="M0 80 Q80 72 160 80 V110 H0Z" fill="#8fcb76"/>'};
-function renderLetter(){
- const e=$('ltr'), l=S.ev&&S.ltr;e.classList.toggle('hide',!l);if(!l){e.innerHTML='';return}
+function letterHTML(e,l){
  e.innerHTML=(l.ph?`<div class="ph"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SCENE[l.p?'f':'m']}</svg>${[l.b,l.p].filter(Boolean).map(b=>`<img src="${img(b,2)}" alt="">`).join('')}</div>`:'')+'<p></p><div class="from"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="4.5" cy="10.5" r="2.4"/><circle cx="9" cy="5.6" r="2.6"/><circle cx="15" cy="5.6" r="2.6"/><circle cx="19.5" cy="10.5" r="2.4"/></svg></div>';
  e.querySelector('p').textContent=l.t;e.querySelector('.from span').textContent=`${l.n}より`;
 }
+function renderLetter(){
+ if(!S.lb){recoverLetters();S.lb=1}
+ const e=$('ltr'), l=S.ev&&S.ltr, n=lbox().l.length;e.classList.toggle('hide',!l);if(l)letterHTML(e,l);else e.innerHTML='';
+ $('ltrM').classList.toggle('hide',!l||!n);$('ltrM').textContent=`手紙箱に入れました（ぜんぶで${n}通）›`;
+ $('bTg2').classList.toggle('hide',!n);
+}
+
+// ---- 手紙箱
+// 「any12」→['any',12]。kid01 は kid0 の1番目（長い名前を先に見る。kid は、まぎれるので10個より増やさない）
+const letterId=id=>{const k=Object.keys(LT).filter(k=>id.startsWith(k)&&/^\d+$/.test(id.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return [k,k?+id.slice(k.length):-1]};
+// 手紙箱の1通を、届いたときの形にもどす。知らない番号の文（この版より新しい手紙）は null
+function openLetter(x,e){
+ const d=x.d[e[0]];if(!d)return null;
+ let t=e[1];if(/^\w+\d$/.test(t)){const [k,i]=letterId(t);t=[].concat(LT[k]?.[i]||[])[0];if(!t)return null}
+ const v={n:d.n,p:d.pn,g:d.g||1,...(e[5]||{})};
+ return {n:d.n,b:d.b,p:d.p||'',ph:e[4]>0?1:0,t:t.replace(/\{(\w)\}/g,(q,c)=>v[c]??q)};
+}
+// 手紙箱ができる前に届いた手紙を、記録から確かに言えるものだけ戻す（いま出ている手紙と、最近60通の文の番号）。
+// 番号には差出人が無いので、その文を書ける子がひとりしかいないときだけ入れる
+function recoverLetters(){
+ const src=[...baks().map(x=>x.s).reverse(),S].filter(s=>s&&!s.lb&&(s.albums||[]).length), old=[], now=[];
+ for(const s of src){
+  const al=s.albums, l=s.ev&&s.ltr, one=!l&&/^(.+)から手紙が届いた。「(.+)」/.exec(s.ev||'');
+  const ids=(s.lt||[]).slice(0,l?-1:undefined);
+  for(const id of ids){
+   const [k,i]=letterId(id), c=k?al.filter(a=>couldWrite(a,k,al)):[];
+   if(c.length!=1)continue;
+   const a=c[0], log=(a.log||[]).join('\n'), t=LT[k][i];if(!t)continue;
+   const v={n:a.name,p:a.partner&&a.partner.name,g:a.gen||1,k:a.kid,o:a.parent,x:(k=='like'?/大好物は(.+)だとわかった/:/お気に入りは(.+)だとわかった/).exec(log)?.[1]}, w={};
+   let ok=true;for(const m of String(t).matchAll(/\{(\w)\}/g)){if(!v[m[1]])ok=false;else if('kox'.includes(m[1]))w[m[1]]=v[m[1]]}
+   if(ok)old.push([sender(a),[id,0,0,/^photo/.test(k)?1:k=='any'||k=='mix'||B.some(b=>b.id==k)?-1:0,...(Object.keys(w).length?[w]:[])]]);
+  }
+  const a=l?al.filter(a=>a.name==l.n&&a.b==l.b):one?al.filter(a=>a.name==one[1]):[];
+  if(a.length==1)now.push([sender(a[0]),[l?l.t:one[2],s.day,0,l&&l.ph?1:0]]);
+ }
+ const x=lbox(), txt=(b,e)=>senderKey(b.d[e[0]])+'|'+openLetter(b,e)?.t, have=new Set(x.l.map(e=>txt(x,e))), add={d:x.d,l:[]};
+ const put=list=>{const r=[];for(const [d,e] of list){putLetter(add,d,e);const y=add.l.pop(), q=txt(add,y);if(!have.has(q)){have.add(q);r.push(y)}}return r};
+ const n2=put(now), o2=put(old);
+ if(n2.length||o2.length){x.l=[...o2,...n2,...x.l];putBox(x)}
+}
+function couldWrite(a,k,al){
+ const F=!!a.partner, br=B.find(x=>x.id==a.b)||{}, log=(a.log||[]).join('\n'), pure=PURE.some(b=>b.id==k), sk=SKL.find(x=>x[0]==k);
+ if(/^(new|home|photo|par)F$/.test(k)&&!F||/^(new|home|photo|par)M$/.test(k)&&F)return false;
+ if(/^kid/.test(k)){if(!a.kid)return false;const c=al.find(x=>x.parentK?x.parentK===a.k:x.parent===a.name&&x.name===a.kid);return k=='kidF'?!!(c&&c.partner):k=='kidM'?!!(c&&!c.partner):true}
+ if(/^par/.test(k))return !!a.parent;
+ if(pure)return a.b==k;
+ if(k=='mix')return !!br.mix;
+ if(sk)return (a.skills||[]).includes(sk[1]);
+ if(FACT[k])return br.fav==k;
+ if(k=='like')return /大好物は.+だとわかった/.test(log);
+ if(k=='toy')return /お気に入りは.+だとわかった/.test(log);
+ if(k=='collar')return /首輪をもらった/.test(log);
+ if(k=='bondA'||k=='bondB')return (a.bond>=130)==(k=='bondA');
+ if(k=='gen')return a.gen>=3;
+ return true;
+}
+const TGN=15;let tgFrom=null, tgSel='', tgN=TGN;
+function openTegami(back,sel){tgFrom=back;tgSel=sel||'';tgN=TGN;renderTegami();show('tegami');$('tgF').scrollLeft=0;const b=$('tgF').querySelector('[aria-pressed=true]');if(b)$('tgF').scrollLeft=Math.max(0,b.offsetLeft-60)}
+function renderTegami(){
+ const x=lbox(), all=x.l.map(e=>({e,d:x.d[e[0]],l:openLetter(x,e)})).filter(y=>y.l).reverse(), ph=all.filter(y=>y.l.ph).length;
+ const who=new Map();all.forEach(y=>{const k=senderKey(y.d);who.set(k,{d:y.d,c:(who.get(k)?.c||0)+1})});
+ const list=all.filter(y=>!tgSel||(tgSel=='ph'?y.l.ph:senderKey(y.d)==tgSel));
+ $('tgSub').textContent=all.length?'旅立った子から届いた手紙です。新しい順。':'まだ手紙はありません。旅立った子から、ときどき届きます。';
+ const f=$('tgF');f.innerHTML='';
+ const chip=(k,name,c,b)=>{const t=document.createElement('button');t.setAttribute('aria-pressed',tgSel==k);if(b)t.innerHTML=`<img src="${img(b,2)}" alt="">`;t.append(name+' ');const s=document.createElement('small');s.textContent=c;t.append(s);t.onclick=()=>{const at=f.scrollLeft;tgSel=k;tgN=TGN;renderTegami();f.scrollLeft=at};f.append(t)};
+ if(all.length){chip('','すべて',all.length);if(ph)chip('ph','写真つき',ph);who.forEach((w,k)=>chip(k,w.d.n,w.c,w.d.b))}
+ const L=$('tgL');L.innerHTML='';
+ list.slice(0,tgN).forEach(({e,l})=>{
+  const [, ,day,at,p]=e, h=document.createElement('div'), c=document.createElement('article');
+  h.className='tgd';h.textContent=(at?`20${String(at).padStart(6,'0').replace(/(..)(..)(..)/,(m,y,mo,d)=>`${y}年${+mo}月${+d}日`)}（${day}日目）`:day?`${day}日目`:'前に届いた手紙（日づけの記録なし）')+(p<0?'・写真の有無は不明':'');
+  c.className='ltr';letterHTML(c,l);c.querySelectorAll('.ph img').forEach(i=>{i.loading='lazy'});L.append(h,c)});
+ const rest=list.length-tgN;$('tgMore').classList.toggle('hide',rest<=0);$('tgMore').textContent=`もっと前の手紙を見る（あと${rest}通）`;
+}
+$('tgMore').onclick=()=>{tgN+=TGN;renderTegami()};
+$('tgBack').onclick=()=>tgFrom();
+const backToPlay=()=>{show('play');render(true)};
+$('bTg').onclick=()=>openTegami(()=>show('title'));
+$('bTg2').onclick=$('ltrM').onclick=()=>{if(!busy)openTegami(backToPlay)};
 
 // ---- 夜
 async function night(){
@@ -1674,7 +1804,7 @@ async function night(){
   if(low.length)p+=`\n　${low.join('・')}が足りないみたい`;lines.push(p)});
  await modal(`${S.day}日目　おやすみ`,lines.join('\n'),S.dogs.map(d=>img(d.b,stageOf(d.age))),'あしたへ');
  if(!STORE.ok){const r=await modal('記録コードをコピーしておく？','このブラウザでは記録が残りません。コピーしたコードを、次に開いたとき「記録の引っ越し」に貼り付けると続きから遊べます。',null,'コピーする','あとで');
-  if(r==1){const code='ZI1:'+enc({s:S,z:zukan()});try{await navigator.clipboard.writeText(code);await modal('コピーしました','LINEなどで自分に送っておくと、なくさずにすみます。',null,'OK')}catch(e){await modal('コピーできませんでした','「記録の引っ越し」の画面からコピーしてください。',null,'OK')}}}
+  if(r==1){const code='ZI1:'+enc(packed(S));try{await navigator.clipboard.writeText(code);await modal('コピーしました','LINEなどで自分に送っておくと、なくさずにすみます。',null,'OK')}catch(e){await modal('コピーできませんでした','「記録の引っ越し」の画面からコピーしてください。',null,'OK')}}}
  // しあわせなお別れ
  for(const d of S.dogs.filter(x=>x.age>=END)){
   const kid=S.dogs.find(x=>x.parentK==d.k);
@@ -1686,7 +1816,7 @@ async function night(){
   d.log.push(`${S.day}日目　`+(d.partner?`${d.partner.name}と森の家へ`:'高原の牧場へ')+'旅立った');
   S.dogs=S.dogs.filter(x=>x!==d);const al=album(d);S.albums.push(al);save();await showEnd(al);
  }
- if(!S.dogs.length){S.done=true;save();return}
+ if(!S||!S.dogs.length)return; // 最後の子が旅立った（記録は showEnd でしまい終わっている）
  S.day++;S.slot=0;S.rain=false;S.ev='';S.ltr=null;S.cur=0;
  for(const d of [...S.dogs]){
   const before=stageOf(d.age);d.age++;const st=d.st;
@@ -1736,7 +1866,7 @@ const RANK=b=>b>=170?'S':b>=130?'A':b>=90?'B':'C';
 function album(d){const k=sk(d);return {k:d.k,parentK:d.parentK||null,skills:SKL.filter(([id])=>k[id]>=100).map(x=>x[1]),b:d.b,name:d.name,bond:d.bond,rank:RANK(d.bond),log:d.log.slice(-9),bn:brOf(d).n,gen:d.gen||1,partner:d.partner||null,kid:d.kidName||'',parent:d.parentName||''}}
 const AM={S:'かけがえのない親友。ずっと、ずっといっしょ。',A:'たくさんの思い出ができました。',B:'のんびり、いっしょに暮らしました。',C:'もう少しかまってほしかったかも。次はもっとなかよしに。'};
 function fillAlbum(al,live){
- lastEnd=al;$('eTitle').textContent=live?`${al.name}の思い出（${live.age}日め）`:`${al.name}との25日`;
+ lastEnd=al;$('eTg').classList.add('hide');$('eTitle').textContent=live?`${al.name}の思い出（${live.age}日め）`:`${al.name}との25日`;
  const fig=(s,c)=>`<figure><img src="${s}" alt=""><figcaption>${c}</figcaption></figure>`, top=live?stageOf(live.age):2;
  $('album').innerHTML=[0,1,2].filter(i=>i<=top).map(i=>fig(img(al.b,i),STG[i])).join('')+(al.partner?fig(img(al.partner.b,2),'パートナー'):'');
  if(al.partner)[...$('album').querySelectorAll('figcaption')].pop().replaceChildren(document.createTextNode(al.partner.name));
@@ -1749,7 +1879,9 @@ function fillAlbum(al,live){
 }
 let endCtx=null;
 function restoreEnd(){if(!endCtx)return;fillAlbum(endCtx.al);$('bTrE').classList.remove('hide');$('bAgain').textContent=endCtx.txt;$('bAgain').onclick=endCtx.fn;show('end')}
-function viewAlbum(al,live){fillAlbum(al,live);$('bTrE').classList.add('hide');$('bAgain').textContent='家系図にもどる';$('bAgain').onclick=()=>openTree(trFrom);show('end')}
+function viewAlbum(al,live){fillAlbum(al,live);$('bTrE').classList.add('hide');$('bAgain').textContent='家系図にもどる';$('bAgain').onclick=()=>openTree(trFrom);
+ const x=lbox(), k=live?'':senderKey(sender(al)), n=k?x.l.filter(e=>senderKey(x.d[e[0]])==k&&openLetter(x,e)).length:0;
+ $('eTg').classList.toggle('hide',!n);$('eTg').textContent=`${al.name}からの手紙を読む（${n}通）`;$('eTg').onclick=()=>openTegami(()=>viewAlbum(al,live),k);show('end')}
 function showEnd(al){return new Promise(r=>{
  fillAlbum(al);$('bTrE').classList.remove('hide');
  const more=S.dogs.length>0, txt=more?'のこりの子のお世話にもどる':'べつの子をむかえる';
