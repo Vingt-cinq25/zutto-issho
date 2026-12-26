@@ -63,7 +63,7 @@ header small{font-size:13px;opacity:.85}
     <button class="big" id="bNew">はじめる</button>
     <button class="ghost hide" id="bCont">つづきから</button>
     <button class="ghost" id="bZukan">いぬ図鑑</button>
-    <button class="ghost hide" id="bTg">手紙箱</button>
+    <button class="ghost" id="bTg">手紙箱</button>
     <button class="ghost hide" id="bBak">前の記録にもどす</button>
     <button class="ghost" id="bMove">記録の引っ越し</button>
   </div>
@@ -342,7 +342,7 @@ header small{font-size:13px;opacity:.85}
   <div id="wait" class="note hide"></div>
   <div class="stats" id="stats"></div>
   <div class="bond"><span id="pName"></span><span>なかよし度 <b id="pBond">0</b></span></div>
-  <div class="gifts"><button class="giftb" id="bGift">プレゼントを贈る</button><button class="giftb hide" id="bTg2">手紙箱</button></div>
+  <div class="gifts"><button class="giftb" id="bGift">プレゼントを贈る</button><button class="giftb" id="bTg2">手紙箱</button></div>
   <div class="toi hide" id="toi"><span id="toiT"></span><button id="toiB">トイレに連れていく</button></div>
   <div class="skills" id="skills"></div>
   <div class="acts" id="acts"></div>
@@ -390,6 +390,10 @@ header small{font-size:13px;opacity:.85}
 .tgf button[aria-pressed=true]{border-color:var(--acc);background:#fff4e8}
 .tgd{margin:0 18px 5px;font-size:13px;color:var(--soft)}
 #tegami .ltr{margin:0 18px 20px}
+.tge{margin:4px 18px 10px;padding:22px 18px 20px;border:2px dashed var(--line);border-radius:18px;text-align:center}
+.tge svg{display:block;width:104px;margin:0 auto 12px}
+.tge b{font-size:17px}
+.tge p{margin:6px 0 0;font-size:15px;line-height:1.7;text-align:left}
 #tgMore{display:block;width:calc(100% - 36px);margin:0 18px;background:#fff;border:2px solid var(--line);font-weight:700}
 #eTg{background:#fff;color:var(--ink);border:2px solid var(--line);font-size:16px;font-weight:700;box-shadow:none;padding:9px;margin-bottom:10px}
 </style>
@@ -661,7 +665,7 @@ function load(){
    dogs:[{k:1,b:o.b,name:o.name,age:o.day,st:o.st,bond:o.bond,log:o.log||[],firsts:o.firsts||{},acted:false}]}}}catch(e){}
  return null;
 }
-function show(id){for(const s of ['title','select','play','end','zukan','tree','tegami','move','welcome'])$(s).classList.toggle('hide',s!=id);window.scrollTo(0,0);if(id=='title')$('bTg').classList.toggle('hide',!lbox().l.length);if(id=='play')setTimeout(()=>{try{loginBonus()}catch(e){}},900)}
+function show(id){for(const s of ['title','select','play','end','zukan','tree','tegami','move','welcome'])$(s).classList.toggle('hide',s!=id);window.scrollTo(0,0);if(id=='play')setTimeout(()=>{try{loginBonus()}catch(e){}},900)}
 function modal(t,p,srcs,btn,btn2,heart){return new Promise(r=>{
  $('oT').textContent=t;$('oP').textContent=p;$('oC').innerHTML='';$('oIn').classList.add('hide');
  $('oI').innerHTML=(srcs||[]).map(s=>`<img src="${s}" alt="">`).join(heart?'<span class="heartrow">♥</span>':'');
@@ -736,7 +740,7 @@ function showWelcome(st){
 $('wlGo').onclick=()=>{box_stop();$('bCont').click()};
 $('wlTitle').onclick=()=>{box_stop();show('title')};
 function box_stop(){$('wlStage').querySelectorAll('img').forEach(im=>{try{stopFrames(im)}catch(e){}})}
-function refreshTitle(){const has=load();refreshBak();$('bTg').classList.toggle('hide',!lbox().l.length);
+function refreshTitle(){const has=load();refreshBak();
  if(has&&has.dogs&&has.dogs.length&&!welcomed&&!S&&!$('title').classList.contains('hide')){welcomed=true;setTimeout(()=>{if(!S&&!$('title').classList.contains('hide'))showWelcome(has)},0)}
  if(has&&has.dogs.length){$('bCont').classList.remove('hide');$('bCont').className='big';$('bNew').className='ghost';$('bCont').after($('bNew'))}}
 refreshTitle();
@@ -1717,10 +1721,9 @@ function letterHTML(e,l){
  e.querySelector('p').textContent=l.t;e.querySelector('.from span').textContent=`${l.n}より`;
 }
 function renderLetter(){
- if(!S.lb){recoverLetters();S.lb=1}
+ if(!S.lb){try{recoverLetters()}catch(e){}S.lb=1} // 戻せなくても、お部屋は必ず出す
  const e=$('ltr'), l=S.ev&&S.ltr, n=lbox().l.length;e.classList.toggle('hide',!l);if(l)letterHTML(e,l);else e.innerHTML='';
  $('ltrM').classList.toggle('hide',!l||!n);$('ltrM').textContent=`手紙箱に入れました（ぜんぶで${n}通）›`;
- $('bTg2').classList.toggle('hide',!n);
 }
 
 // ---- 手紙箱
@@ -1778,11 +1781,16 @@ function renderTegami(){
  const x=lbox(), all=x.l.map(e=>({e,d:x.d[e[0]],l:openLetter(x,e)})).filter(y=>y.l).reverse(), ph=all.filter(y=>y.l.ph).length;
  const who=new Map();all.forEach(y=>{const k=senderKey(y.d);who.set(k,{d:y.d,c:(who.get(k)?.c||0)+1})});
  const list=all.filter(y=>!tgSel||(tgSel=='ph'?y.l.ph:senderKey(y.d)==tgSel));
- $('tgSub').textContent=all.length?'旅立った子から届いた手紙です。新しい順。':'まだ手紙はありません。旅立った子から、ときどき届きます。';
- const f=$('tgF');f.innerHTML='';
+ $('tgSub').textContent=all.length?'旅立った子から届いた手紙です。新しい順。':'旅立った子から届いた手紙を、ここにしまっておきます。';
+ const f=$('tgF');f.innerHTML='';f.classList.toggle('hide',!all.length);
  const chip=(k,name,c,b)=>{const t=document.createElement('button');t.setAttribute('aria-pressed',tgSel==k);if(b)t.innerHTML=`<img src="${img(b,2)}" alt="">`;t.append(name+' ');const s=document.createElement('small');s.textContent=c;t.append(s);t.onclick=()=>{const at=f.scrollLeft;tgSel=k;tgN=TGN;renderTegami();f.scrollLeft=at};f.append(t)};
  if(all.length){chip('','すべて',all.length);if(ph)chip('ph','写真つき',ph);who.forEach((w,k)=>chip(k,w.d.n,w.c,w.d.b))}
  const L=$('tgL');L.innerHTML='';
+ if(!all.length){
+  const c=document.createElement('div'), s=S||load();c.className='tge';
+  c.innerHTML='<svg viewBox="0 0 96 68" aria-hidden="true"><rect x="3" y="3" width="90" height="62" rx="7" fill="#fffdf6" stroke="#e6cfa8" stroke-width="3"/><path d="M5 8 L48 40 L91 8" fill="none" stroke="#e6cfa8" stroke-width="3" stroke-linejoin="round"/><g fill="#e0a27a"><ellipse cx="48" cy="45" rx="7" ry="5.6"/><circle cx="39" cy="39" r="2.8"/><circle cx="44.5" cy="34" r="3"/><circle cx="51.5" cy="34" r="3"/><circle cx="57" cy="39" r="2.8"/></g></svg><b>まだ手紙は届いていません</b><p></p>';
+  c.querySelector('p').textContent=s&&(s.albums||[]).length?'お世話をしながら日がすすむと、旅立った子からときどき手紙が届きます。楽しみに待っていてね。':`${END}日いっしょに暮らした子は、森の家や高原の牧場へ旅立ちます。こどもや、もう1匹の子と暮らしつづけていると、旅立った子からときどき手紙が届きます。`;
+  L.append(c)}
  list.slice(0,tgN).forEach(({e,l})=>{
   const [, ,day,at,p]=e, h=document.createElement('div'), c=document.createElement('article');
   h.className='tgd';h.textContent=(at?`20${String(at).padStart(6,'0').replace(/(..)(..)(..)/,(m,y,mo,d)=>`${y}年${+mo}月${+d}日`)}（${day}日目）`:day?`${day}日目`:`前に届いた手紙（日づけ${p<0?'と写真':''}の記録なし）`);
